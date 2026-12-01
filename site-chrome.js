@@ -301,6 +301,8 @@
       style.id = 'holiday-gifts-nav';
       style.textContent = [
         'a.nav-link{text-decoration:none;color:inherit}',
+        '.feature-img[data-feat="gifts"]{background-image:url("assets/mega-nav/gifts-wrapping-768.webp")}',
+        '@media (max-width:600px){.announce{font-size:11px;letter-spacing:.08em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 12px}}',
         'body{overflow:visible !important}',
         'body.menu-open{overflow:hidden !important}',
         '.nav-item:not(.open) .mega{display:none !important}',

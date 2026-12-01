@@ -30,6 +30,22 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
   }
+  function webpSrc(src) {
+    if (!src || src.indexOf("cdn.shopify.com") === -1) return src;
+    if (/[?&]format=/.test(src)) return src;
+    return src + (src.indexOf("?") > -1 ? "&" : "?") + "format=webp";
+  }
+  var liveRegion = document.createElement("div");
+  liveRegion.className = "pg-sr";
+  liveRegion.setAttribute("aria-live", "polite");
+  document.body.appendChild(liveRegion);
+  var liveTimer;
+  var liveReady = false;
+  function announce(text) {
+    if (!liveReady) return;
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(function () { liveRegion.textContent = text; }, 500);
+  }
   function srcset(src) {
     if (src && src.indexOf("-480.webp") > -1) {
       return esc(src) + " 480w, " + esc(src.replace("-480.webp", "-900.webp")) + " 900w";
@@ -157,13 +173,14 @@
       return lines.filter(function (l) { return l.on && l.qty > 0; });
     }
 
+    var headTag = (host.closest("[data-pairings]") || {}).getAttribute && host.closest("[data-pairings]").getAttribute("data-pairings") === "module" ? "h4" : "h3";
     function render() {
       var photos = lines.map(function (line) {
         var v = variantOf(line.item, line.variantId);
         var src = (v.i && line.extra) ? v.i : (line.item.img || v.i || "");
         var set = srcset(line.item.img || "");
-        return '<a class="pg-photo' + (line.on ? "" : " is-off") + '" data-photo="' + line.key + '" href="' + esc(urlOf(line)) + '" aria-label="' + esc(line.item.name + " by " + line.item.brand) + '">' +
-          '<img src="' + esc(src) + '"' + (set ? ' srcset="' + set + '" sizes="(min-width: 900px) 240px, 40vw"' : "") + ' width="480" height="600" alt=""></a>';
+        return '<a class="pg-photo' + (line.on ? "" : " is-off") + '" data-photo="' + line.key + '" href="' + esc(urlOf(line)) + '" tabindex="-1" aria-hidden="true">' +
+          '<img src="' + esc(webpSrc(src)) + '"' + (set ? ' srcset="' + set + '" sizes="(min-width: 900px) 240px, 40vw"' : "") + ' width="480" height="600" alt="" loading="lazy" decoding="async"></a>';
       }).join("");
       var rows = lines.map(function (line, index) {
         var item = line.item;
@@ -198,10 +215,10 @@
           "</li>";
       }).join("");
       el.innerHTML =
-        '<header class="pg-set-head"><h4 class="pg-set-title">' + esc(set.title) + '</h4><p class="pg-set-count" data-count></p></header>' +
+        '<header class="pg-set-head"><' + headTag + ' class="pg-set-title">' + esc(set.title) + '</' + headTag + '><p class="pg-set-count" data-count></p></header>' +
         '<div class="pg-photos" style="--n:' + lines.length + '">' + photos + "</div>" +
         '<ul class="pg-lines">' + rows + "</ul>" +
-        '<footer class="pg-foot"><p class="pg-picked" data-picked></p><p class="pg-total"><span class="pg-sr">Set total </span><span data-total aria-live="polite"></span></p></footer>' +
+        '<footer class="pg-foot"><p class="pg-picked" data-picked></p><p class="pg-total"><span class="pg-sr">Set total </span><span data-total></span></p></footer>' +
         '<button type="button" class="pg-add" data-add><span data-add-label>Add the set to cart</span></button>';
       bind();
       update();
@@ -244,6 +261,7 @@
       }
       var total = el.querySelector("[data-total]");
       if (total) total.textContent = money(sum);
+      announce(set.title + ", set total " + money(sum));
       var btn = el.querySelector("[data-add]");
       var label = el.querySelector("[data-add-label]");
       if (btn && !busy) {
@@ -296,7 +314,7 @@
           if (photo) {
             photo.href = href;
             var img = photo.querySelector("img");
-            if (v.i) img.src = v.i;
+            if (v.i) img.src = webpSrc(v.i);
           }
           update();
         });
@@ -370,18 +388,19 @@
     render();
   }
 
-  function worldInner(tier, withAnchor) {
+  function worldInner(tier, withAnchor, next) {
     return '<div class="pg-wrap">' +
       '<header class="pg-world-head">' +
       '<div class="pg-lockup"><span class="pg-mark" aria-hidden="true">' + ICONS[tier.id] + "</span>" +
       '<div class="pg-name-block"><' + (withAnchor ? "h2" : "h3") + ' class="pg-tier-name" id="' + tier.id + '-title">' + esc(tier.name) + "</" + (withAnchor ? "h2" : "h3") + ">" +
       '<p class="pg-price">' + esc(tier.priceLabel) + "</p></div></div>" +
-      "<h" + (withAnchor ? "3" : "4") + ' class="pg-heading">' + esc(tier.heading) + "</h" + (withAnchor ? "3" : "4") + ">" +
+      '<p class="pg-heading">' + esc(tier.heading) + "</p>" +
       '<p class="pg-lede">' + esc(tier.lede) + "</p>" +
-      '<p class="pg-note">Meant to be given together.</p>' +
+      '<p class="pg-note">' + esc(tier.note || "") + "</p>" +
       "</header>" +
       '<div class="pg-grid" data-grid></div>' +
-      (withAnchor ? "" : '<a class="pg-see" href="gift-guide.html#' + tier.id + '">See ' + esc(tier.priceLabel) + " on the guide</a>") +
+      (withAnchor ? "" : '<a class="pg-see" href="gift-guide.html#' + tier.id + '">See every ' + esc(tier.name) + " set</a>") +
+      (next ? '<a class="pg-skip" href="#' + next.id + '">Skip to ' + esc(next.label) + "</a>" : "") +
       "</div>";
   }
 
@@ -394,10 +413,10 @@
     root.innerHTML =
       '<div class="pg-wrap">' +
       '<header class="pg-mod-head">' +
-      '<p class="pg-kicker">Phylum holiday gift guide</p>' +
+      '<p class="pg-kicker">Sets, already paired</p>' +
       '<h2 class="pg-mod-title" id="hgg-title">Meant to be given together.</h2>' +
       '<p class="pg-mod-copy">Paired sets across four budgets. Change a quantity, leave a piece out, or take the whole set. Wrapped by hand, on the house.</p>' +
-      '<a class="pg-mod-link" href="gift-guide.html">Shop holiday gifts</a>' +
+      '<a class="pg-mod-link" href="gift-guide.html">See the full guide</a>' +
       "</header>" +
       '<div class="pg-tabs" role="tablist" aria-label="Gift guide budgets"></div>' +
       '<div class="pg-stage"></div>' +
@@ -416,7 +435,7 @@
       tab.setAttribute("aria-controls", "pg-panel-" + tier.id);
       tab.tabIndex = on ? 0 : -1;
       tab.dataset.tier = tier.id;
-      tab.style.setProperty("--tab", tier.id === "exceptional" ? "#d7efee" : tier.id === "delightful" ? "#a34b14" : tier.id === "memorable" ? "#535538" : "#407575");
+      tab.style.setProperty("--tab", tier.id === "exceptional" ? "#b6e4e5" : tier.id === "delightful" ? "#a34b14" : tier.id === "memorable" ? "#535538" : "#407575");
       tab.style.setProperty("--tab-ink", tier.id === "exceptional" ? "#3e2b30" : "#fbfaf7");
       tab.innerHTML = '<span class="pg-tab-mark" aria-hidden="true">' + ICONS[tier.id] + "</span><span><span class=\"pg-tab-price\">" + esc(tier.priceLabel) + "</span><span class=\"pg-tab-name\">" + esc(tier.name) + "</span></span>";
       tablist.appendChild(tab);
@@ -427,7 +446,7 @@
       panel.setAttribute("role", "tabpanel");
       panel.setAttribute("aria-labelledby", tab.id);
       panel.hidden = !on;
-      panel.innerHTML = worldInner(tier, false);
+      panel.innerHTML = worldInner(tier, false, null);
       stage.appendChild(panel);
       fill(panel, tier);
     });
@@ -453,18 +472,20 @@
       });
     });
   } else {
+    var nextFor = { thoughtful: { id: "delightful", label: "Delightful" }, delightful: { id: "memorable", label: "Memorable" }, memorable: { id: "exceptional", label: "Exceptional" }, exceptional: { id: "gift-wrap", label: "gift wrap" } };
     tiers.forEach(function (tier) {
       var section = document.createElement("section");
       section.className = "pg-world gg-tier pg-world--" + tier.id;
       section.id = tier.id;
       section.dataset.tier = tier.id;
       section.setAttribute("aria-labelledby", tier.id + "-title");
-      section.innerHTML = worldInner(tier, true);
+      section.innerHTML = worldInner(tier, true, nextFor[tier.id]);
       root.appendChild(section);
       fill(section, tier);
     });
   }
 
+  liveReady = true;
   var chromeReady = false;
   function whenChromeReady(fn) {
     function go() {

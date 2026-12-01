@@ -8,6 +8,7 @@
 window.PHYLUM_GIFT_TIERS = [
   {
     "id": "thoughtful",
+    "note": "Every set under $100.",
     "sets": [
       {
         "title": "The Gracious Guest",
@@ -466,6 +467,7 @@ window.PHYLUM_GIFT_TIERS = [
   },
   {
     "id": "delightful",
+    "note": "Every set under $250.",
     "sets": [
       {
         "title": "Nightcap for Two",
@@ -816,6 +818,7 @@ window.PHYLUM_GIFT_TIERS = [
   },
   {
     "id": "memorable",
+    "note": "Every set under $500.",
     "sets": [
       {
         "title": "The Ice Breaker",
@@ -1337,6 +1340,7 @@ window.PHYLUM_GIFT_TIERS = [
   },
   {
     "id": "exceptional",
+    "note": "Every set over $500.",
     "sets": [
       {
         "title": "The Long Table",
