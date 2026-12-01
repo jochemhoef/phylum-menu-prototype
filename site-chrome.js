@@ -76,6 +76,9 @@
       item.addEventListener('mouseleave', scheduleClose);
       btn.addEventListener('focus', open);
       btn.addEventListener('click', (e) => {
+        /* A real link, such as Gifts during the holiday guide, navigates.
+           Hover and focus still open the preview. */
+        if (btn.tagName === 'A' && btn.getAttribute('href')) return;
         e.preventDefault();
         item.classList.contains('open') ? scheduleClose() : open();
       });
@@ -240,6 +243,86 @@
     }
   }
 
+  const GIFT_ICONS = {
+    thoughtful: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#407575"/><circle cx="50" cy="50" r="20" fill="#F1EE80"/></svg>',
+    delightful: '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,0 100,100 0,100" fill="#A34B14"/><circle cx="50" cy="67" r="17" fill="#F2A900"/></svg>',
+    memorable: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#FFBFAC"/><path d="M0 100A100 100 0 0 1 100 0V100Z" fill="#535538"/></svg>',
+    exceptional: '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,0 57,28 79,10 68,37 97,35 72,50 97,65 68,63 79,90 57,72 50,100 43,72 21,90 32,63 3,65 28,50 3,35 32,37 21,10 43,28" fill="#F2A900"/><circle cx="50" cy="50" r="15" fill="#A34B14"/></svg>'
+  };
+
+  function giftTierLink(id, price, name) {
+    return '<li><a href="gift-guide.html#' + id + '"><span class="gifts-nav-mark" aria-hidden="true">' + GIFT_ICONS[id] + '</span><span class="gifts-nav-text"><span class="gifts-nav-price">' + price + '</span> <span class="gifts-nav-name">' + name + '</span></span></a></li>';
+  }
+
+  /* Holiday guide preview. Only the gift-guide pages opt in, so other prototypes keep the current Gifts menu. */
+  function applyHolidayGifts(mount) {
+    if (!document.body.hasAttribute('data-holiday-nav')) return;
+    const item = Array.prototype.find.call(mount.querySelectorAll('.nav-item'), (node) => {
+      const label = node.querySelector('.nav-link');
+      return label && label.textContent.trim() === 'Gifts';
+    });
+    if (!item) return;
+    const link = document.createElement('a');
+    link.className = 'nav-link';
+    link.href = 'gift-guide.html';
+    link.setAttribute('aria-haspopup', 'true');
+    link.setAttribute('aria-expanded', 'false');
+    link.textContent = 'Gifts';
+    item.replaceChild(link, item.querySelector('.nav-link'));
+    const mega = item.querySelector('.mega');
+    if (!mega) return;
+    mega.innerHTML = '<div class="mega-inner mega-gifts">' +
+      '<a class="mega-feature has-photo" href="gift-guide.html">' +
+        '<div class="feature-img" data-feat="gifts"></div>' +
+        '<div class="gifts-nav-band" aria-hidden="true">' +
+          '<i style="--c:#407575"></i><i style="--c:#F1EE80"></i><i style="--c:#A34B14"></i><i style="--c:#F2A900"></i>' +
+          '<i style="--c:#535538"></i><i style="--c:#FFBFAC"></i><i style="--c:#407575"></i><i style="--c:#F1EE80"></i>' +
+          '<i style="--c:#A34B14"></i><i style="--c:#F2A900"></i><i style="--c:#535538"></i><i style="--c:#FFBFAC"></i>' +
+        '</div>' +
+        '<div class="feature-body">' +
+          '<span class="feature-eyebrow">Phylum holiday gift guide</span>' +
+          '<div class="feature-title">Thoughtful to exceptional</div>' +
+          '<span class="feature-cta">Shop holiday gifts</span>' +
+        '</div>' +
+      '</a>' +
+      '<div class="mega-col">' +
+        '<span class="col-label">Shop by budget</span>' +
+        '<ul class="col-list">' +
+          giftTierLink('thoughtful', 'Under $100', 'Thoughtful') +
+          giftTierLink('delightful', 'Under $250', 'Delightful') +
+          giftTierLink('memorable', 'Under $500', 'Memorable') +
+          giftTierLink('exceptional', '$500+', 'Exceptional') +
+          '<li><a class="gifts-nav-shop" href="gift-guide.html">Shop holiday gifts</a></li>' +
+        '</ul>' +
+      '</div>' +
+    '</div>';
+    if (!document.getElementById('holiday-gifts-nav')) {
+      const style = document.createElement('style');
+      style.id = 'holiday-gifts-nav';
+      style.textContent = [
+        'a.nav-link{text-decoration:none;color:inherit}',
+        'body{overflow:visible !important}',
+        'body.menu-open{overflow:hidden !important}',
+        '.nav-item:not(.open) .mega{display:none !important}',
+        '.mega-inner.mega-gifts{display:grid;grid-auto-flow:unset;grid-auto-columns:unset;grid-template-columns:minmax(200px,42%) minmax(0,1fr);width:min(860px,calc(100vw - 48px));min-height:320px}',
+        '.mega-gifts .mega-feature{width:auto;min-height:100%;border-radius:0}',
+        '.mega-gifts .feature-body{bottom:36px}',
+        '.mega-gifts .gifts-nav-band{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;height:36px}',
+        '.mega-gifts .gifts-nav-band i{flex:1;background:var(--c,#407575)}',
+        '.mega-gifts .gifts-nav-band i:nth-child(odd){clip-path:circle(34% at 50% 50%)}',
+        '.mega-gifts .gifts-nav-band i:nth-child(even){clip-path:polygon(50% 10%, 90% 90%, 10% 90%)}',
+        '.mega-gifts .mega-col{min-width:0;padding:28px 32px 24px}',
+        '.mega-gifts .col-list a{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}',
+        '.mega-gifts .gifts-nav-mark{flex:0 0 36px;width:36px;height:36px}',
+        '.mega-gifts .gifts-nav-mark svg{display:block;width:100%;height:100%}',
+        '.mega-gifts .gifts-nav-price{display:block;font-size:15px;line-height:1.2}',
+        '.mega-gifts .gifts-nav-name{display:block;font-family:Georgia,serif;font-weight:300;font-size:14px;opacity:.72}',
+        '.mega-gifts .gifts-nav-shop{margin-top:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}'
+      ].join('');
+      document.head.appendChild(style);
+    }
+  }
+
   async function loadChrome() {
     document.body.classList.add('chrome-loading');
 
@@ -265,6 +348,8 @@
 
       const logo = mount.querySelector('.logo');
       if (logo) logo.setAttribute('href', 'index.html');
+
+      applyHolidayGifts(mount);
 
       const page = (location.pathname.split('/').pop() || 'index.html').split('?')[0] || 'index.html';
       mount.querySelectorAll('a.nav-direct').forEach((a) => {
