@@ -399,7 +399,7 @@
       '<p class="pg-note">' + esc(tier.note || "") + "</p>" +
       "</header>" +
       '<div class="pg-grid" data-grid></div>' +
-      (withAnchor ? "" : '<a class="pg-see" href="gift-guide.html#' + tier.id + '">See every ' + esc(tier.name) + " set</a>") +
+      (withAnchor ? "" : '<a class="pg-see" href="gift-guide-v2.html#' + tier.id + '">See every ' + esc(tier.name) + " set</a>") +
       (next ? '<a class="pg-skip" href="#' + next.id + '">Skip to ' + esc(next.label) + "</a>" : "") +
       "</div>";
   }
@@ -416,7 +416,7 @@
       '<p class="pg-kicker">Sets, already paired</p>' +
       '<h2 class="pg-mod-title" id="hgg-title">Meant to be given together.</h2>' +
       '<p class="pg-mod-copy">Paired sets across four budgets. Change a quantity, leave a piece out, or take the whole set. Wrapped by hand, on the house.</p>' +
-      '<a class="pg-mod-link" href="gift-guide.html">See the full guide</a>' +
+      '<a class="pg-mod-link" href="gift-guide-v2.html">See the full guide</a>' +
       "</header>" +
       '<div class="pg-tabs" role="tablist" aria-label="Gift guide budgets"></div>' +
       '<div class="pg-stage"></div>' +
