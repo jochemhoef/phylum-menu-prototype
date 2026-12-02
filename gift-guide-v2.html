@@ -385,16 +385,20 @@
   /* =========================================================
      2. PERKS TICKER
      ========================================================= */
-  .gg-ticker { position: relative; overflow: hidden; background: var(--espresso); color: var(--linen); }
-  .gg-tick-track {
-    display: flex; width: max-content; padding: 28px 0;
-    -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  .gg-ticker {
+    --tick-bay: 64px;
+    position: relative; overflow: hidden; background: var(--espresso); color: var(--linen);
   }
+  .gg-tick-track {
+    display: block; width: calc(100% - var(--tick-bay)); overflow: hidden; padding: 28px 0;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 calc(100% - 16px), transparent);
+    mask: linear-gradient(90deg, transparent, #000 8%, #000 calc(100% - 16px), transparent);
+  }
+  .gg-tick-move { display: flex; width: max-content; }
   .gg-tick-run { display: flex; align-items: center; flex-shrink: 0; }
-  .js-motion .gg-tick-track { animation: gg-tick 60s linear infinite; }
-  .gg-ticker:hover .gg-tick-track,
-  .gg-ticker.is-paused .gg-tick-track { animation-play-state: paused; }
+  .js-motion .gg-tick-move { animation: gg-tick 60s linear infinite; }
+  .gg-ticker:hover .gg-tick-move,
+  .gg-ticker.is-paused .gg-tick-move { animation-play-state: paused; }
   @keyframes gg-tick { to { transform: translateX(-50%); } }
   .gg-tick-pause {
     position: absolute; right: 10px; top: 50%; translate: 0 -50%; z-index: 2;
@@ -1029,9 +1033,12 @@
   @media (prefers-reduced-motion: reduce) {
     .gg *, .gg *::before, .gg *::after { animation: none !important; transition: none !important; }
     .gg-tick-track { width: auto; max-width: 100%; justify-content: center; padding: 20px var(--gutter); -webkit-mask: none; mask: none; animation: none !important; }
-    .gg-tick-run { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+    .gg-tick-move { width: 100%; max-width: 100%; }
+    .gg-tick-run { flex-wrap: wrap; justify-content: center; row-gap: 8px; min-width: 0; width: 100%; max-width: 100%; flex-shrink: 1; }
     .gg-tick-run + .gg-tick-run { display: none; }
     .gg-tick-item { white-space: normal; text-align: center; }
+    .gg-tick-item:nth-of-type(n+4),
+    .gg-tick-sun:nth-of-type(n+3) { display: none; }
     .gg-tick-pause { display: none; }
   }
 
@@ -1428,7 +1435,7 @@
   <!-- 2. PERKS TICKER -->
   <div class="gg-ticker" role="region" aria-label="Holiday services">
     <ul class="gg-sr"><li>Gift notes, written by hand</li><li>Local? We’ll bring it to you.</li><li>Open daily on N. Palm Canyon Dr.</li></ul>
-    <div class="gg-tick-track" aria-hidden="true"><div class="gg-tick-run"><span class="gg-tick-item">Gift notes, written by hand</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Local? We’ll bring it to you.</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Open daily on N. Palm Canyon Dr.</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Gift notes, written by hand</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Local? We’ll bring it to you.</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Open daily on N. Palm Canyon Dr.</span></div><div class="gg-tick-run"><span class="gg-tick-item">Gift notes, written by hand</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Local? We’ll bring it to you.</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Open daily on N. Palm Canyon Dr.</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Gift notes, written by hand</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Local? We’ll bring it to you.</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Open daily on N. Palm Canyon Dr.</span></div></div>
+    <div class="gg-tick-track" aria-hidden="true"><div class="gg-tick-move"><div class="gg-tick-run"><span class="gg-tick-item">Gift notes, written by hand</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Local? We’ll bring it to you.</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Open daily on N. Palm Canyon Dr.</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Gift notes, written by hand</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Local? We’ll bring it to you.</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Open daily on N. Palm Canyon Dr.</span></div><div class="gg-tick-run"><span class="gg-tick-item">Gift notes, written by hand</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Local? We’ll bring it to you.</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Open daily on N. Palm Canyon Dr.</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Gift notes, written by hand</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Local? We’ll bring it to you.</span><i class="gg-tick-sun"></i><span class="gg-tick-item">Open daily on N. Palm Canyon Dr.</span></div></div></div>
     <button type="button" class="gg-tick-pause" aria-pressed="false" aria-label="Pause scrolling band"><span class="gg-tick-pause-icon" aria-hidden="true"></span></button>
   </div>
 
