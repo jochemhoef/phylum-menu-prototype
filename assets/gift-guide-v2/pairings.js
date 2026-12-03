@@ -3,7 +3,9 @@
    Data: window.PHYLUM_GG (assets/gift-guide-v2/tiers.js).
    Hosts:
      <div data-gg-worlds></div>                      every tier as its own full-colour world (guide page)
-     <div data-gg-module data-limit="3"></div>       tabs + one world at a time (homepage)
+     <div data-gg-module></div>                       tabs + one world at a time, every pairing in an
+                                                     edge-to-edge carousel (homepage; data-limit="3" for
+                                                     a three-set grid with a "see them all" banner)
    Each pairing: tick a piece in or out, change its color, add another color, step quantities.
    The total, the button and the shipping line follow along. Adding flies the photos to the cart.
 
@@ -832,7 +834,7 @@
   var pairings = {};
   function buildWorld(tier, opts) {
     opts = opts || {};
-    var sec = el("section", "tw");
+    var sec = el("section", "tw" + (opts.rail ? " tw--rail" : ""));
     sec.id = (opts.idPrefix || "") + tier.id;
     sec.setAttribute("data-tier", tier.id);
     sec.setAttribute("aria-labelledby", (opts.idPrefix || "") + "tw-" + tier.id + "-t");
@@ -889,16 +891,26 @@
       cards().forEach(function (c, i) { var d = Math.abs(c.getBoundingClientRect().left - gl); if (d < bd) { bd = d; best = i; } });
       return best;
     }
+    var prev = sec.querySelector('[data-rail="-1"]'), next = sec.querySelector('[data-rail="1"]');
+    function update() {
+      nEl.textContent = current() + 1;
+      prev.disabled = grid.scrollLeft < 4;
+      next.disabled = grid.scrollLeft > grid.scrollWidth - grid.clientWidth - 4;
+    }
     grid.addEventListener("scroll", function () {
       cancelAnimationFrame(grid._r);
-      grid._r = requestAnimationFrame(function () { nEl.textContent = current() + 1; });
+      grid._r = requestAnimationFrame(update);
     }, { passive: true });
+    sec._railUpdate = update;
+    requestAnimationFrame(update);
+    window.addEventListener("resize", function () { if (grid.offsetParent) update(); });
     sec.addEventListener("click", function (e) {
       var b = e.target.closest("[data-rail]");
       if (!b) return;
       var list = cards(), i = current() + +b.getAttribute("data-rail");
       i = Math.max(0, Math.min(list.length - 1, i));
-      grid.scrollTo({ left: list[i].offsetLeft - parseFloat(getComputedStyle(grid).paddingLeft || 0), behavior: reduce ? "auto" : "smooth" });
+      var pad = parseFloat(getComputedStyle(grid).paddingLeft || 0);
+      grid.scrollTo({ left: grid.scrollLeft + list[i].getBoundingClientRect().left - grid.getBoundingClientRect().left - pad, behavior: reduce ? "auto" : "smooth" });
     });
   }
 
@@ -911,7 +923,9 @@
 
   var moduleHost = document.querySelector("[data-gg-module]");
   if (moduleHost) {
-    var limit = +moduleHost.getAttribute("data-limit") || 3;
+    // data-limit="all" (or none): every pairing, in a carousel that runs off both edges of the screen.
+    var lim = moduleHost.getAttribute("data-limit");
+    var limit = lim && lim !== "all" ? +lim : 0;
     var tabs = el("div", "hm-tabs");
     tabs.setAttribute("role", "tablist");
     tabs.setAttribute("aria-label", "Shop by budget");
@@ -928,7 +942,7 @@
       tab.setAttribute("data-tier", tier.id);
       tab.innerHTML = icon(tier.id, "hm-tab-i") + '<span class="hm-tab-t"><span class="hm-tab-n">' + esc(tier.name) + '</span><span class="hm-tab-r">' + esc(tier.short) + "</span></span>";
       tabs.appendChild(tab);
-      var w = buildWorld(tier, { idPrefix: "hm-", h: "h3", limit: limit, more: true });
+      var w = buildWorld(tier, limit ? { idPrefix: "hm-", h: "h3", limit: limit, more: true } : { idPrefix: "hm-", h: "h3", rail: true, filler: false });
       w.setAttribute("role", "tabpanel");
       w.setAttribute("aria-labelledby", "hm-tab-" + tier.id);
       w.id = "hm-" + tier.id;
@@ -955,6 +969,7 @@
             if (ic) ic.animate([{ transform: "scale(.6) rotate(-25deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 900, easing: "cubic-bezier(.16,1,.3,1)" });
           }
         } else if (!on) w.hidden = true;
+        if (on && w._railUpdate) { w.querySelector("[data-grid]").scrollLeft = 0; w._railUpdate(); }
       });
       moduleHost.setAttribute("data-tier", id);
       if (focus) tab.focus();
