@@ -62,60 +62,54 @@
 .tw .gi { display: block; width: 100%; height: 100%; overflow: visible; }
 .tw-in { position: relative; width: min(1440px, calc(100% - 2 * clamp(20px, 4.5vw, 72px))); margin-inline: auto; }
 
-/* A giant, tone-on-tone version of the icon drifts behind each world. */
-.tw-art {
-  position: absolute;
-  top: clamp(-260px, -16vw, -120px);
-  right: clamp(-320px, -18vw, -120px);
-  width: clamp(520px, 52vw, 900px);
-  aspect-ratio: 1;
-  opacity: var(--ghost);
-  pointer-events: none;
-  translate: 0 var(--drift, 0px);
-}
-.tw-art .gi * { fill: var(--fg); }
-
-/* Header: icon, name and price on the left; the personality, as a heading, on the right. */
+/* Header: one clear order. The tier name leads, the price sits under it,
+   and the personality line answers on the right, quieter, behind a hairline. */
 .tw-head {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 32px clamp(40px, 6vw, 120px);
+  grid-template-columns: minmax(0, auto) minmax(0, 440px);
+  justify-content: space-between;
+  gap: 28px clamp(40px, 6vw, 120px);
   align-items: end;
-  margin-bottom: clamp(56px, 6vw, 96px);
+  margin-bottom: clamp(44px, 4.6vw, 72px);
+  padding-bottom: clamp(28px, 2.8vw, 40px);
+  border-bottom: 1px solid var(--line);
 }
-.tw-id { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 40px); }
-.tw-icon { flex: 0 0 auto; width: clamp(84px, 9vw, 152px) !important; height: clamp(84px, 9vw, 152px) !important; }
+.tw-id { display: flex; align-items: center; gap: clamp(18px, 2vw, 28px); }
+.tw-icon { flex: 0 0 auto; width: clamp(56px, 5.2vw, 84px) !important; height: clamp(56px, 5.2vw, 84px) !important; }
+.tw-id-t { display: flex; flex-direction: column; gap: 10px; }
 .tw-name {
   margin: 0;
   font-family: var(--sans);
   font-weight: 500;
-  font-size: clamp(58px, 7.6vw, 132px);
-  line-height: 0.86;
-  letter-spacing: -0.045em;
+  font-size: clamp(44px, 4.6vw, 76px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
   color: var(--accent);
 }
 .tw-range {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 14px;
-  margin-top: clamp(14px, 1.4vw, 22px) !important;
-  font-size: clamp(16px, 1.35vw, 21px);
+  gap: 4px 12px;
+  margin: 0 !important;
+  font-size: 12.5px;
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--fg);
 }
-.tw-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.tw-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
 .tw-count { color: var(--soft); }
+.tw-voice { padding-bottom: 2px; }
 .tw-lede {
   font-family: var(--serif);
   font-weight: 300;
-  font-size: clamp(32px, 3.5vw, 58px);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.tw-sub { margin-top: 16px !important; max-width: 34em; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+.tw-sub { margin-top: 10px !important; max-width: 34em; font-size: 15px; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
 
 /* The grid of pairings. */
 .tw-grid {
@@ -188,6 +182,7 @@
   background: var(--tile);
   isolation: isolate;
 }
+.pg-tile-a { position: absolute; inset: 0; display: block; }
 .pg-tile img {
   position: absolute;
   inset: 0;
@@ -217,6 +212,69 @@
   transition: scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 .pg-tile.has-q .pg-tile-q { scale: 1; }
+
+/* Colour switcher: arrows at the photo's edges, the colour named in a frosted pill below. */
+.pg-tile.has-sw img { padding: 7% 7% 20%; }
+.pg-sw { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.pg-sw-b {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
+  box-shadow: 0 4px 12px -6px rgba(62, 43, 48, 0.4);
+  color: var(--espresso) !important;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.3s var(--ease), translate 0.4s var(--ease), background-color 0.25s var(--ease);
+}
+.pg-sw-b[data-sw-go="-1"] { left: 8px; }
+.pg-sw-b[data-sw-go="1"] { right: 8px; }
+.pg-sw-b svg { width: 11px; height: 11px; }
+.pg-sw-b:hover { background: #fff; }
+.pg-sw-b:active { scale: 0.92; }
+.pg-sw-b:focus-visible { outline: 2px solid var(--espresso); outline-offset: 1px; }
+.pg-sw-t {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: calc(100% - 16px);
+  min-height: 26px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
+  box-shadow: 0 4px 12px -8px rgba(62, 43, 48, 0.4);
+  color: var(--espresso);
+  translate: -50% 0;
+}
+.pg-sw-n { max-width: 100%; overflow: hidden; font: 500 12px/1.1 var(--sans); white-space: nowrap; text-overflow: ellipsis; }
+.pg-sw-dots { display: flex; gap: 3px; }
+.pg-sw-dots:empty { display: none; }
+.pg-sw-dots i { width: 4px; height: 4px; border-radius: 2px; background: rgba(62, 43, 48, 0.25); transition: background-color 0.3s, width 0.35s var(--ease); }
+.pg-sw-dots i.is-on { width: 10px; background: var(--espresso); }
+.pg-tile.is-off .pg-sw { opacity: 0.4; }
+/* With a mouse, the arrows wait for the photo to be hovered. */
+@media (hover: hover) {
+  .pg-sw-b { opacity: 0; }
+  .pg-sw-b[data-sw-go="-1"] { translate: 6px 0; }
+  .pg-sw-b[data-sw-go="1"] { translate: -6px 0; }
+  .pg-tile:hover .pg-sw-b, .pg-tile:focus-within .pg-sw-b, .pg-tile.is-lit .pg-sw-b { opacity: 1; translate: 0 0; }
+}
 
 /* Pieces. No rules between them: space does the work. */
 .pg-items { display: grid; gap: 18px; margin-bottom: 28px; }
@@ -682,13 +740,12 @@ html.pb-lock, html.pb-lock body { overflow: hidden; }
   .tw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 899px) {
-  .tw-head { grid-template-columns: 1fr; gap: 28px; }
+  .tw-head { grid-template-columns: 1fr; gap: 24px; }
 }
 @media (max-width: 759px) {
   .tw { padding: 72px 0 80px; }
   .tw-in { width: calc(100% - 40px); }
   .tw-head { margin-bottom: 36px; }
-  .tw-art { top: -80px; right: -160px; width: 420px; }
   /* Each world becomes a swipeable rail. */
   .tw-rail-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
   .tw-rail-n { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }

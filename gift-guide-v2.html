@@ -704,10 +704,6 @@
     worlds.forEach(function (w) {
       var r = w.getBoundingClientRect();
       if (r.top <= probe && r.bottom > probe) id = w.getAttribute("data-tier");
-      if (!reduce && r.bottom > 0 && r.top < innerHeight) {
-        var k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-        w.querySelector(".tw-art").style.setProperty("--drift", (k * -90).toFixed(1) + "px");
-      }
     });
     setChip(id);
     var wr = worldsEl.getBoundingClientRect();

@@ -48,6 +48,8 @@
   var CHEV = '<svg class="pg-var-chev" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var MINUS = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
   var PLUS = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 6h7M6 2.5v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  var PREV = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var NEXT = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6 4.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var CLOSE = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
   var HINT = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M8.6 11.4l2.8-2.8M9.3 6.3l1.1-1.1a3 3 0 0 1 4.3 4.3l-1.1 1.1M10.7 13.7l-1.1 1.1a3 3 0 0 1-4.3-4.3l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
   var BAG = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 7h11l-.9 10h-9.2L4.5 7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.5 7V5.6a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
@@ -419,6 +421,8 @@
       };
     });
     this.base = JSON.stringify(this.state);
+    /* Which of an item's picks its photo tile is showing. */
+    this.view = set.items.map(function () { return 0; });
     var h = opts.h || "h3";
     var n = set.items.length;
     var root = this.root = el("article", "pg");
@@ -427,7 +431,13 @@
     root.setAttribute("aria-labelledby", this.id + "-t");
 
     var tiles = set.items.map(function (item, i) {
-      return '<a class="pg-tile" data-tile="' + i + '" href="' + esc(item.url) + '" tabindex="-1" aria-hidden="true"><img alt="" width="640" height="800" loading="lazy" decoding="async"><span class="pg-tile-q" data-tile-q></span></a>';
+      var sw = item.v.length > 1 && item.status !== "sold"
+        ? '<div class="pg-sw" role="group" aria-label="' + esc(item.opt || "Option") + ' of ' + esc(item.name) + '">' +
+          '<button type="button" class="pg-sw-b" data-sw-go="-1" aria-label="Previous ' + esc((item.opt || "option").toLowerCase()) + '">' + PREV + "</button>" +
+          '<span class="pg-sw-t"><span class="pg-sw-n" data-sw-n></span><span class="pg-sw-dots" data-sw-dots aria-hidden="true"></span></span>' +
+          '<button type="button" class="pg-sw-b" data-sw-go="1" aria-label="Next ' + esc((item.opt || "option").toLowerCase()) + '">' + NEXT + "</button></div>"
+        : "";
+      return '<div class="pg-tile' + (sw ? " has-sw" : "") + '" data-tile="' + i + '"><a class="pg-tile-a" href="' + esc(item.url) + '" tabindex="-1" aria-hidden="true"><img alt="" width="640" height="800" loading="lazy" decoding="async"></a><span class="pg-tile-q" data-tile-q></span>' + sw + "</div>";
     }).join("");
     var rows = set.items.map(function (item, i) { return self.rowHtml(item, i); }).join("");
     root.innerHTML =
@@ -499,6 +509,7 @@
 
   Pairing.prototype.paint = function (first) {
     var self = this, root = this.root;
+    var slideDir = this.slide || 0;
     var t = this.totals();
     var whole = JSON.stringify(this.state) === this.base;
     var items = root.querySelectorAll(".pg-item");
@@ -521,7 +532,18 @@
         if (s) s.disabled = !st.on;
       });
       var tile = root.querySelector('[data-tile="' + i + '"]');
-      var v = variant(item, st.picks[0].v);
+      var vi = self.view[i] = Math.min(self.view[i] || 0, st.picks.length - 1);
+      var v = variant(item, st.picks[vi].v);
+      var swn = tile.querySelector("[data-sw-n]");
+      if (swn) {
+        var multiPick = st.picks.length > 1;
+        swn.textContent = v[1] + (multiPick && st.picks[vi].q > 1 ? " \u00d7" + st.picks[vi].q : "");
+        tile.querySelector("[data-sw-dots]").innerHTML = multiPick ? st.picks.map(function (p, k) { return '<i' + (k === vi ? ' class="is-on"' : "") + "></i>"; }).join("") : "";
+        tile.classList.toggle("is-multi", multiPick);
+        var opt = (item.opt || "option").toLowerCase();
+        tile.querySelector('[data-sw-go="-1"]').setAttribute("aria-label", multiPick ? "Show the previous " + opt + " in this set" : "Previous " + opt);
+        tile.querySelector('[data-sw-go="1"]').setAttribute("aria-label", multiPick ? "Show the next " + opt + " in this set" : "Next " + opt);
+      }
       var im = tile.querySelector("img");
       var src = img(v[4], 640);
       if (im.getAttribute("data-src") !== src) {
@@ -529,10 +551,11 @@
         if (!first && !reduce && im.getAttribute("data-src") && im.animate) {
           var next = new Image();
           next.onload = function () {
-            im.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.96)" }], { duration: 160, easing: "ease-in" }).onfinish = function () {
+            var d = slideDir * 28;
+            im.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: d ? "translateX(" + -d + "px)" : "scale(.96)" }], { duration: 160, easing: "ease-in" }).onfinish = function () {
               if (ss) im.srcset = ss; else im.removeAttribute("srcset");
               im.src = next.src;
-              im.animate([{ opacity: 0, transform: "scale(1.04)" }, { opacity: 1, transform: "scale(1)" }], { duration: 420, easing: "cubic-bezier(.16,1,.3,1)" });
+              im.animate([{ opacity: 0, transform: d ? "translateX(" + d + "px)" : "scale(1.04)" }, { opacity: 1, transform: "none" }], { duration: 460, easing: "cubic-bezier(.16,1,.3,1)" });
             };
           };
           next.src = src;
@@ -541,7 +564,7 @@
           im.src = src;
         }
         im.setAttribute("data-src", src);
-        tile.href = urlOf(item, v);
+        tile.querySelector(".pg-tile-a").href = urlOf(item, v);
       }
       var q = st.picks.reduce(function (s, p) { return s + p.q; }, 0);
       tile.querySelector("[data-tile-q]").textContent = q > 1 ? "×" + q : "";
@@ -591,11 +614,13 @@
     var k = +s.closest(".pg-pick").getAttribute("data-pick");
     var st = this.state[i], item = this.set.items[i];
     st.picks[k].v = +s.value;
+    this.view[i] = k;
     /* Two picks of the same color merge into one line. */
     for (var a = 0; a < st.picks.length; a++) for (var b = a + 1; b < st.picks.length; b++) {
       if (st.picks[a].v === st.picks[b].v) {
         st.picks[a].q += st.picks[b].q;
         st.picks.splice(b, 1);
+        this.view[i] = a;
         this.rerow(i, "select");
         this.paint();
         say("Merged with the same " + (item.opt || "option").toLowerCase());
@@ -618,6 +643,8 @@
   Pairing.prototype.onClick = function (e) {
     var t = e.target;
     if (t.closest("[data-add]")) { this.add(t.closest("[data-add]")); return; }
+    var go = t.closest("[data-sw-go]");
+    if (go) { this.step(+go.closest("[data-tile]").getAttribute("data-tile"), +go.getAttribute("data-sw-go")); return; }
     var row = t.closest(".pg-item");
     if (!row) return;
     var i = +row.getAttribute("data-i");
@@ -634,6 +661,7 @@
     if (t.closest("[data-dec]")) { st.picks[k].q = Math.max(1, st.picks[k].q - 1); this.paint(); this.pop(pick); return; }
     if (t.closest("[data-drop]")) {
       st.picks.splice(k, 1);
+      if (this.view[i] >= k) this.view[i] = Math.max(0, this.view[i] - 1);
       this.rerow(i, "[data-another]");
       this.paint();
       say("Removed");
@@ -645,6 +673,7 @@
       if (!next) { showToast("That’s every " + (item.opt || "option").toLowerCase() + " we have.", { tier: this.tier.id }); return; }
       st.on = true;
       st.picks.push({ v: next[0], q: 1 });
+      this.view[i] = st.picks.length - 1;
       var fresh = this.rerow(i);
       var sels = fresh.querySelectorAll("select");
       var last = sels[sels.length - 1];
@@ -656,6 +685,28 @@
       this.paint();
       say("Added another " + (item.opt || "option").toLowerCase() + ": " + next[1]);
     }
+  };
+
+  /* The arrows on a photo. With several colours picked they flip between
+     them; with one, they try the next colour on (and the dropdown follows). */
+  Pairing.prototype.step = function (i, dir) {
+    var st = this.state[i], item = this.set.items[i];
+    if (st.picks.length > 1) {
+      this.view[i] = (this.view[i] + dir + st.picks.length) % st.picks.length;
+    } else {
+      var avail = item.v.filter(function (o) { return o[3]; });
+      if (avail.length < 2) return;
+      var at = avail.map(function (o) { return o[0]; }).indexOf(st.picks[0].v);
+      var nv = avail[(at + dir + avail.length) % avail.length][0];
+      st.picks[0].v = nv;
+      var sel = this.root.querySelector('.pg-item[data-i="' + i + '"] select[data-var]');
+      if (sel) sel.value = String(nv);
+    }
+    this.slide = dir;
+    this.paint();
+    this.slide = 0;
+    var v = variant(item, st.picks[this.view[i]].v);
+    say(item.name + ", " + v[1]);
   };
 
   Pairing.prototype.pop = function (pick) {
@@ -742,8 +793,7 @@
     sec.setAttribute("data-tier", tier.id);
     sec.setAttribute("aria-labelledby", (opts.idPrefix || "") + "tw-" + tier.id + "-t");
     var list = opts.limit ? tier.sets.slice(0, opts.limit) : tier.sets;
-    sec.innerHTML = '<div class="tw-art" aria-hidden="true">' + icon(tier.id) + "</div>" +
-      '<div class="tw-in">' + worldHead(tier, opts) +
+    sec.innerHTML = '<div class="tw-in">' + worldHead(tier, opts) +
       '<div class="tw-rail-bar"><p class="tw-rail-n"><span data-rail-n>1</span> of ' + list.length + '</p><div class="tw-rail-arrows">' +
       '<button type="button" class="tw-arrow" data-rail="-1" aria-label="Previous pairing"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>' +
       '<button type="button" class="tw-arrow" data-rail="1" aria-label="Next pairing"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>' +
