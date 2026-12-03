@@ -311,7 +311,7 @@
     .hgn-visual{position:relative;display:block;overflow:hidden;min-height:320px;background:#B6E4E5}
     .hgn-photo{position:absolute;inset:0;background:url("assets/mega-nav-v2/gifts-wrapping-768.webp") center 30%/cover no-repeat;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
     .hgn-visual:hover .hgn-photo,.nav-item.open .hgn-photo{transform:scale(1.04)}
-    .hgn-body{display:flex;flex-direction:column;justify-content:center;padding:32px 36px}
+    .hgn-body{display:flex;flex-direction:column;padding:34px 36px 30px}
     .hgn-eyebrow{display:block;font:500 11px/1.2 "PPNeueMontreal","Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#CC6118}
     .hgn-title{margin:10px 0 20px;font-family:"GTAlpinaLight",Georgia,serif;font-weight:300;font-size:clamp(24px,2.1vw,30px);line-height:1.04;letter-spacing:-.02em;color:#3E2B30;white-space:nowrap}
     .hgn-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -332,7 +332,7 @@
     .hgn-t:hover .hgn-t-icon,.hgn-t:focus-visible .hgn-t-icon{transform:rotate(-8deg) scale(1.08)}
     .hgn-t--exceptional:hover .hgn-t-icon{transform:rotate(18deg) scale(1.08)}
     .hgn-t:focus-visible{outline:2px solid #3E2B30;outline-offset:2px}
-    .hgn-foot{display:flex;align-items:center;padding-top:22px}
+    .hgn-foot{display:flex;align-items:center;margin-top:auto;padding-top:22px}
     .hgn-shop{display:inline-flex;align-items:center;gap:8px;padding:0 0 4px;border-bottom:1px solid rgba(62,43,48,.28);color:#3E2B30 !important;text-decoration:none;font:500 14px/1.2 "PPNeueMontreal","Helvetica Neue",Arial,sans-serif;white-space:nowrap;flex:0 0 auto;transition:border-color .3s,color .3s}
     .hgn-shop:hover,.hgn-shop:focus-visible{border-color:#CC6118;color:#CC6118 !important}
     .hgn-shop .hgn-arrow{transition:translate .4s cubic-bezier(.16,1,.3,1)}
