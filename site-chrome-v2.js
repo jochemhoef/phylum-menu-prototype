@@ -321,7 +321,7 @@
     .hgn-tiles li{margin:0;padding:0}
     .hgn-t{position:relative;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;min-height:70px;padding:12px 14px;border-radius:14px;text-decoration:none;background:var(--t-bg);color:var(--t-fg);overflow:hidden;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s cubic-bezier(.16,1,.3,1)}
     .hgn-t--thoughtful{--t-bg:#407575;--t-fg:#EEEEE5;--t-ac:#F1EE80}
-    .hgn-t--delightful{--t-bg:#B6E4E5;--t-fg:#3E2B30;--t-ac:#B4520F}
+    .hgn-t--delightful{--t-bg:#B6E4E5;--t-fg:#3E2B30;--t-ac:#407575}
     .hgn-t--memorable{--t-bg:#535538;--t-fg:#EEEEE5;--t-ac:#FFBFAC}
     .hgn-t--exceptional{--t-bg:#3E2B30;--t-fg:#EEEEE5;--t-ac:#FFBFAC}
     .hgn-t-icon{grid-row:1/3;width:34px;height:34px;transition:transform .7s cubic-bezier(.16,1,.3,1)}
