@@ -891,6 +891,11 @@ html.pb-lock, html.pb-lock body { overflow: hidden; }
   .tw-grid::-webkit-scrollbar { display: none; }
   .tw-grid > * { flex: 0 0 min(86vw, 400px); scroll-snap-align: start; }
   .tw-grid > .tw-more { flex-basis: min(70vw, 300px); }
+  /* Every colour picker the same width: each row keeps a slot for the remove button, used or not. */
+  .pg-pick--var { display: grid; grid-template-columns: minmax(0, 1fr) auto 24px; align-items: center; gap: 6px; width: 100%; }
+  .pg-pick--var .pg-pick-x { width: 24px; height: 24px; }
+  .pg-pick--var .pg-var select { padding-right: 28px; }
+  .pg-pick--var .pg-var, .pg-pick--var .pg-var select, .pg-pick--var .pg-var--fixed { width: 100%; max-width: none; }
   /* In a rail, cards fade in as they slide into view, without rising (which made the rail taller). */
   .js-motion .tw-grid > .pg:not(.is-in), .js-motion .tw-grid > .tw-fill:not(.is-in) { translate: none; }
   .tw-grid > .tw-fill { position: relative; top: auto; align-self: stretch; }

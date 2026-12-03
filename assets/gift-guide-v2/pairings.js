@@ -504,7 +504,7 @@
       } else if (v[1]) {
         sel = '<span class="pg-var pg-var--fixed">' + esc(v[1]) + "</span>";
       }
-      return '<div class="pg-pick" data-pick="' + k + '">' + sel +
+      return '<div class="pg-pick' + (sel ? " pg-pick--var" : "") + '" data-pick="' + k + '">' + sel +
         (sold ? "" : '<div class="pg-step" role="group" aria-label="Quantity of ' + esc(item.name) + '">' +
         '<button type="button" data-dec aria-label="One fewer">' + MINUS + "</button>" +
         '<output data-q aria-live="polite">' + p.q + "</output>" +

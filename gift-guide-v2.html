@@ -457,12 +457,15 @@
     .gg-hang--t2 { --x: 40%; --w: 19cqw; --drop: 3cqh; }
     .gg-hang--t3 { --x: 63%; --w: 16cqw; --drop: 47cqh; }
     .gg-hang--t4 { --x: 85%; --w: 19cqw; --drop: 12cqh; }
-    .gg-index { gap: 10px; }
-    .gg-door { min-height: 220px; border-radius: 18px; padding: 18px; }
-    .gg-door-art { width: 52px; height: 52px; }
-    .gg-door-go { width: 36px; height: 36px; top: 16px; right: 16px; }
-    .gg-door-name { font-size: 30px; margin-top: 18px; }
-    .gg-door-range { font-size: 14px; }
+    /* Phones: the four budgets become a stack of slim rows (icon, name and price, arrow),
+       so nothing crowds the edges of a half-width card. */
+    .gg-index { grid-template-columns: 1fr; gap: 10px; }
+    .gg-door { display: grid; grid-template-columns: 48px minmax(0, 1fr) 40px; grid-template-rows: auto auto; gap: 3px 18px; align-items: center; min-height: 0; padding: 18px 18px 18px 20px; border-radius: 20px; }
+    .gg-door-art { grid-row: 1 / 3; width: 48px; height: 48px; margin: 0; }
+    .gg-door-name { grid-column: 2; align-self: end; margin: 0; font-size: 30px; line-height: 1; }
+    .gg-door-range { grid-column: 2; align-self: start; font-size: 14px; }
+    .gg-door-go { position: static; grid-column: 3; grid-row: 1 / 3; width: 40px; height: 40px; }
+    .gg-door:hover, .gg-door:focus-visible { transform: none; box-shadow: none; }
     .gg-dock-in { grid-template-columns: minmax(0, 1fr); height: 58px; gap: 0; }
     /* Phones: the budgets get the whole bar (every pairing still has its own hint button). */
     .gg-dock-end { display: none; }
@@ -504,7 +507,7 @@
   <section class="gg-hero" aria-labelledby="gg-title">
     <div class="gg-wrap gg-hero-grid">
       <div class="gg-hero-copy">
-        <p class="gg-eyebrow gg-rise" style="--d: 0.2s">Holiday 2026 · Palm Springs</p>
+        <p class="gg-eyebrow gg-rise" style="--d: 0.2s">Holiday Gift Guide 2026</p>
         <h1 class="gg-h1 gg-rise" id="gg-title" style="--d: 0.3s"><span class="gg-s">Phylum holiday</span> gift guide.</h1>
         <p class="gg-hero-sub gg-rise" style="--d: 0.5s">We did the wandering, the second-guessing and the “will they actually like it?” for you, then wrapped it all up in four budgets. Take the whole set, change a color, add a few more, or keep just the piece you love.</p>
         <div class="gg-ctas gg-rise" style="--d: 0.65s">

@@ -132,7 +132,8 @@
         const parent = document.createElement('button');
         parent.className = 'm-parent';
         const showSoon = getNavVersion() === 'promo' && item.hasAttribute('data-menswear');
-        parent.innerHTML = `<span class="m-parent-label"><span>${label}</span>${showSoon ? soonBadgeHTML : ''}</span><span class="m-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>`;
+        const badge = showSoon ? soonBadgeHTML : item.hasAttribute('data-holiday') ? HOLIDAY_BADGE : '';
+        parent.innerHTML = `<span class="m-parent-label"><span>${label}</span>${badge}</span><span class="m-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>`;
         group.appendChild(parent);
 
         const sub = document.createElement('div');
@@ -300,7 +301,10 @@
     '</div>';
   }
 
+  /* A pill beside Gifts, the same shape as the menswear "Coming Soon" one. */
+  const HOLIDAY_BADGE = '<span class="hgn-badge" aria-hidden="true"><span class="soon-pill">Holiday 2026</span></span>';
   const HOLIDAY_NAV_CSS = `
+    .hgn-badge{display:inline-flex;align-items:center;pointer-events:none}
     a.nav-link{text-decoration:none;color:inherit}
     @media (max-width:600px){.announce{font-size:11px;letter-spacing:.08em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 12px}}
     body{overflow:visible !important}
@@ -365,7 +369,7 @@
     link.href = GUIDE;
     link.setAttribute('aria-haspopup', 'true');
     link.setAttribute('aria-expanded', 'false');
-    link.textContent = 'Gifts';
+    link.innerHTML = '<span class="nav-link-text">Gifts</span>' + HOLIDAY_BADGE;
     item.replaceChild(link, item.querySelector('.nav-link'));
     item.setAttribute('data-holiday', '');
     const mega = item.querySelector('.mega');
