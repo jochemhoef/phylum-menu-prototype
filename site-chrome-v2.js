@@ -279,15 +279,13 @@
     return '<div class="mega-inner mega-holiday">' +
       '<a class="hgn-visual" href="' + GUIDE + '#top" tabindex="-1" aria-hidden="true">' +
         '<span class="hgn-photo"></span>' +
-        '<span class="hgn-paper">This year’s paper</span>' +
       '</a>' +
       '<div class="hgn-body">' +
         '<span class="hgn-eyebrow">Phylum holiday gift guide</span>' +
-        '<p class="hgn-title">Good taste,<br>in four budgets.</p>' +
+        '<p class="hgn-title">Good taste, in four budgets.</p>' +
         '<ul class="hgn-tiles">' + holidayTiles('hgn-t') + '</ul>' +
         '<div class="hgn-foot">' +
           '<a class="hgn-shop" href="' + GUIDE + '#top">Shop holiday gifts' + GG_ARROW + '</a>' +
-          '<p class="hgn-perks"><span>Wrapped by hand, free</span><span>Free shipping over $150</span></p>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -310,13 +308,12 @@
     .nav-item:not(.open) .mega{display:none !important}
     .mega-inner.mega-holiday{display:grid;grid-auto-flow:row;grid-template-columns:38% 62%;width:min(860px,calc(100vw - 48px));min-height:360px;align-items:stretch;padding:0;background:#FBF9F4;color:#3E2B30}
     .mega-holiday *{box-sizing:border-box}
-    .hgn-visual{position:relative;display:block;overflow:hidden;min-height:360px;background:#B6E4E5}
+    .hgn-visual{position:relative;display:block;overflow:hidden;min-height:320px;background:#B6E4E5}
     .hgn-photo{position:absolute;inset:0;background:url("assets/mega-nav-v2/gifts-wrapping-768.webp") center 30%/cover no-repeat;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
     .hgn-visual:hover .hgn-photo,.nav-item.open .hgn-photo{transform:scale(1.04)}
-    .hgn-paper{position:absolute;left:16px;top:16px;padding:7px 12px 6px;border-radius:999px;background:rgba(62,43,48,.86);color:#F1EE80;font:500 10px/1 "PPNeueMontreal","Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-    .hgn-body{display:flex;flex-direction:column;padding:32px 36px 26px}
+    .hgn-body{display:flex;flex-direction:column;justify-content:center;padding:32px 36px}
     .hgn-eyebrow{display:block;font:500 11px/1.2 "PPNeueMontreal","Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#CC6118}
-    .hgn-title{margin:10px 0 20px;font-family:"GTAlpinaLight",Georgia,serif;font-weight:300;font-size:30px;line-height:1.04;letter-spacing:-.02em;color:#3E2B30}
+    .hgn-title{margin:10px 0 20px;font-family:"GTAlpinaLight",Georgia,serif;font-weight:300;font-size:clamp(24px,2.1vw,30px);line-height:1.04;letter-spacing:-.02em;color:#3E2B30;white-space:nowrap}
     .hgn-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
     .hgn-tiles li{margin:0;padding:0}
     .hgn-t{position:relative;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;min-height:70px;padding:12px 14px;border-radius:14px;text-decoration:none;background:var(--t-bg);color:var(--t-fg);overflow:hidden;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s cubic-bezier(.16,1,.3,1)}
@@ -335,18 +332,15 @@
     .hgn-t:hover .hgn-t-icon,.hgn-t:focus-visible .hgn-t-icon{transform:rotate(-8deg) scale(1.08)}
     .hgn-t--exceptional:hover .hgn-t-icon{transform:rotate(18deg) scale(1.08)}
     .hgn-t:focus-visible{outline:2px solid #3E2B30;outline-offset:2px}
-    .hgn-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto;padding-top:20px}
-    .hgn-shop{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px 0 20px;border-radius:999px;background:#CC6118;color:#FBF9F4 !important;text-decoration:none;font:500 11px/1 "PPNeueMontreal","Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;flex:0 0 auto;transition:background-color .3s}
-    .hgn-shop:hover{background:#3E2B30}
+    .hgn-foot{display:flex;align-items:center;padding-top:22px}
+    .hgn-shop{display:inline-flex;align-items:center;gap:8px;padding:0 0 4px;border-bottom:1px solid rgba(62,43,48,.28);color:#3E2B30 !important;text-decoration:none;font:500 14px/1.2 "PPNeueMontreal","Helvetica Neue",Arial,sans-serif;white-space:nowrap;flex:0 0 auto;transition:border-color .3s,color .3s}
+    .hgn-shop:hover,.hgn-shop:focus-visible{border-color:#CC6118;color:#CC6118 !important}
     .hgn-shop .hgn-arrow{transition:translate .4s cubic-bezier(.16,1,.3,1)}
     .hgn-shop:hover .hgn-arrow{translate:3px 0}
-    .hgn-perks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font:500 11.5px/1.3 "PPNeueMontreal","Helvetica Neue",Arial,sans-serif;color:rgba(62,43,48,.66)}
-    .hgn-perks span{display:inline-flex;align-items:center;gap:7px}
-    .hgn-perks span::before{content:"";width:6px;height:6px;border-radius:50%;background:#F2A900}
     .m-holiday{padding:4px 24px 26px}
     .m-sub .m-holiday a.hgn-t{display:grid;padding:10px 12px;font-size:inherit;line-height:inherit;color:var(--t-fg)}
     .m-sub .m-holiday a.m-holiday-visual{display:block;padding:0}
-    .m-sub .m-holiday a.hgn-shop{display:inline-flex;padding:0 18px 0 20px;font-size:11px;line-height:1}
+    .m-sub .m-holiday a.hgn-shop{display:inline-flex;padding:0 0 4px;font-size:14px;line-height:1.2}
     .m-holiday-visual{position:relative;display:block;height:150px;margin-bottom:16px;border-radius:14px;overflow:hidden}
     .m-holiday .hgn-eyebrow{margin-bottom:12px}
     .m-holiday .hgn-t{min-height:64px;padding:10px 12px;grid-template-columns:28px 1fr;column-gap:10px}

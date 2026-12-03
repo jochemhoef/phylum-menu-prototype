@@ -830,9 +830,13 @@ html.pb-lock, html.pb-lock body { overflow: hidden; }
   .tw-grid {
     display: flex;
     gap: 28px;
-    margin-inline: -20px;
-    padding: 0 20px 8px;
+    margin: -16px -20px -8px;
+    padding: 16px 20px;
     overflow-x: auto;
+    /* A rail only ever moves sideways: never let it scroll up and slide the set titles out of view. */
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 20px;
     scrollbar-width: none;
@@ -841,6 +845,9 @@ html.pb-lock, html.pb-lock body { overflow: hidden; }
   .tw-grid::-webkit-scrollbar { display: none; }
   .tw-grid > * { flex: 0 0 min(86vw, 400px); scroll-snap-align: start; }
   .tw-grid > .tw-more { flex-basis: min(70vw, 300px); }
+  /* In a rail, cards fade in as they slide into view, without rising (which made the rail taller). */
+  .js-motion .tw-grid > .pg:not(.is-in), .js-motion .tw-grid > .tw-fill:not(.is-in) { translate: none; }
+  .tw-grid > .tw-fill { position: relative; top: auto; align-self: stretch; }
   .pg-title { font-size: 28px; }
   .pg-hint-t { display: none; }
   .pg-hint { width: 38px; height: 38px; padding: 0; justify-content: center; }
