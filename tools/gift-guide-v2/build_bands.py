@@ -2,7 +2,7 @@
 
 A  "Frieze":       square tiles, each a full-bleed Bauhaus shape: the four tier icons plus dots and
                    triangles, repeated as one rhythm.
-B  "Small world":  a parade of triangle firs and lollipop trees, hung with dots, on colour-block ground.
+B  "Small world":  a parade of triangle firs, lollipop trees and Palm Springs palms, hung with dots, on colour-block ground.
 
 Both tile horizontally (background-repeat: repeat-x), so they run any width.
 Usage: python3 tools/gift-guide-v2/build_bands.py
@@ -113,14 +113,37 @@ def dome(cx, r, col, dot):
     return f'<path d="M{f(cx - r)} {GROUND}A{f(r)} {f(r)} 0 0 1 {f(cx + r)} {GROUND}Z" fill="{col}"/>' + circle(cx, GROUND - r - 12, 6, dot)
 
 
+# Palm: a leaning trunk, drooping fronds and two coconuts. Palm Springs, after all.
+def palm(cx, h, lean, frond, frond2):
+    top = (cx + lean, GROUND - h)
+    out = [f'<path d="M{f(cx - 5)} {GROUND}Q{f(cx + lean * 0.15 - 4)} {f(GROUND - h * 0.55)} {f(top[0] - 3)} {f(top[1] + 2)}'
+           f'L{f(top[0] + 3)} {f(top[1] + 2)}Q{f(cx + lean * 0.15 + 4)} {f(GROUND - h * 0.55)} {f(cx + 5)} {GROUND}Z" fill="{C["espresso"]}"/>']
+    # trunk rings
+    for k in (0.28, 0.5, 0.72):
+        y = GROUND - h * k
+        x = cx + lean * (k ** 1.6)
+        out.append(rect(x - 5, y - 1.2, 10, 2.6, C['sun']))
+    # fronds: (angle in degrees from straight up, length, colour)
+    for ang, ln, col in ((-118, 36, frond), (-78, 42, frond2), (-36, 34, frond), (36, 36, frond2), (78, 42, frond), (118, 34, frond2), (0, 26, frond2)):
+        a = math.radians(ang)
+        ex, ey = top[0] + math.sin(a) * ln, top[1] - math.cos(a) * ln + ln * 0.42
+        mx, my = top[0] + math.sin(a) * ln * 0.55, top[1] - math.cos(a) * ln * 0.55 - 6
+        nx, ny = -math.cos(a) * 13, -math.sin(a) * 13
+        out.append(f'<path d="M{f(top[0])} {f(top[1])}Q{f(mx + nx)} {f(my + ny)} {f(ex)} {f(ey)}Q{f(mx - nx * 0.15)} {f(my - ny * 0.15 + 9)} {f(top[0])} {f(top[1])}Z" fill="{col}"/>')
+    out.append(circle(top[0] - 4.5, top[1] + 5, 4.6, C['terra']) + circle(top[0] + 4.5, top[1] + 6, 4.6, C['sun']))
+    return ''.join(out)
+
+
 xs = [40 + i * 60 for i in range(16)]
-kinds = ['fir', 'lolly', 'fir', 'dome', 'fir', 'lolly', 'fir', 'tri',
-         'fir', 'lolly', 'fir', 'dome', 'fir', 'lolly', 'fir', 'tri']
+kinds = ['fir', 'lolly', 'fir', 'palm', 'fir', 'lolly', 'dome', 'palm',
+         'fir', 'lolly', 'fir', 'palm', 'fir', 'lolly', 'fir', 'tri']
 firs = [(C['teal'], C['citrus'], C['sun']), (C['olive'], C['apricot'], C['sun']), (C['terra'], C['citrus'], C['sun']),
         (C['espresso'], C['sun'], C['sun']), (C['aqua'], C['terra'], C['sun']), (C['sage'], C['citrus'], C['sun']),
         (C['rust'], C['apricot'], C['sun']), (C['teal'], C['apricot'], C['sun'])]
 lollies = [(C['sun'], C['terra']), (C['apricot'], C['olive']), (C['aqua'], C['teal']), (C['citrus'], C['sun'])]
-heights = [108, 84, 96, 0, 116, 78, 100, 0, 104, 90, 92, 0, 112, 80, 98, 0]
+heights = [100, 84, 92, 106, 108, 78, 0, 98, 100, 90, 88, 110, 106, 80, 96, 0]
+palms = [(8, C['teal'], C['olive']), (-6, C['sage'], C['teal']), (10, C['olive'], C['sage'])]
+pi = 0
 fi = li = 0
 for x, kind, h in zip(xs, kinds, heights):
     if kind == 'fir':
@@ -129,6 +152,9 @@ for x, kind, h in zip(xs, kinds, heights):
     elif kind == 'lolly':
         col, centre = lollies[li % len(lollies)]; li += 1
         parts.append(lolly(x, h, col, centre))
+    elif kind == 'palm':
+        lean, f1, f2 = palms[pi % len(palms)]; pi += 1
+        parts.append(palm(x, h, lean, f1, f2))
     elif kind == 'dome':
         parts.append(dome(x, 24, C['apricot'] if x < 480 else C['citrus'], C['terra']))
     else:

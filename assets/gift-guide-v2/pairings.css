@@ -188,9 +188,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  padding: 7%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
+  object-fit: cover;
+  object-position: 50% 50%;
   transition: transform 0.9s var(--ease), opacity 0.5s var(--ease), filter 0.5s var(--ease);
 }
 .pg-tile:hover img, .pg-tile.is-lit img { transform: scale(1.05); }
@@ -214,7 +213,6 @@
 .pg-tile.has-q .pg-tile-q { scale: 1; }
 
 /* Colour switcher: arrows at the photo's edges, the colour named in a frosted pill below. */
-.pg-tile.has-sw img { padding: 7% 7% 20%; }
 .pg-sw { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .pg-sw-b {
   position: absolute;
@@ -513,10 +511,6 @@
   border-radius: 20px;
   background: color-mix(in srgb, var(--fg) 7%, transparent);
 }
-/* One big cropped icon bleeds off the corner, like a poster. */
-.tw-fill-big { position: absolute; z-index: -1; right: -10%; bottom: -34%; width: min(56%, 420px); aspect-ratio: 1; opacity: 0.12; pointer-events: none; }
-.tw-fill-big .gi * { fill: var(--fg); }
-.tw-fill:not(.is-wide) .tw-fill-big { width: 70%; right: -18%; bottom: -26%; }
 .tw-fill[hidden] { display: none; }
 /* The message: a recipient line, a hint bubble and the link it carries. */
 .tw-msg { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; width: 100%; max-width: 360px; }
@@ -588,9 +582,13 @@
 .tw-fill-go:hover .tw-fill-go-a svg { rotate: -45deg; }
 .tw-fill-go:active { transform: scale(0.97); }
 .tw-fill-go:focus:not(:focus-visible) { outline: none; }
-.tw-fill.is-wide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(32px, 4vw, 72px); }
-.tw-fill.is-wide .tw-msg { justify-self: center; }
-.tw-fill:not(.is-wide) .tw-msg { max-width: 320px; margin-bottom: 8px; }
+.tw-fill { container-type: inline-size; }
+.tw-fill-in { display: flex; flex-direction: column; gap: 32px; }
+.tw-fill-in .tw-msg { max-width: 340px; }
+@container (min-width: 680px) {
+  .tw-fill-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(40px, 5cqw, 72px); }
+  .tw-fill-in .tw-msg { justify-self: center; max-width: 360px; }
+}
 @media (prefers-reduced-motion: reduce) { .tw-msg-dots i { animation: none; } }
 
 /* Homepage: a "see them all" tile closes the row. */

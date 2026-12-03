@@ -180,13 +180,17 @@
   /* =========================================================
      2. REASONS: pulled up from the FAQ
      ========================================================= */
-  .gg-reasons { background: var(--linen); padding: clamp(56px, 6vw, 96px) 0; }
-  .gg-reasons-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 4vw, 72px); }
-  .gg-reason { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 22px; align-items: start; }
-  .gg-reason-art { width: 64px; height: 64px; }
+  /* Reasons: one tight strip of three, split by hairlines. */
+  .gg-reasons { background: var(--linen); padding: clamp(28px, 2.8vw, 40px) 0; }
+  .gg-reasons-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gg-reason { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 18px; align-items: center; padding: 4px clamp(20px, 2.8vw, 44px); }
+  .gg-reason:first-child { padding-left: 0; }
+  .gg-reason:last-child { padding-right: 0; }
+  .gg-reason + .gg-reason { border-left: 1px solid rgba(62, 43, 48, 0.14); }
+  .gg-reason-art { width: 48px; height: 48px; }
   .gg-reason-art svg { display: block; width: 100%; height: 100%; }
-  .gg-reason h2 { font-family: var(--serif); font-size: clamp(26px, 2.2vw, 34px); line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
-  .gg-reason p { margin-top: 10px !important; font-size: 15px; line-height: 1.5; color: var(--ink-soft); max-width: 26em; }
+  .gg-reason h2 { font-family: var(--serif); font-size: clamp(20px, 1.6vw, 24px); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+  .gg-reason p { margin-top: 5px !important; font-size: 14px; line-height: 1.45; color: var(--ink-soft); max-width: 30em; text-wrap: pretty; }
   .gg-reason strong { font-weight: 500; color: var(--terracotta); }
 
   /* =========================================================
@@ -216,7 +220,7 @@
   .js-motion .gg-door[data-reveal] { transition: opacity 1s var(--ease) var(--d, 0s), translate 1.2s var(--ease) var(--d, 0s), transform 0.9s var(--ease), box-shadow 0.9s var(--ease); }
   .gg-door-art { width: clamp(64px, 6vw, 96px); height: clamp(64px, 6vw, 96px); margin-bottom: auto; transform-origin: 30% 70%; transition: transform 1.1s var(--ease); }
   .gg-door-art .gi { display: block; width: 100%; height: 100%; overflow: visible; }
-  .gg-door-name { margin-top: 28px; transition: translate 0.9s var(--ease); font-size: clamp(34px, 3.2vw, 52px); line-height: 0.92; letter-spacing: -0.045em; color: var(--accent); }
+  .gg-door-name { margin-top: 28px; font-family: var(--serif); font-weight: 300; letter-spacing: -0.03em !important; transition: translate 0.9s var(--ease); font-size: clamp(34px, 3.2vw, 52px); line-height: 0.92; letter-spacing: -0.045em; color: var(--accent); }
   .gg-door-range { font-size: 16px; }
   .gg-door-n { font-size: 14px; color: var(--soft); }
   .gg-door-go { position: absolute; top: clamp(22px, 2vw, 32px); right: clamp(22px, 2vw, 32px); width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); transition: background-color 0.6s var(--ease), border-color 0.6s var(--ease), color 0.6s var(--ease); }
@@ -378,8 +382,9 @@
     .gg-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .gg-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 14px; }
     .gg-date { grid-row: auto; grid-template-rows: none; }
-    .gg-reasons-grid { grid-template-columns: 1fr; gap: 28px; }
-    .gg-reason { max-width: 640px; }
+    .gg-reasons-grid { grid-template-columns: 1fr; }
+    .gg-reason { padding: 18px 0 !important; border-left: 0 !important; }
+    .gg-reason + .gg-reason { border-top: 1px solid rgba(62, 43, 48, 0.14); }
   }
   @media (max-width: 899px) {
     .gg-hero-grid { grid-template-columns: 1fr; min-height: 0; padding-top: 0; gap: 8px; }
@@ -469,15 +474,15 @@
     <div class="gg-wrap gg-reasons-grid">
       <div class="gg-reason" data-reveal>
         <div class="gg-reason-art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="40" rx="3" fill="#B6E4E5"/><rect x="29" y="18" width="6" height="40" fill="#407575"/><rect x="6" y="34" width="52" height="6" fill="#407575"/><circle cx="23" cy="12" r="8" fill="#F2A900"/><circle cx="41" cy="12" r="8" fill="#CC6118"/></svg></div>
-        <div><h2>Wrapped by hand, on the house.</h2><p>Every order, online or in the shop, leaves in our blue marbled paper and cotton cord. Gift notes are written by hand.</p></div>
+        <div><h2>Wrapped by hand, on the house.</h2><p>Blue marbled paper, cotton cord and a handwritten note on every order.</p></div>
       </div>
       <div class="gg-reason" data-reveal style="--d: 0.08s">
         <div class="gg-reason-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M2 58A30 30 0 0 1 62 58Z" fill="#F1EE80"/><circle cx="32" cy="58" r="12" fill="#F2A900"/><polygon points="32,4 42,22 22,22" fill="#CC6118"/></svg></div>
-        <div><h2>Free shipping on orders of $150 or more.</h2><p>Standard delivery in the contiguous U.S. Plenty of pairings get you there on their own.</p></div>
+        <div><h2>Free shipping over $150.</h2><p>Across the contiguous U.S. Plenty of pairings get there on their own.</p></div>
       </div>
       <div class="gg-reason" data-reveal style="--d: 0.16s">
         <div class="gg-reason-art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#3E2B30"/><polygon points="32,8 35.6,22.5 47,12.9 41.4,26.7 56.3,25.7 43.6,33.6 56.3,41.5 41.4,40.4 47,54.3 35.6,44.6 32,59.1 28.4,44.6 17,54.3 22.6,40.4 7.7,41.5 20.4,33.6 7.7,25.7 22.6,26.7 17,12.9 28.4,22.5" transform="translate(0 -1.5)" fill="#F2A900"/></svg></div>
-        <div><h2>Order by Dec 11 for Christmas Eve.</h2><p><strong data-days="2026-12-11T15:00:00-08:00">Nine days left</strong> for standard shipping. Priority runs to Dec 15, and locals get free delivery.</p></div>
+        <div><h2>Order by Dec 11 for Christmas Eve.</h2><p><strong data-days="2026-12-11T15:00:00-08:00">Nine days left</strong> for standard shipping. Priority runs to Dec 15.</p></div>
       </div>
     </div>
   </section>

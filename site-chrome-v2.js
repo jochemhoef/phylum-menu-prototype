@@ -275,20 +275,15 @@
       '</a></li>').join('');
   }
 
-  function holidayBand() {
-    const b = document.documentElement.getAttribute('data-band') === 'b' ? 'b' : 'a';
-    return '<span class="hgn-band hgn-band--' + b + '" aria-hidden="true"></span>';
-  }
-
   function holidayMenuHTML() {
     return '<div class="mega-inner mega-holiday">' +
       '<a class="hgn-visual" href="' + GUIDE + '#top" tabindex="-1" aria-hidden="true">' +
         '<span class="hgn-photo"></span>' +
-        '<span class="hgn-paper">This year’s paper</span>' + holidayBand() +
+        '<span class="hgn-paper">This year’s paper</span>' +
       '</a>' +
       '<div class="hgn-body">' +
         '<span class="hgn-eyebrow">Phylum holiday gift guide</span>' +
-        '<p class="hgn-title">Thirty-seven pairings,<br>four budgets.</p>' +
+        '<p class="hgn-title">Good taste,<br>in four budgets.</p>' +
         '<ul class="hgn-tiles">' + holidayTiles('hgn-t') + '</ul>' +
         '<div class="hgn-foot">' +
           '<a class="hgn-shop" href="' + GUIDE + '#top">Shop holiday gifts' + GG_ARROW + '</a>' +
@@ -300,7 +295,7 @@
 
   function holidayMobileHTML() {
     return '<div class="m-holiday">' +
-      '<a class="m-holiday-visual" href="' + GUIDE + '#top"><span class="hgn-photo"></span>' + holidayBand() + '</a>' +
+      '<a class="m-holiday-visual" href="' + GUIDE + '#top"><span class="hgn-photo"></span></a>' +
       '<span class="hgn-eyebrow">Phylum holiday gift guide</span>' +
       '<ul class="hgn-tiles">' + holidayTiles('hgn-t') + '</ul>' +
       '<a class="hgn-shop" href="' + GUIDE + '#top">Shop holiday gifts' + GG_ARROW + '</a>' +
@@ -319,10 +314,6 @@
     .hgn-photo{position:absolute;inset:0;background:url("assets/mega-nav-v2/gifts-wrapping-768.webp") center 30%/cover no-repeat;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
     .hgn-visual:hover .hgn-photo,.nav-item.open .hgn-photo{transform:scale(1.04)}
     .hgn-paper{position:absolute;left:16px;top:16px;padding:7px 12px 6px;border-radius:999px;background:rgba(62,43,48,.86);color:#F1EE80;font:500 10px/1 "PPNeueMontreal","Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-    .hgn-band{position:absolute;left:0;right:0;bottom:0;height:44px;background:url("assets/gift-guide-v2/band-a.svg") repeat-x 0 0/auto 100%;animation:hgn-band 40s linear infinite}
-    .hgn-band--b{height:64px;background-image:url("assets/gift-guide-v2/band-b.svg");background-position:0 100%;animation-name:hgn-band-b}
-    @keyframes hgn-band{to{background-position:-352px 0}}
-    @keyframes hgn-band-b{to{background-position:-384px 100%}}
     .hgn-body{display:flex;flex-direction:column;padding:32px 36px 26px}
     .hgn-eyebrow{display:block;font:500 11px/1.2 "PPNeueMontreal","Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#CC6118}
     .hgn-title{margin:10px 0 20px;font-family:"GTAlpinaLight",Georgia,serif;font-weight:300;font-size:30px;line-height:1.04;letter-spacing:-.02em;color:#3E2B30}
@@ -357,15 +348,13 @@
     .m-sub .m-holiday a.m-holiday-visual{display:block;padding:0}
     .m-sub .m-holiday a.hgn-shop{display:inline-flex;padding:0 18px 0 20px;font-size:11px;line-height:1}
     .m-holiday-visual{position:relative;display:block;height:150px;margin-bottom:16px;border-radius:14px;overflow:hidden}
-    .m-holiday .hgn-band{height:30px}
-    .m-holiday .hgn-band--b{height:44px}
     .m-holiday .hgn-eyebrow{margin-bottom:12px}
     .m-holiday .hgn-t{min-height:64px;padding:10px 12px;grid-template-columns:28px 1fr;column-gap:10px}
     .m-holiday .hgn-t-icon{width:28px;height:28px}
     .m-holiday .hgn-t-name{font-size:18px}
     .m-holiday .hgn-t-range{font-size:11px}
     .m-holiday .hgn-shop{margin-top:14px}
-    @media (prefers-reduced-motion:reduce){.hgn-band{animation:none}.hgn-photo,.hgn-t,.hgn-t-icon{transition:none}}
+    @media (prefers-reduced-motion:reduce){.hgn-photo,.hgn-t,.hgn-t-icon{transition:none}}
   `;
 
   /* Only the gift-guide pages opt in, so the other prototypes keep the current Gifts menu. */
