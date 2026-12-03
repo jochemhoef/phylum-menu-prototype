@@ -450,6 +450,9 @@
   }
   @media (max-width: 759px) {
     .gg-h1 { font-size: clamp(44px, 12.4vw, 64px); }
+    /* Phones: the buttons stack at one shared, full width. */
+    .gg-ctas { flex-direction: column; align-items: stretch; }
+    .gg-ctas .gg-btn { justify-content: center; }
     .gg-hang-tag { gap: 1px; padding: 6px 14px 5px; border-radius: 14px; font-size: 11.5px; line-height: 1.1; margin-top: 10px; }
     .gg-hang-tag small { font-size: 9px; letter-spacing: 0.09em; }
     /* Phones: stagger the drops so no tag lands on a neighbour. */
@@ -509,7 +512,7 @@
       <div class="gg-hero-copy">
         <p class="gg-eyebrow gg-rise" style="--d: 0.2s">Holiday Gift Guide 2026</p>
         <h1 class="gg-h1 gg-rise" id="gg-title" style="--d: 0.3s"><span class="gg-s">Phylum holiday</span> gift guide.</h1>
-        <p class="gg-hero-sub gg-rise" style="--d: 0.5s">We did the wandering, the second-guessing and the “will they actually like it?” for you, then wrapped it all up in four budgets. Take the whole set, change a color, add a few more, or keep just the piece you love.</p>
+        <p class="gg-hero-sub gg-rise" style="--d: 0.5s">Our shop team played elf this year, pairing their favorite finds into <span style="white-space: nowrap">ready-to-give</span> sets across four budgets. Take the whole set, change a color, add a few more, or keep just the piece you love.</p>
         <div class="gg-ctas gg-rise" style="--d: 0.65s">
           <a class="gg-btn gg-btn--terra" href="#pairings">Shop holiday gifts <span class="gg-arrow" aria-hidden="true">→</span></a>
           <button type="button" class="gg-btn gg-btn--line" data-share="" data-share-title="the Phylum holiday gift guide" data-share-tier="exceptional"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.6 11.4l2.8-2.8M9.3 6.3l1.1-1.1a3 3 0 0 1 4.3 4.3l-1.1 1.1M10.7 13.7l-1.1 1.1a3 3 0 0 1-4.3-4.3l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Send a hint</button>
