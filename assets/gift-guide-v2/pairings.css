@@ -670,6 +670,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  width: max-content; /* without this, left: 50% squeezes it to half the screen on phones */
   max-width: min(560px, calc(100vw - 32px));
   padding: 12px 22px 12px 14px;
   border-radius: 999px;

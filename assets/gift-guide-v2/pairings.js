@@ -987,9 +987,20 @@
       p.root.classList.add("is-hinted");
       p.root.insertAdjacentHTML("afterbegin", '<p class="pg-hinted">' + icon(p.tier.id) + "<span>Someone hopes you’ll pick this one</span></p>");
     }
+    // On phones a world is a sideways rail: bring the hinted pairing to the front of it first.
+    var grid = p && p.root.closest("[data-grid]");
+    if (grid && grid.scrollWidth > grid.clientWidth + 1) {
+      grid.scrollLeft += p.root.getBoundingClientRect().left - grid.getBoundingClientRect().left - parseFloat(getComputedStyle(grid).paddingLeft || 0);
+    }
     setTimeout(function () {
-      var y = target.getBoundingClientRect().top + scrollY - (p ? 160 : 72);
-      window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+      // Clear the fixed nav and the budget bar (when the page has one), with room for the hint label.
+      var nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 78;
+      var dock = document.querySelector("[data-dock]");
+      // Measured by layout, not on screen: a pairing waiting to fade in still sits 40px low.
+      var top = 0;
+      for (var el = target; el; el = el.offsetParent) top += el.offsetTop;
+      var y = top - nav - (dock ? dock.offsetHeight : 0) - (p ? 36 : 0);
+      window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
       setTimeout(function () { showToast("Psst. Somebody dropped a hint about " + name + ".", { tier: p ? p.tier.id : tier.id, ms: 6500 }); }, 600);
     }, 500);
   }
