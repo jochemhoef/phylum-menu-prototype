@@ -249,25 +249,76 @@
     transition: translate 0.6s var(--ease), visibility 0s linear 0.6s;
   }
   .gg-dock.is-shown { translate: 0 0; visibility: visible; transition: translate 0.6s var(--ease), visibility 0s; }
-  .gg-dock-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 64px; }
-  .gg-dock-tiers { display: flex; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-  .gg-dock-tiers::-webkit-scrollbar { display: none; }
+  .gg-dock-in { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px; height: 76px; }
+  .gg-dock-label { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); white-space: nowrap; }
+  .gg-dock-label i { width: 22px; height: 1px; background: var(--hair); }
+
+  /* A segmented track: one coloured thumb slides to the world you're in. */
+  .gg-seg {
+    position: relative;
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--linen);
+    box-shadow: inset 0 0 0 1px rgba(62, 43, 48, 0.06);
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .gg-seg::-webkit-scrollbar { display: none; }
+  .gg-seg-thumb {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: var(--w, 0px);
+    border-radius: 999px;
+    background: var(--bg);
+    box-shadow: 0 8px 18px -10px rgba(30, 22, 24, 0.55), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+    overflow: hidden;
+    opacity: 0;
+    translate: var(--x, 0px) 0;
+    transition: translate 0.7s var(--ease), width 0.7s var(--ease), background-color 0.6s var(--ease), opacity 0.4s var(--ease);
+  }
+  .gg-seg.has-thumb .gg-seg-thumb { opacity: 1; }
+  /* How far through this world you've scrolled. */
+  .gg-seg-prog { position: absolute; left: 22px; right: 22px; bottom: 6px; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 18%, transparent); }
+  .gg-seg-prog::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform-origin: 0 50%; scale: var(--p, 0) 1; transition: scale 0.25s linear, background-color 0.6s var(--ease); }
   .gg-chip {
+    position: relative;
+    z-index: 1;
     flex: 0 0 auto;
-    display: inline-flex; align-items: center; gap: 10px;
-    height: 44px; padding: 0 18px 0 8px;
+    display: grid;
+    grid-template-columns: 28px auto;
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    row-gap: 3px;
+    align-items: center;
+    height: 52px;
+    padding: 0 22px 0 12px;
     border-radius: 999px;
     color: var(--espresso);
-    font-size: 14px; text-decoration: none; white-space: nowrap;
-    transition: background-color 0.5s var(--ease), color 0.5s var(--ease);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.5s var(--ease), background-color 0.4s var(--ease);
   }
-  .gg-chip .gi { width: 28px; height: 28px; flex: 0 0 auto; transition: transform 0.6s var(--ease); }
-  .gg-chip small { font-size: 13px; color: var(--ink-soft); transition: color 0.5s var(--ease); }
-  .gg-chip:hover { background: var(--linen); }
+  .gg-chip .gi { grid-row: 1 / 3; width: 28px; height: 28px; transition: transform 0.7s var(--ease); }
+  .gg-chip span { align-self: end; font-family: var(--serif); font-weight: 300; font-size: 18px; line-height: 1; letter-spacing: -0.01em; transition: color 0.5s var(--ease); }
+  .gg-chip small { align-self: start; font-size: 10.5px; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); transition: color 0.5s var(--ease); }
+  .gg-chip:not(.is-on):hover { background: rgba(62, 43, 48, 0.05); }
   .gg-chip:hover .gi { transform: rotate(-12deg) scale(1.08); }
-  .gg-chip.is-on { background: var(--bg); color: var(--fg); }
+  .gg-chip[data-tier="exceptional"]:hover .gi { transform: rotate(20deg) scale(1.08); }
+  .gg-chip.is-on { color: var(--fg); }
+  .gg-chip.is-on span { color: var(--accent); }
   .gg-chip.is-on small { color: var(--soft); }
   .gg-chip:focus-visible { outline: 2px solid var(--espresso); outline-offset: 2px; }
+
+  .gg-dock-end { display: flex; align-items: center; justify-content: flex-end; gap: 18px; min-width: 0; }
+  .gg-dock-count { display: flex; align-items: baseline; gap: 4px; font-size: 13px; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; transition: opacity 0.4s var(--ease); }
+  .gg-dock-count b { font-family: var(--serif); font-weight: 300; font-size: 22px; line-height: 1; color: var(--espresso); }
+  .gg-dock-count[hidden] { display: flex; opacity: 0; }
   .gg-dock-hint { flex: 0 0 auto; height: 44px; padding: 0 18px 0 14px; gap: 8px; font-size: 12px; }
 
   /* =========================================================
@@ -386,6 +437,10 @@
     .gg-reason { padding: 18px 0 !important; border-left: 0 !important; }
     .gg-reason + .gg-reason { border-top: 1px solid rgba(62, 43, 48, 0.14); }
   }
+  @media (max-width: 1179px) {
+    .gg-dock-in { grid-template-columns: auto minmax(0, 1fr); }
+    .gg-dock-label { display: none; }
+  }
   @media (max-width: 899px) {
     .gg-hero-grid { grid-template-columns: 1fr; min-height: 0; padding-top: 0; gap: 8px; }
     .gg-mobile { order: -1; min-height: 0; height: clamp(300px, 82vw, 480px); margin-top: 0; }
@@ -410,12 +465,19 @@
     .gg-door-name { font-size: 30px; margin-top: 18px; }
     .gg-door-range { font-size: 14px; }
     .gg-door-n { font-size: 12px; }
-    .gg-chip { padding: 0 14px 0 6px; height: 40px; gap: 8px; }
+    .gg-dock-in { grid-template-columns: minmax(0, 1fr) auto; height: 64px; gap: 10px; }
+    .gg-dock-label, .gg-dock-count { display: none !important; }
+    .gg-seg { padding: 3px; }
+    .gg-seg-thumb { top: 3px; bottom: 3px; }
+    .gg-seg-prog { left: 16px; right: 16px; bottom: 4px; }
+    .gg-chip { grid-template-columns: 24px auto; column-gap: 8px; height: 42px; padding: 0 16px 0 9px; }
     .gg-chip small { display: none; }
-    .gg-chip .gi { width: 26px; height: 26px; }
+    .gg-chip { grid-template-rows: 1fr; }
+    .gg-chip .gi { grid-row: 1; }
+    .gg-chip span { grid-row: 1; align-self: center; font-size: 16px; line-height: 1.1; padding-bottom: 2px; }
+    .gg-chip .gi { width: 24px; height: 24px; }
     .gg-dock-hint .pg-hint-t { display: none; }
-    .gg-dock-hint { width: 40px; height: 40px; padding: 0; justify-content: center; }
-    .gg-dock-in { height: 58px; gap: 10px; }
+    .gg-dock-hint { width: 42px; height: 42px; padding: 0; justify-content: center; }
     .gg-dates { grid-template-columns: 1fr; }
     .gg-visit-photo { height: 420px; }
     .gg-visit-card { position: relative; left: auto; bottom: auto; width: auto; margin: -80px 16px 0; }
@@ -500,8 +562,12 @@
 
   <div class="gg-dock" data-dock>
     <div class="gg-wrap gg-dock-in">
-      <nav class="gg-dock-tiers" aria-label="Jump to a budget" data-dock-tiers></nav>
+      <p class="gg-dock-label" aria-hidden="true">Shop by budget<i></i></p>
+      <nav class="gg-seg" aria-label="Jump to a budget" data-dock-tiers><span class="gg-seg-thumb" aria-hidden="true" data-thumb><i class="gg-seg-prog"></i></span></nav>
+      <div class="gg-dock-end">
+        <p class="gg-dock-count" data-dock-count hidden><b data-dock-n>1</b><span>/</span><span data-dock-of>13</span>&nbsp;pairings</p>
       <button type="button" class="pg-hint gg-dock-hint" data-share="" data-share-title="the Phylum holiday gift guide" data-share-tier="thoughtful" aria-label="Send a hint: copy a link to the gift guide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.6 11.4l2.8-2.8M9.3 6.3l1.1-1.1a3 3 0 0 1 4.3 4.3l-1.1 1.1M10.7 13.7l-1.1 1.1a3 3 0 0 1-4.3-4.3l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="pg-hint-t">Send a hint</span><span class="pg-hint-ok" aria-hidden="true">Copied</span></button>
+      </div>
     </div>
   </div>
 
@@ -699,9 +765,25 @@
   var current = null;
   var worldsEl = document.querySelector("[data-gg-worlds]");
   var dockEl = document.querySelector("[data-dock]");
+  var thumb = document.querySelector("[data-thumb]");
+  var countEl = document.querySelector("[data-dock-count]");
+  var countN = document.querySelector("[data-dock-n]");
+  var countOf = document.querySelector("[data-dock-of]");
+  function placeThumb() {
+    var on = dock.querySelector(".gg-chip.is-on");
+    dock.classList.toggle("has-thumb", !!on);
+    if (!on) return;
+    thumb.style.setProperty("--x", on.offsetLeft + "px");
+    thumb.style.setProperty("--w", on.offsetWidth + "px");
+    thumb.setAttribute("data-tier", on.getAttribute("data-tier"));
+  }
+  window.addEventListener("resize", placeThumb);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeThumb);
   function setChip(id) {
     if (id === current) return;
+    var first = current === null;
     current = id;
+    if (first && thumb) thumb.style.transition = "none";
     chips.forEach(function (c) {
       var on = c.getAttribute("data-tier") === id;
       c.classList.toggle("is-on", on);
@@ -711,16 +793,28 @@
         if (r.left < box.left || r.right > box.right) dock.scrollTo({ left: c.offsetLeft - 12, behavior: reduce ? "auto" : "smooth" });
       } else c.removeAttribute("aria-current");
     });
+    placeThumb();
+    if (first && thumb) { void thumb.offsetWidth; thumb.style.transition = ""; }
   }
   function onScroll() {
-    var probe = innerHeight * 0.35, id = null;
+    var probe = innerHeight * 0.35, id = null, active = null;
     worlds.forEach(function (w) {
       var r = w.getBoundingClientRect();
-      if (r.top <= probe && r.bottom > probe) id = w.getAttribute("data-tier");
+      if (r.top <= probe && r.bottom > probe) { id = w.getAttribute("data-tier"); active = w; }
     });
     setChip(id);
+    /* Progress through the world, and which pairing you're on. */
+    if (active) {
+      var ar = active.getBoundingClientRect();
+      thumb.style.setProperty("--p", Math.max(0, Math.min(1, (probe - ar.top) / ar.height)).toFixed(3));
+      var pgs = active.querySelectorAll(".pg"), n = 0;
+      for (var k = 0; k < pgs.length; k++) if (pgs[k].getBoundingClientRect().top < probe + 120) n = k + 1;
+      countN.textContent = Math.max(1, n);
+      countOf.textContent = pgs.length;
+      countEl.hidden = false;
+    } else countEl.hidden = true;
     var wr = worldsEl.getBoundingClientRect();
-    var line = (parseFloat(getComputedStyle(root).getPropertyValue("--nav-h")) || 78) + 64;
+    var line = (parseFloat(getComputedStyle(root).getPropertyValue("--nav-h")) || 78) + 76;
     dockEl.classList.toggle("is-shown", wr.top < line && wr.bottom > line + 160);
   }
   var ticking = false;
