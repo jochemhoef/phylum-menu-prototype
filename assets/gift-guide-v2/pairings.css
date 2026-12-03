@@ -39,8 +39,8 @@
   --tile: #F1EFE8; --line: rgba(238, 238, 229, 0.26); --soft: rgba(238, 238, 229, 0.74); --ghost: 0.07;
 }
 [data-tier="exceptional"] {
-  --bg: var(--espresso); --fg: var(--linen); --accent: var(--apricot); --dot: var(--apricot);
-  --btn: var(--apricot); --btn-fg: var(--espresso); --btn-h: var(--linen); --btn-hf: var(--espresso);
+  --bg: var(--espresso); --fg: var(--linen); --accent: var(--sun); --dot: var(--sun);
+  --btn: var(--sun); --btn-fg: var(--espresso); --btn-h: var(--citrus); --btn-hf: var(--espresso);
   --tile: #F4EFEA; --line: rgba(238, 238, 229, 0.22); --soft: rgba(238, 238, 229, 0.72); --ghost: 0.06;
 }
 
