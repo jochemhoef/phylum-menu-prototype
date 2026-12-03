@@ -250,7 +250,7 @@
   const GG_STAR = '50,0 57.03,28.35 79.37,9.56 68.42,36.58 97.53,34.56 72.78,50 97.53,65.44 68.42,63.42 79.37,90.44 57.03,71.65 50,100 42.97,71.65 20.63,90.44 31.58,63.42 2.47,65.44 27.22,50 2.47,34.56 31.58,36.58 20.63,9.56 42.97,28.35';
   const GG_TIERS = [
     { id: 'thoughtful', name: 'Thoughtful', range: '$125 and under', icon: '<circle cx="50" cy="50" r="50" fill="#F1EE80"/><circle cx="50" cy="50" r="19.74" fill="#F2A900"/>' },
-    { id: 'delightful', name: 'Delightful', range: 'Under $250', icon: '<polygon points="50,0 100,100 0,100" fill="#CC6118"/><circle cx="50" cy="66.45" r="17.11" fill="#F2A900"/>' },
+    { id: 'delightful', name: 'Delightful', range: 'Under $250', icon: '<polygon points="50,0 100,100 0,100" fill="#407575"/><circle cx="50" cy="66.45" r="17.11" fill="#F2A900"/>' },
     { id: 'memorable', name: 'Memorable', range: 'Under $500', icon: '<rect width="100" height="100" fill="#FFBFAC"/><path d="M0 100A100 100 0 0 1 100 0V100Z" fill="#CC6118"/>' },
     { id: 'exceptional', name: 'Exceptional', range: '$500 and up', icon: '<polygon points="' + GG_STAR + '" fill="#F2A900"/><circle cx="50" cy="50" r="15.19" fill="#CC6118"/>' }
   ];

@@ -59,8 +59,8 @@ def cell(i, bg, *shapes):
 cell(0, C['teal'], lambda x: circle(x + 40, 40, 32, C['citrus']), lambda x: circle(x + 40, 40, 12.6, C['sun']))
 # 2 dots: four teal dots on citrus
 cell(1, C['citrus'], *[(lambda dx, dy: (lambda x: circle(x + dx, dy, 11, C['teal'])))(dx, dy) for dx in (22, 58) for dy in (22, 58)])
-# 3 Delightful: terracotta triangle, sun dot, on aqua
-cell(2, C['aqua'], lambda x: tri(x + 40, 8, x + 74, 72, x + 6, 72, C['terra']), lambda x: circle(x + 40, 51, 11, C['sun']))
+# 3 Delightful: teal triangle, sun dot, on aqua
+cell(2, C['aqua'], lambda x: tri(x + 40, 8, x + 74, 72, x + 6, 72, C['teal']), lambda x: circle(x + 40, 51, 11, C['sun']))
 # 4 triangles: two apricot triangles on terracotta
 cell(3, C['terra'], lambda x: tri(x + 22, 18, x + 38, 62, x + 6, 62, C['apricot']), lambda x: tri(x + 58, 18, x + 74, 62, x + 42, 62, C['apricot']))
 # 5 Memorable: terracotta quarter on apricot, full bleed

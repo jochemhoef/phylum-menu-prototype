@@ -98,8 +98,6 @@
   text-transform: uppercase;
   color: var(--fg);
 }
-.tw-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
-.tw-count { color: var(--soft); }
 .tw-voice { padding-bottom: 2px; }
 .tw-lede {
   font-family: var(--serif);

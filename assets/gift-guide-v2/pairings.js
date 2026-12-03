@@ -29,7 +29,7 @@
   var STAR = "50,0 57.03,28.35 79.37,9.56 68.42,36.58 97.53,34.56 72.78,50 97.53,65.44 68.42,63.42 79.37,90.44 57.03,71.65 50,100 42.97,71.65 20.63,90.44 31.58,63.42 2.47,65.44 27.22,50 2.47,34.56 31.58,36.58 20.63,9.56 42.97,28.35";
   var ICON = {
     thoughtful: '<circle class="gi-a" cx="50" cy="50" r="50" fill="#F1EE80"/><circle class="gi-b" cx="50" cy="50" r="19.74" fill="#F2A900"/>',
-    delightful: '<polygon class="gi-a" points="50,0 100,100 0,100" fill="#CC6118"/><circle class="gi-b" cx="50" cy="66.45" r="17.11" fill="#F2A900"/>',
+    delightful: '<polygon class="gi-a" points="50,0 100,100 0,100" fill="#407575"/><circle class="gi-b" cx="50" cy="66.45" r="17.11" fill="#F2A900"/>',
     memorable: '<rect class="gi-a" width="100" height="100" fill="#FFBFAC"/><path class="gi-b" d="M0 100A100 100 0 0 1 100 0V100Z" fill="#CC6118"/>',
     exceptional: '<polygon class="gi-a" points="' + STAR + '" fill="#F2A900"/><circle class="gi-b" cx="50" cy="50" r="15.19" fill="#CC6118"/>'
   };
@@ -794,11 +794,10 @@
   /* ---------- A tier world ---------- */
   function worldHead(tier, opts) {
     var h = opts.h || "h2";
-    var n = tier.sets.length;
     return '<header class="tw-head">' +
       '<div class="tw-id">' + icon(tier.id, "tw-icon") +
       '<div class="tw-id-t"><' + h + ' class="tw-name" id="' + (opts.idPrefix || "") + "tw-" + tier.id + '-t">' + esc(tier.name) + "</" + h + ">" +
-      '<p class="tw-range">' + esc(tier.range) + '<span class="tw-dot" aria-hidden="true"></span><span class="tw-count">' + word(n) + " pairings</span></p></div></div>" +
+      '<p class="tw-range">' + esc(tier.range) + "</p></div></div>" +
       '<div class="tw-voice"><p class="tw-lede">' + esc(tier.lede) + '</p><p class="tw-sub">' + esc(tier.sub) + "</p></div>" +
       "</header>";
   }
