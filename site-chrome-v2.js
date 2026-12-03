@@ -138,7 +138,9 @@
         const sub = document.createElement('div');
         sub.className = 'm-sub';
 
-        if (megaContent && megaContent.classList.contains('mega-promo')) {
+        if (megaContent && megaContent.classList.contains('mega-holiday')) {
+          sub.insertAdjacentHTML('beforeend', holidayMobileHTML());
+        } else if (megaContent && megaContent.classList.contains('mega-promo')) {
           const promo = document.createElement('div');
           promo.className = 'm-promo';
           promo.innerHTML = `
@@ -243,18 +245,130 @@
     }
   }
 
-  const GIFT_ICONS = {
-    thoughtful: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#407575"/><circle cx="50" cy="50" r="20" fill="#F1EE80"/></svg>',
-    delightful: '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,0 100,100 0,100" fill="#A34B14"/><circle cx="50" cy="67" r="17" fill="#F2A900"/></svg>',
-    memorable: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#FFBFAC"/><path d="M0 100A100 100 0 0 1 100 0V100Z" fill="#535538"/></svg>',
-    exceptional: '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,0 57,28 79,10 68,37 97,35 72,50 97,65 68,63 79,90 57,72 50,100 43,72 21,90 32,63 3,65 28,50 3,35 32,37 21,10 43,28" fill="#F2A900"/><circle cx="50" cy="50" r="15" fill="#A34B14"/></svg>'
-  };
+  /* ---------- Holiday gift guide: the Gifts menu becomes a preview of the guide ---------- */
+  const GUIDE = 'gift-guide-v2.html';
+  const GG_STAR = '50,0 57.03,28.35 79.37,9.56 68.42,36.58 97.53,34.56 72.78,50 97.53,65.44 68.42,63.42 79.37,90.44 57.03,71.65 50,100 42.97,71.65 20.63,90.44 31.58,63.42 2.47,65.44 27.22,50 2.47,34.56 31.58,36.58 20.63,9.56 42.97,28.35';
+  const GG_TIERS = [
+    { id: 'thoughtful', name: 'Thoughtful', range: '$125 and under', icon: '<circle cx="50" cy="50" r="50" fill="#F1EE80"/><circle cx="50" cy="50" r="19.74" fill="#F2A900"/>' },
+    { id: 'delightful', name: 'Delightful', range: 'Under $250', icon: '<polygon points="50,0 100,100 0,100" fill="#CC6118"/><circle cx="50" cy="66.45" r="17.11" fill="#F2A900"/>' },
+    { id: 'memorable', name: 'Memorable', range: 'Under $500', icon: '<rect width="100" height="100" fill="#FFBFAC"/><path d="M0 100A100 100 0 0 1 100 0V100Z" fill="#CC6118"/>' },
+    { id: 'exceptional', name: 'Exceptional', range: '$500 and up', icon: '<polygon points="' + GG_STAR + '" fill="#F2A900"/><circle cx="50" cy="50" r="15.19" fill="#CC6118"/>' }
+  ];
+  /* The guide's data file, when it is on the page, owns the price ranges. */
+  function ggTiers() {
+    const data = window.PHYLUM_GG && window.PHYLUM_GG.tiers;
+    if (!data) return GG_TIERS;
+    return GG_TIERS.map((t) => {
+      const d = data.find((x) => x.id === t.id);
+      return d ? Object.assign({}, t, { range: d.range || t.range, n: d.sets ? d.sets.length : 0 }) : t;
+    });
+  }
+  const ggIcon = (t) => '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + t.icon + '</svg>';
+  const GG_ARROW = '<svg class="hgn-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  function giftTierLink(id, price, name) {
-    return '<li><a href="gift-guide-v2.html#' + id + '"><span class="gifts-nav-mark" aria-hidden="true">' + GIFT_ICONS[id] + '</span><span class="gifts-nav-text"><span class="gifts-nav-price">' + price + '</span> <span class="gifts-nav-name">' + name + '</span></span></a></li>';
+  function holidayTiles(cls) {
+    return ggTiers().map((t) =>
+      '<li><a class="' + cls + ' hgn-t--' + t.id + '" href="' + GUIDE + '#' + t.id + '" data-gg-tier>' +
+        '<span class="hgn-t-icon">' + ggIcon(t) + '</span>' +
+        '<span class="hgn-t-name">' + t.name + '</span>' +
+        '<span class="hgn-t-range">' + t.range + '</span>' + GG_ARROW +
+      '</a></li>').join('');
   }
 
-  /* Holiday guide preview. Only the gift-guide pages opt in, so other prototypes keep the current Gifts menu. */
+  function holidayBand() {
+    const b = document.documentElement.getAttribute('data-band') === 'b' ? 'b' : 'a';
+    return '<span class="hgn-band hgn-band--' + b + '" aria-hidden="true"></span>';
+  }
+
+  function holidayMenuHTML() {
+    return '<div class="mega-inner mega-holiday">' +
+      '<a class="hgn-visual" href="' + GUIDE + '#top" tabindex="-1" aria-hidden="true">' +
+        '<span class="hgn-photo"></span>' +
+        '<span class="hgn-paper">This year’s paper</span>' + holidayBand() +
+      '</a>' +
+      '<div class="hgn-body">' +
+        '<span class="hgn-eyebrow">Phylum holiday gift guide</span>' +
+        '<p class="hgn-title">Thirty-seven pairings,<br>four budgets.</p>' +
+        '<ul class="hgn-tiles">' + holidayTiles('hgn-t') + '</ul>' +
+        '<div class="hgn-foot">' +
+          '<a class="hgn-shop" href="' + GUIDE + '#top">Shop holiday gifts' + GG_ARROW + '</a>' +
+          '<p class="hgn-perks"><span>Wrapped by hand, free</span><span>Free shipping over $150</span></p>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function holidayMobileHTML() {
+    return '<div class="m-holiday">' +
+      '<a class="m-holiday-visual" href="' + GUIDE + '#top"><span class="hgn-photo"></span>' + holidayBand() + '</a>' +
+      '<span class="hgn-eyebrow">Phylum holiday gift guide</span>' +
+      '<ul class="hgn-tiles">' + holidayTiles('hgn-t') + '</ul>' +
+      '<a class="hgn-shop" href="' + GUIDE + '#top">Shop holiday gifts' + GG_ARROW + '</a>' +
+    '</div>';
+  }
+
+  const HOLIDAY_NAV_CSS = `
+    a.nav-link{text-decoration:none;color:inherit}
+    @media (max-width:600px){.announce{font-size:11px;letter-spacing:.08em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 12px}}
+    body{overflow:visible !important}
+    body.menu-open{overflow:hidden !important}
+    .nav-item:not(.open) .mega{display:none !important}
+    .mega-inner.mega-holiday{display:grid;grid-auto-flow:row;grid-template-columns:38% 62%;width:min(860px,calc(100vw - 48px));min-height:360px;align-items:stretch;padding:0;background:#FBF9F4;color:#3E2B30}
+    .mega-holiday *{box-sizing:border-box}
+    .hgn-visual{position:relative;display:block;overflow:hidden;min-height:360px;background:#B6E4E5}
+    .hgn-photo{position:absolute;inset:0;background:url("assets/mega-nav-v2/gifts-wrapping-768.webp") center 30%/cover no-repeat;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+    .hgn-visual:hover .hgn-photo,.nav-item.open .hgn-photo{transform:scale(1.04)}
+    .hgn-paper{position:absolute;left:16px;top:16px;padding:7px 12px 6px;border-radius:999px;background:rgba(62,43,48,.86);color:#F1EE80;font:500 10px/1 "PPNeueMontreal","Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+    .hgn-band{position:absolute;left:0;right:0;bottom:0;height:44px;background:url("assets/gift-guide-v2/band-a.svg") repeat-x 0 0/auto 100%;animation:hgn-band 40s linear infinite}
+    .hgn-band--b{height:64px;background-image:url("assets/gift-guide-v2/band-b.svg");background-position:0 100%;animation-name:hgn-band-b}
+    @keyframes hgn-band{to{background-position:-352px 0}}
+    @keyframes hgn-band-b{to{background-position:-384px 100%}}
+    .hgn-body{display:flex;flex-direction:column;padding:32px 36px 26px}
+    .hgn-eyebrow{display:block;font:500 11px/1.2 "PPNeueMontreal","Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#CC6118}
+    .hgn-title{margin:10px 0 20px;font-family:"GTAlpinaLight",Georgia,serif;font-weight:300;font-size:30px;line-height:1.04;letter-spacing:-.02em;color:#3E2B30}
+    .hgn-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .hgn-tiles li{margin:0;padding:0}
+    .hgn-t{position:relative;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;min-height:70px;padding:12px 14px;border-radius:14px;text-decoration:none;background:var(--t-bg);color:var(--t-fg);overflow:hidden;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s cubic-bezier(.16,1,.3,1)}
+    .hgn-t--thoughtful{--t-bg:#407575;--t-fg:#EEEEE5;--t-ac:#F1EE80}
+    .hgn-t--delightful{--t-bg:#B6E4E5;--t-fg:#3E2B30;--t-ac:#B4520F}
+    .hgn-t--memorable{--t-bg:#535538;--t-fg:#EEEEE5;--t-ac:#FFBFAC}
+    .hgn-t--exceptional{--t-bg:#3E2B30;--t-fg:#EEEEE5;--t-ac:#F2A900}
+    .hgn-t-icon{grid-row:1/3;width:34px;height:34px;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+    .hgn-t-icon svg{display:block;width:100%;height:100%;overflow:visible}
+    .hgn-t-name{align-self:end;font-family:"GTAlpinaLight",Georgia,serif;font-weight:300;font-size:21px;line-height:1.05;letter-spacing:-.015em;color:var(--t-ac)}
+    .hgn-t-range{align-self:start;margin-top:3px;font:500 12px/1.2 "PPNeueMontreal","Helvetica Neue",Arial,sans-serif;color:var(--t-fg);opacity:.82}
+    .hgn-arrow{width:16px;height:16px;flex:0 0 auto}
+    .hgn-t .hgn-arrow{position:absolute;right:14px;top:50%;margin-top:-8px;color:var(--t-fg);opacity:0;translate:-6px 0;transition:opacity .4s,translate .5s cubic-bezier(.16,1,.3,1)}
+    .hgn-t:hover,.hgn-t:focus-visible{transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(62,43,48,.45)}
+    .hgn-t:hover .hgn-arrow,.hgn-t:focus-visible .hgn-arrow{opacity:1;translate:0 0}
+    .hgn-t:hover .hgn-t-icon,.hgn-t:focus-visible .hgn-t-icon{transform:rotate(-8deg) scale(1.08)}
+    .hgn-t--exceptional:hover .hgn-t-icon{transform:rotate(18deg) scale(1.08)}
+    .hgn-t:focus-visible{outline:2px solid #3E2B30;outline-offset:2px}
+    .hgn-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto;padding-top:20px}
+    .hgn-shop{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px 0 20px;border-radius:999px;background:#CC6118;color:#FBF9F4 !important;text-decoration:none;font:500 11px/1 "PPNeueMontreal","Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;flex:0 0 auto;transition:background-color .3s}
+    .hgn-shop:hover{background:#3E2B30}
+    .hgn-shop .hgn-arrow{transition:translate .4s cubic-bezier(.16,1,.3,1)}
+    .hgn-shop:hover .hgn-arrow{translate:3px 0}
+    .hgn-perks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font:500 11.5px/1.3 "PPNeueMontreal","Helvetica Neue",Arial,sans-serif;color:rgba(62,43,48,.66)}
+    .hgn-perks span{display:inline-flex;align-items:center;gap:7px}
+    .hgn-perks span::before{content:"";width:6px;height:6px;border-radius:50%;background:#F2A900}
+    .m-holiday{padding:4px 24px 26px}
+    .m-sub .m-holiday a.hgn-t{display:grid;padding:10px 12px;font-size:inherit;line-height:inherit;color:var(--t-fg)}
+    .m-sub .m-holiday a.m-holiday-visual{display:block;padding:0}
+    .m-sub .m-holiday a.hgn-shop{display:inline-flex;padding:0 18px 0 20px;font-size:11px;line-height:1}
+    .m-holiday-visual{position:relative;display:block;height:150px;margin-bottom:16px;border-radius:14px;overflow:hidden}
+    .m-holiday .hgn-band{height:30px}
+    .m-holiday .hgn-band--b{height:44px}
+    .m-holiday .hgn-eyebrow{margin-bottom:12px}
+    .m-holiday .hgn-t{min-height:64px;padding:10px 12px;grid-template-columns:28px 1fr;column-gap:10px}
+    .m-holiday .hgn-t-icon{width:28px;height:28px}
+    .m-holiday .hgn-t-name{font-size:18px}
+    .m-holiday .hgn-t-range{font-size:11px}
+    .m-holiday .hgn-shop{margin-top:14px}
+    @media (prefers-reduced-motion:reduce){.hgn-band{animation:none}.hgn-photo,.hgn-t,.hgn-t-icon{transition:none}}
+  `;
+
+  /* Only the gift-guide pages opt in, so the other prototypes keep the current Gifts menu. */
   function applyHolidayGifts(mount) {
     if (!document.body.hasAttribute('data-holiday-nav')) return;
     const item = Array.prototype.find.call(mount.querySelectorAll('.nav-item'), (node) => {
@@ -262,65 +376,29 @@
       return label && label.textContent.trim() === 'Gifts';
     });
     if (!item) return;
+    /* Gifts now goes straight to the guide; the old gifts page is hidden. */
     const link = document.createElement('a');
     link.className = 'nav-link';
-    link.href = 'gift-guide-v2.html';
+    link.href = GUIDE;
     link.setAttribute('aria-haspopup', 'true');
     link.setAttribute('aria-expanded', 'false');
     link.textContent = 'Gifts';
     item.replaceChild(link, item.querySelector('.nav-link'));
+    item.setAttribute('data-holiday', '');
     const mega = item.querySelector('.mega');
     if (!mega) return;
-    mega.innerHTML = '<div class="mega-inner mega-gifts">' +
-      '<a class="mega-feature has-photo" href="gift-guide-v2.html">' +
-        '<div class="feature-img" data-feat="gifts"></div>' +
-        '<div class="gifts-nav-band" aria-hidden="true">' +
-          '<i style="--c:#407575"></i><i style="--c:#F1EE80"></i><i style="--c:#A34B14"></i><i style="--c:#F2A900"></i>' +
-          '<i style="--c:#535538"></i><i style="--c:#FFBFAC"></i><i style="--c:#407575"></i><i style="--c:#F1EE80"></i>' +
-          '<i style="--c:#A34B14"></i><i style="--c:#F2A900"></i><i style="--c:#535538"></i><i style="--c:#FFBFAC"></i>' +
-        '</div>' +
-        '<div class="feature-body">' +
-          '<span class="feature-eyebrow">Phylum holiday gift guide</span>' +
-          '<div class="feature-title">Thoughtful to exceptional</div>' +
-          '<span class="feature-cta">Shop holiday gifts</span>' +
-        '</div>' +
-      '</a>' +
-      '<div class="mega-col">' +
-        '<span class="col-label">Shop by budget</span>' +
-        '<ul class="col-list">' +
-          giftTierLink('thoughtful', 'Under $100', 'Thoughtful') +
-          giftTierLink('delightful', 'Under $250', 'Delightful') +
-          giftTierLink('memorable', 'Under $500', 'Memorable') +
-          giftTierLink('exceptional', '$500+', 'Exceptional') +
-          '<li><a class="gifts-nav-shop" href="gift-guide-v2.html">Shop holiday gifts</a></li>' +
-        '</ul>' +
-      '</div>' +
-    '</div>';
+    mega.innerHTML = holidayMenuHTML();
+    /* On the guide itself, a tier link scrolls in place, so close the menu behind it. */
+    mega.addEventListener('click', (e) => {
+      if (!e.target.closest('a')) return;
+      item.classList.remove('open');
+      link.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('nav-open');
+    });
     if (!document.getElementById('holiday-gifts-nav')) {
       const style = document.createElement('style');
       style.id = 'holiday-gifts-nav';
-      style.textContent = [
-        'a.nav-link{text-decoration:none;color:inherit}',
-        '.feature-img[data-feat="gifts"]{background-image:url("assets/mega-nav-v2/gifts-wrapping-768.webp")}',
-        '@media (max-width:600px){.announce{font-size:11px;letter-spacing:.08em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 12px}}',
-        'body{overflow:visible !important}',
-        'body.menu-open{overflow:hidden !important}',
-        '.nav-item:not(.open) .mega{display:none !important}',
-        '.mega-inner.mega-gifts{display:grid;grid-auto-flow:unset;grid-auto-columns:unset;grid-template-columns:minmax(200px,42%) minmax(0,1fr);width:min(860px,calc(100vw - 48px));min-height:320px}',
-        '.mega-gifts .mega-feature{width:auto;min-height:100%;border-radius:0}',
-        '.mega-gifts .feature-body{bottom:36px}',
-        '.mega-gifts .gifts-nav-band{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;height:36px}',
-        '.mega-gifts .gifts-nav-band i{flex:1;background:var(--c,#407575)}',
-        '.mega-gifts .gifts-nav-band i:nth-child(odd){clip-path:circle(34% at 50% 50%)}',
-        '.mega-gifts .gifts-nav-band i:nth-child(even){clip-path:polygon(50% 10%, 90% 90%, 10% 90%)}',
-        '.mega-gifts .mega-col{min-width:0;padding:28px 32px 24px}',
-        '.mega-gifts .col-list a{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}',
-        '.mega-gifts .gifts-nav-mark{flex:0 0 36px;width:36px;height:36px}',
-        '.mega-gifts .gifts-nav-mark svg{display:block;width:100%;height:100%}',
-        '.mega-gifts .gifts-nav-price{display:block;font-size:15px;line-height:1.2}',
-        '.mega-gifts .gifts-nav-name{display:block;font-family:Georgia,serif;font-weight:300;font-size:14px;opacity:.72}',
-        '.mega-gifts .gifts-nav-shop{margin-top:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}'
-      ].join('');
+      style.textContent = HOLIDAY_NAV_CSS;
       document.head.appendChild(style);
     }
   }

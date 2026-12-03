@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-guide-url="gift-guide-v2.html">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Homepage with the Phylum holiday gift guide</title>
-<meta name="description" content="Homepage preview: a holiday takeover of the Akira hero, then the Phylum holiday gift guide pairings.">
+<meta name="description" content="Homepage preview: a holiday takeover of the shop hero, then the Phylum holiday gift guide pairings.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/event/phylum-sun.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
@@ -15,111 +15,265 @@
   @font-face { font-family: "PPNeueMontreal"; src: url("https://cdn.shopify.com/s/files/1/0683/2196/8279/files/PPNeueMontreal-Medium.woff2?v=1751331964") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 
   :root {
-    --olive: #535538; --sage: #8A8E4F; --teal: #407575; --aqua: #B6E4E5;
-    --espresso: #3E2B30; --linen: #EEEEE5; --light: #F7F6F0; --sun: #F2A900;
+    --olive: #535538; --teal: #407575; --aqua: #B6E4E5;
+    --espresso: #3E2B30; --linen: #EEEEE5; --paper: #FBF9F4; --sun: #F2A900;
     --terracotta: #CC6118; --apricot: #FFBFAC; --citrus: #F1EE80;
-    --serif: "GTAlpinaLight", Georgia, serif;
+    --serif: "GTAlpinaLight", "Iowan Old Style", Palatino, Georgia, serif;
     --sans: "PPNeueMontreal", "Helvetica Neue", Arial, sans-serif;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --gut: clamp(20px, 4.5vw, 72px);
+    --band-a: url("assets/gift-guide-v2/band-a.svg");
+    --band-b: url("assets/gift-guide-v2/band-b.svg");
   }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--linen); }
+  body { margin: 0; background: var(--paper); }
+  #site-chrome { display: contents; }
   .tp-page .nav-version-switcher { display: none !important; }
   body.chrome-loading main { visibility: hidden; }
   main { overflow-x: clip; font-family: var(--sans); font-weight: 500; color: var(--espresso); -webkit-font-smoothing: antialiased; font-synthesis: none; }
-  main *, main *::before, main *::after { box-sizing: border-box; }
-  main img { display: block; max-width: 100%; }
-  main p, main h1, main h2, main h3, main h4 { margin: 0; }
-  main ul { margin: 0; padding: 0; list-style: none; }
-  main button, main input, main select { font: inherit; color: inherit; }
-  main :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  :where(main) *, :where(main) *::before, :where(main) *::after { box-sizing: border-box; }
+  :where(main) img { display: block; max-width: 100%; }
+  :where(main) p, :where(main) h1, :where(main) h2, :where(main) h3 { margin: 0; }
+  :where(main) ul { margin: 0; padding: 0; list-style: none; }
+  .hp-wrap { width: min(1440px, calc(100% - 2 * var(--gut))); margin-inline: auto; }
+  .hp-icon { display: inline-block; flex: 0 0 auto; }
+  .hp-icon .gi, .hp-orn .gi { display: block; width: 100%; height: 100%; overflow: visible; }
 
+  /* ---------- Hero: a static holiday takeover of the shop photo ---------- */
   .hp-hero {
     position: relative;
     isolation: isolate;
     display: flex;
     align-items: flex-end;
-    min-height: max(620px, calc(100svh - var(--nav-h, 78px) - 36px));
-    padding: 120px 0 calc(clamp(64px, 8vw, 120px) + 24px);
-    color: #fbfaf7;
+    min-height: max(640px, calc(100svh - var(--nav-h, 78px) - 36px));
+    padding: 160px 0 calc(clamp(48px, 5vw, 80px) + 80px);
+    color: var(--paper);
     background: #2a211c;
     overflow: hidden;
   }
-  .hp-hero-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-  .hp-hero::after {
+  [data-band="b"] .hp-hero { padding-bottom: calc(clamp(48px, 5vw, 80px) + clamp(104px, 10vw, 150px)); }
+  .hp-hero-img { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+  .hp-hero::before {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: -1;
-    background: linear-gradient(180deg, rgba(20, 18, 14, 0.10) 0%, rgba(20, 18, 14, 0.40) 45%, rgba(20, 18, 14, 0.72) 100%);
+    z-index: -2;
+    background:
+      linear-gradient(90deg, rgba(30, 22, 24, 0.66) 0%, rgba(30, 22, 24, 0.28) 46%, rgba(30, 22, 24, 0) 70%),
+      linear-gradient(180deg, rgba(30, 22, 24, 0.12) 0%, rgba(30, 22, 24, 0.08) 40%, rgba(30, 22, 24, 0.7) 100%);
   }
-  .hp-hero-img { object-position: 60% 50%; }
-  .hp-hero-inner { width: min(1440px, calc(100% - clamp(20px, 4.5vw, 72px) * 2)); margin: 0 auto; }
+  .hp-hero-inner { position: relative; }
   .hp-kicker {
-    margin-bottom: 16px;
-    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px !important;
+    font-size: 12.5px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #f1ee80;
-    text-shadow: 0 1px 12px rgba(20, 18, 14, 0.45);
+    color: var(--citrus);
   }
+  .hp-kicker .hp-icon { width: 22px; height: 22px; }
   .hp-hero-title {
-    max-width: 11em;
     font-family: var(--serif);
     font-weight: 300;
-    font-size: clamp(48px, 7vw, 108px);
-    line-height: 0.92;
-    letter-spacing: -0.04em;
-    text-wrap: balance;
+    font-size: clamp(56px, 8.4vw, 136px);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    text-shadow: 0 2px 40px rgba(30, 22, 24, 0.25);
   }
-  .hp-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hp-hero-title span { display: block; }
+  .hp-hero-title em { font-style: normal; color: var(--sun); }
+  .hp-hero-lede { max-width: 30em; margin-top: 24px !important; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; color: rgba(251, 249, 244, 0.86); }
+  .hp-hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-top: 34px; }
   .hp-btn {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-height: 52px;
-    padding: 0 26px;
+    gap: 12px;
+    height: 58px;
+    padding: 0 26px 0 30px;
     border-radius: 999px;
-    background: #f2a900;
-    color: #3e2b30;
-    font-size: 12.5px;
+    background: var(--sun);
+    color: var(--espresso);
+    font-size: 13px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     text-decoration: none;
+    transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
   }
-  .hp-btn:hover { background: #fbfaf7; }
-  .hp-btn:focus-visible { outline: 2px solid #f1ee80; outline-offset: 3px; }
-  .hp-next { padding: 72px clamp(20px, 4.5vw, 72px) 120px; text-align: center; color: #5c4e50; font-size: 14px; letter-spacing: 0.04em; }
-  .hgg-cart-n {
-    position: absolute; top: 2px; right: -2px; min-width: 17px; height: 17px; padding: 0 5px;
-    border-radius: 999px; background: #a34b14; color: #fff;
-    font: 500 10px/17px "PPNeueMontreal", system-ui, sans-serif; text-align: center; pointer-events: none;
+  .hp-btn svg { width: 16px; height: 16px; transition: translate 0.45s var(--ease); }
+  .hp-btn:hover { background: var(--paper); }
+  .hp-btn:hover svg { translate: 4px 0; }
+  .hp-btn:focus-visible { outline: 2px solid var(--citrus); outline-offset: 3px; }
+  .hp-perks { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: rgba(251, 249, 244, 0.9); }
+  .hp-perks li { display: inline-flex; align-items: center; gap: 10px; }
+  .hp-perks .hp-icon { width: 16px; height: 16px; }
+
+  /* Ornaments: the four tier shapes, hung in the shop window. */
+  .hp-orns { position: absolute; inset: 0; z-index: -1; pointer-events: none; container-type: size; }
+  .hp-orn { position: absolute; top: 0; left: var(--x); width: var(--w); display: flex; flex-direction: column; align-items: center; translate: -50% 0; }
+  .hp-orn-sway { display: flex; flex-direction: column; align-items: center; width: 100%; transform-origin: 50% 0; }
+  .hp-orn-thread { width: 1px; height: var(--drop); background: linear-gradient(rgba(251, 249, 244, 0.25), rgba(251, 249, 244, 0.7)); }
+  .hp-orn-shape { width: 100%; aspect-ratio: 1; filter: drop-shadow(0 22px 26px rgba(20, 14, 16, 0.35)); }
+  .hp-orn--1 { --x: 41%; --w: clamp(54px, 6.4vw, 104px); --drop: 15cqh; --sway: 7s; --sd: -2s; }
+  .hp-orn--2 { --x: 52%; --w: clamp(40px, 4.4vw, 72px); --drop: 6cqh; --sway: 6s; --sd: -4s; }
+  .hp-orn--3 { --x: 62%; --w: clamp(60px, 7vw, 116px); --drop: 23cqh; --sway: 8s; --sd: -1s; }
+  .hp-orn--4 { --x: 73%; --w: clamp(48px, 5.4vw, 90px); --drop: 9cqh; --sway: 6.6s; --sd: -3s; }
+  .hp-orn--5 { --x: 84%; --w: clamp(64px, 7.6vw, 124px); --drop: 17cqh; --sway: 9s; --sd: -5s; }
+  .hp-orn--6 { --x: 93%; --w: clamp(36px, 3.8vw, 60px); --drop: 4cqh; --sway: 7.4s; --sd: -6s; }
+  .js-motion .hp-orn { translate: -50% calc(-100% - 40px); transition: translate 1.9s var(--ease) var(--dd, 0.3s); }
+  .js-motion.is-ready .hp-orn { translate: -50% 0; }
+  .hp-orn--2 { --dd: 0.42s; } .hp-orn--3 { --dd: 0.54s; } .hp-orn--4 { --dd: 0.66s; } .hp-orn--5 { --dd: 0.78s; } .hp-orn--6 { --dd: 0.9s; }
+  .js-motion .hp-orn-sway { animation: hp-sway var(--sway) ease-in-out var(--sd) infinite alternate; }
+  @keyframes hp-sway { from { rotate: -2.4deg; } to { rotate: 2.4deg; } }
+
+  .js-motion .hp-rise { opacity: 0; translate: 0 22px; transition: opacity 1.1s var(--ease) var(--d, 0s), translate 1.3s var(--ease) var(--d, 0s); }
+  .js-motion.is-ready .hp-rise { opacity: 1; translate: 0 0; }
+
+  /* The band sits along the bottom of the photo, like a shelf edge. */
+  .hp-band { position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: var(--band-a) repeat-x 0 0 / auto 100%; }
+  [data-band="b"] .hp-band { height: clamp(104px, 10vw, 150px); background-image: var(--band-b); background-position: 0 100%; }
+  .js-motion .hp-band { animation: hp-band 60s linear infinite; }
+  [data-band="b"].js-motion .hp-band { animation-name: hp-band-b; }
+  @keyframes hp-band { to { background-position: -640px 0; } }
+  @keyframes hp-band-b { to { background-position: -960px 100%; } }
+
+  /* ---------- The pairings module ---------- */
+  .hgm { padding-top: clamp(80px, 9vw, 140px); background: var(--paper); color: var(--espresso); }
+  .hgm-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 120px); align-items: end; }
+  .hgm-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); }
+  .hgm-eyebrow .hp-icon { width: 18px; height: 18px; }
+  .hgm-title { margin-top: 18px !important; font-size: clamp(44px, 5.4vw, 88px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 500; }
+  .hgm-title span { display: block; font-family: var(--serif); font-weight: 300; letter-spacing: -0.035em; }
+  .hgm-lede { max-width: 32em; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.55; color: #6A5D5F; }
+  .hgm-all { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding-bottom: 5px; border-bottom: 1px solid currentColor; color: var(--espresso); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+  .hgm-all svg { width: 15px; height: 15px; transition: translate 0.4s var(--ease); }
+  .hgm-all:hover svg { translate: 4px 0; }
+
+  /* Tabs: each budget is a chip in its own colour. */
+  .hm-tabs { display: flex; gap: 10px; margin: clamp(40px, 4.5vw, 64px) auto 0; padding: 0 0 clamp(28px, 3vw, 40px); width: min(1440px, calc(100% - 2 * var(--gut))); overflow-x: auto; overflow-y: visible; scrollbar-width: none; }
+  .hm-tabs::-webkit-scrollbar { display: none; }
+  .hm-tab {
+    position: relative;
+    flex: 1 1 0;
+    min-width: max-content;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 22px 12px 12px;
+    border: 1px solid rgba(62, 43, 48, 0.14);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--espresso);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.45s var(--ease), border-color 0.45s var(--ease), color 0.45s var(--ease);
   }
-  .hgg-cart-n:empty, .hgg-cart-n:not(.is-on) { display: none; }
+  .hm-tab .hm-tab-i { flex: 0 0 auto; display: block; width: 44px; height: 44px; overflow: visible; transition: transform 0.7s var(--ease); }
+  .hm-tab-t { display: flex; flex-direction: column; gap: 5px; }
+  .hm-tab-n { font-family: var(--serif); font-weight: 300; font-size: clamp(21px, 1.7vw, 26px); line-height: 1; letter-spacing: -0.02em; }
+  .hm-tab-r { font-size: 12.5px; line-height: 1; color: #6A5D5F; transition: color 0.45s var(--ease); }
+  .hm-tab:hover { border-color: rgba(62, 43, 48, 0.4); }
+  .hm-tab:hover .hm-tab-i { transform: rotate(-10deg) scale(1.06); }
+  .hm-tab[data-tier="exceptional"]:hover .hm-tab-i { transform: rotate(18deg) scale(1.06); }
+  .hm-tab[aria-selected="true"] { background: var(--bg); border-color: var(--bg); color: var(--accent); }
+  .hm-tab[aria-selected="true"] .hm-tab-r { color: var(--fg); opacity: 0.8; }
+  .hm-tab[data-tier="delightful"][aria-selected="true"] { color: #B4520F; }
+  .hm-tab:focus-visible { outline: 2px solid var(--espresso); outline-offset: 3px; }
+  .hm-stage .tw { padding-top: clamp(64px, 6.5vw, 104px); }
+
+  /* The last cell becomes a full-width "see them all" banner. */
+  @media (min-width: 760px) {
+    .hm-stage .tw-more { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: clamp(20px, 3vw, 48px); min-height: 0; padding: clamp(24px, 2.6vw, 40px) clamp(24px, 3vw, 48px); }
+    .hm-stage .tw-more-art { flex: 0 0 auto; margin: 0; }
+    .hm-stage .tw-more-art .gi { width: clamp(52px, 4.6vw, 72px) !important; height: clamp(52px, 4.6vw, 72px) !important; }
+    .hm-stage .tw-more-n { font-size: clamp(36px, 3.4vw, 52px); white-space: nowrap; }
+    .hm-stage .tw-more-t { flex: 1; max-width: none; }
+    .hm-stage .tw-more-go { margin: 0; white-space: nowrap; }
+  }
+
+  .hp-next { padding: 72px var(--gut) 120px; text-align: center; color: #6A5D5F; font-size: 14px; letter-spacing: 0.04em; }
+
+  @media (max-width: 899px) {
+    .hgm-head { grid-template-columns: 1fr; }
+    .hp-orn--1 { --x: 46%; } .hp-orn--2 { --x: 58%; } .hp-orn--6 { display: none; }
+  }
+  @media (max-width: 759px) {
+    .hp-hero { min-height: max(600px, calc(100svh - 64px - 36px)); padding: 220px 0 104px; }
+    [data-band="b"] .hp-hero { padding-bottom: 136px; }
+    .hp-hero::before { background: linear-gradient(180deg, rgba(30, 22, 24, 0.05) 0%, rgba(30, 22, 24, 0.2) 35%, rgba(30, 22, 24, 0.8) 100%); }
+    .hp-orn--1 { --x: 14%; --w: 58px; --drop: 9cqh; }
+    .hp-orn--2 { --x: 34%; --w: 40px; --drop: 4cqh; }
+    .hp-orn--3 { --x: 55%; --w: 64px; --drop: 14cqh; }
+    .hp-orn--4 { --x: 76%; --w: 46px; --drop: 5cqh; }
+    .hp-orn--5 { --x: 91%; --w: 56px; --drop: 18cqh; }
+    .hp-band { height: 56px; }
+    [data-band="b"] .hp-band { height: 92px; }
+    .hp-btn { height: 54px; }
+    .hm-tab { flex: 0 0 auto; padding: 8px 16px 8px 8px; gap: 10px; }
+    .hm-tab .hm-tab-i { width: 34px; height: 34px; }
+    .hm-tab-n { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js-motion .hp-orn, .js-motion .hp-rise { translate: none !important; opacity: 1 !important; transition: none !important; }
+    .js-motion .hp-orn-sway, .js-motion .hp-band { animation: none !important; }
+  }
 </style>
 <link rel="stylesheet" href="assets/gift-guide-v2/pairings.css">
 <script>
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-motion");
+  (function () {
+    var d = document.documentElement;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("js-motion");
+    d.setAttribute("data-band", new URLSearchParams(location.search).get("band") === "b" ? "b" : "a");
+  })();
 </script>
 </head>
 <body class="tp-page hp-preview" data-holiday-nav>
 <div id="site-chrome"></div>
 <main id="main">
 
-<!-- Static holiday takeover of the Akira landing image. -->
-<!-- Headline copy is still open. Placeholder: "Be gifted at gifting". -->
+<!-- Static holiday takeover of the shop hero. The headline is a placeholder from Eric's ideas until Phylum picks one. -->
 <section class="hp-hero" aria-labelledby="hp-hero-title">
   <img class="hp-hero-img" src="https://shopphylum.com/cdn/shop/files/PHYLUM-hero-image-v2.webp?v=1753144069&amp;width=2400" srcset="https://shopphylum.com/cdn/shop/files/PHYLUM-hero-image-v2.webp?v=1753144069&amp;width=1200 1200w, https://shopphylum.com/cdn/shop/files/PHYLUM-hero-image-v2.webp?v=1753144069&amp;width=2400 2400w" sizes="100vw" alt="Inside the PHYLUM shop in Palm Springs: plywood shelves of ceramics and glass, cactus by the window." fetchpriority="high">
-  <div class="hp-hero-inner">
-    <p class="hp-kicker">Phylum holiday gift guide</p>
-    <h1 class="hp-hero-title" id="hp-hero-title">Be gifted at gifting</h1>
-    <div class="hp-hero-ctas">
-      <a class="hp-btn" href="gift-guide-v2.html">Shop holiday gifts</a>
+  <div class="hp-orns" aria-hidden="true">
+    <span class="hp-orn hp-orn--1"><span class="hp-orn-sway"><span class="hp-orn-thread"></span><span class="hp-orn-shape" data-icon="thoughtful"></span></span></span>
+    <span class="hp-orn hp-orn--2"><span class="hp-orn-sway"><span class="hp-orn-thread"></span><span class="hp-orn-shape" data-icon="memorable"></span></span></span>
+    <span class="hp-orn hp-orn--3"><span class="hp-orn-sway"><span class="hp-orn-thread"></span><span class="hp-orn-shape" data-icon="delightful"></span></span></span>
+    <span class="hp-orn hp-orn--4"><span class="hp-orn-sway"><span class="hp-orn-thread"></span><span class="hp-orn-shape" data-icon="thoughtful"></span></span></span>
+    <span class="hp-orn hp-orn--5"><span class="hp-orn-sway"><span class="hp-orn-thread"></span><span class="hp-orn-shape" data-icon="exceptional"></span></span></span>
+    <span class="hp-orn hp-orn--6"><span class="hp-orn-sway"><span class="hp-orn-thread"></span><span class="hp-orn-shape" data-icon="memorable"></span></span></span>
+  </div>
+  <div class="hp-hero-inner hp-wrap">
+    <p class="hp-kicker hp-rise" style="--d:.1s"><span class="hp-icon" data-icon="exceptional"></span>Phylum holiday gift guide</p>
+    <h1 class="hp-hero-title hp-rise" id="hp-hero-title" style="--d:.2s"><span>Be <em>gifted</em></span><span>at gifting.</span></h1>
+    <p class="hp-hero-lede hp-rise" style="--d:.3s">Thirty-seven pairings across four budgets, put together by the people who stock our shelves.</p>
+    <div class="hp-hero-row hp-rise" style="--d:.4s">
+      <a class="hp-btn" href="gift-guide-v2.html">Shop holiday gifts<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="hp-perks">
+        <li><span class="hp-icon" data-icon="thoughtful"></span>Wrapped by hand, on the house</li>
+        <li><span class="hp-icon" data-icon="delightful"></span>Free shipping over $150</li>
+      </ul>
     </div>
   </div>
+  <span class="hp-band" aria-hidden="true"></span>
 </section>
 
-<section class="pg-module" data-pairings="module" aria-labelledby="hgg-title"></section>
+<!-- The pairings module: same behaviour as the guide, three sets per budget. -->
+<section class="hgm" aria-labelledby="hgm-title">
+  <div class="hp-wrap hgm-head">
+    <div>
+      <p class="hgm-eyebrow"><span class="hp-icon" data-icon="thoughtful"></span>Phylum holiday gift guide</p>
+      <h2 class="hgm-title" id="hgm-title">Paired by us.<span>Perfected by you.</span></h2>
+    </div>
+    <div>
+      <p class="hgm-lede">Every pairing starts under its budget. Take the whole set, change a color, add a second, or keep just the piece you love.</p>
+      <a class="hgm-all" href="gift-guide-v2.html#pairings">See the whole guide<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+  <div data-gg-module data-limit="3"></div>
+</section>
 
 <div class="hp-next">
   <p>The rest of the homepage continues here, unchanged.</p>
@@ -128,5 +282,19 @@
 <script src="assets/gift-guide-v2/tiers.js"></script>
 <script src="assets/gift-guide-v2/pairings.js"></script>
 <script src="site-chrome-v2.js"></script>
+<script>
+  (function () {
+    if (window.PhylumGG) {
+      Array.prototype.forEach.call(document.querySelectorAll("main [data-icon]"), function (n) {
+        if (!n.firstChild) n.innerHTML = window.PhylumGG.icon(n.getAttribute("data-icon"));
+      });
+    }
+    function ready() {
+      if (document.body.classList.contains("chrome-loading")) return setTimeout(ready, 60);
+      requestAnimationFrame(function () { document.documentElement.classList.add("is-ready"); });
+    }
+    setTimeout(ready, 60);
+  })();
+</script>
 </body>
 </html>
