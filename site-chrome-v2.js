@@ -332,7 +332,7 @@
     .hgn-t--thoughtful{--t-bg:#407575;--t-fg:#EEEEE5;--t-ac:#F1EE80}
     .hgn-t--delightful{--t-bg:#B6E4E5;--t-fg:#3E2B30;--t-ac:#B4520F}
     .hgn-t--memorable{--t-bg:#535538;--t-fg:#EEEEE5;--t-ac:#FFBFAC}
-    .hgn-t--exceptional{--t-bg:#3E2B30;--t-fg:#EEEEE5;--t-ac:#F2A900}
+    .hgn-t--exceptional{--t-bg:#3E2B30;--t-fg:#EEEEE5;--t-ac:#FFBFAC}
     .hgn-t-icon{grid-row:1/3;width:34px;height:34px;transition:transform .7s cubic-bezier(.16,1,.3,1)}
     .hgn-t-icon svg{display:block;width:100%;height:100%;overflow:visible}
     .hgn-t-name{align-self:end;font-family:"GTAlpinaLight",Georgia,serif;font-weight:300;font-size:21px;line-height:1.05;letter-spacing:-.015em;color:var(--t-ac)}

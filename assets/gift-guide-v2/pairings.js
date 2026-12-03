@@ -165,6 +165,10 @@
     var base = document.querySelector("[data-gg-worlds]") ? pageUrl() : guideUrl();
     return slug ? base + "?hint=" + encodeURIComponent(slug) : base;
   }
+  function sent(btn) {
+    var fill = btn.closest && btn.closest(".tw-fill");
+    if (fill) fill.classList.add("is-sent");
+  }
   function share(btn) {
     var slug = btn.getAttribute("data-share") || "";
     var title = btn.getAttribute("data-share-title") || "the Phylum holiday gift guide";
@@ -173,14 +177,15 @@
     var text = slug ? "Hint, hint: " + title + ", from the Phylum holiday gift guide." : "Hint, hint: the Phylum holiday gift guide.";
     var touch = window.matchMedia("(pointer: coarse)").matches;
     if (touch && navigator.share) {
-      navigator.share({ title: title, text: text, url: url }).then(function () { burst(btn); }).catch(function () {});
+      navigator.share({ title: title, text: text, url: url }).then(function () { burst(btn); sent(btn); }).catch(function () {});
       return;
     }
     copyText(url).then(function () {
       burst(btn);
       btn.classList.add("is-copied");
-      setTimeout(function () { btn.classList.remove("is-copied"); }, 2400);
-      showToast(slug ? "Link to " + title + " copied. Hint dropped." : "Link copied. Now, hint away.", { tier: tier });
+      setTimeout(function () { btn.classList.remove("is-copied"); }, 3200);
+      sent(btn);
+      showToast("Link copied. Paste it in a text to drop the hint.", { tier: tier, ms: 4200 });
       say("Link copied");
     }, function () {
       window.prompt("Copy this link:", url);
@@ -776,13 +781,27 @@
     memorable: "Dropping hints for something that lasts?",
     exceptional: "Has everything, except one of these?"
   };
+  var BUBBLE = {
+    thoughtful: "Hint, hint. Anything from here would make my holiday.",
+    delightful: "Not that I’m hinting, but I’d open any of these first.",
+    memorable: "Something to keep forever? Start here.",
+    exceptional: "I know I’m hard to shop for. This should help."
+  };
+  /* A hint tile: a little text message, ready to send. */
   function fillerHtml(tier) {
     return '<aside class="tw-fill" aria-label="Send a hint">' +
       '<div class="tw-fill-big" aria-hidden="true">' + icon(tier.id) + "</div>" +
-      '<div class="tw-fill-art" aria-hidden="true">' + icon(tier.id) + icon(tier.id) + icon(tier.id) + icon(tier.id) + icon(tier.id) + "</div>" +
+      '<div class="tw-msg" aria-hidden="true">' +
+        '<p class="tw-msg-to">To: <span>whoever’s shopping for you</span></p>' +
+        '<p class="tw-msg-b">' + esc(BUBBLE[tier.id]) + "</p>" +
+        '<p class="tw-msg-l"><span class="tw-msg-i">' + icon(tier.id) + '</span><span class="tw-msg-lt"><b>Phylum holiday gift guide</b><small>' + esc(tier.name) + " gifts, " + esc(tier.range.toLowerCase()) + "</small></span></p>" +
+        '<p class="tw-msg-s"><span class="tw-msg-dots"><i></i><i></i><i></i></span><span class="tw-msg-ok">Delivered</span></p>' +
+      "</div>" +
       '<div class="tw-fill-copy"><p class="tw-fill-t">' + esc(FILL[tier.id]) + "</p>" +
-      '<p class="tw-fill-p">Send the link to whoever’s shopping for you. We won’t say it came from you.</p>' +
-      '<button type="button" class="tw-fill-go" data-share="' + tier.id + '" data-share-title="' + esc(tier.name) + " gifts, " + esc(tier.range.toLowerCase()) + '" data-share-tier="' + tier.id + '">' + HINT + "<span>Copy a hint</span></button></div></aside>";
+      '<p class="tw-fill-p">Copy the link, then text it to whoever’s shopping for you. We won’t say it came from you.</p>' +
+      '<button type="button" class="tw-fill-go" data-share="' + tier.id + '" data-share-title="' + esc(tier.name) + " gifts, " + esc(tier.range.toLowerCase()) + '" data-share-tier="' + tier.id + '">' +
+        '<span class="tw-fill-go-a">' + HINT + "<span>Copy the link to send</span></span>" +
+        '<span class="tw-fill-go-b" aria-hidden="true">' + CHECK + "<span>Copied. Now paste it in a text</span></span></button></div></aside>";
   }
 
   var pairings = {};
