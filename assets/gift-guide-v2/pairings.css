@@ -580,7 +580,7 @@
 .js-motion .tw-fill:not(.is-in) .tw-msg-b, .js-motion .tw-fill:not(.is-in) .tw-msg-l { opacity: 0; scale: 0.6; }
 
 .tw-fill-t { font-family: var(--serif); font-weight: 300; font-size: clamp(30px, 2.6vw, 40px); line-height: 1.05; letter-spacing: -0.025em; max-width: 14em; text-wrap: balance; }
-.tw-fill-p { margin-top: 14px !important; max-width: 30em; font-size: 16px; line-height: 1.5; color: var(--soft); }
+.tw-fill-p { max-width: 30em; font-size: 16px; line-height: 1.5; color: var(--soft); }
 .tw-fill-go {
   position: relative;
   display: inline-grid;
@@ -607,11 +607,14 @@
 .tw-fill-go:active { transform: scale(0.97); }
 .tw-fill-go:focus:not(:focus-visible) { outline: none; }
 .tw-fill { container-type: inline-size; }
-.tw-fill-in { display: flex; flex-direction: column; gap: 32px; }
+/* The question first, then the text being sent, then how to send it. */
+.tw-fill-in { display: flex; flex-direction: column; gap: 28px; }
 .tw-fill-in .tw-msg { max-width: 340px; }
 @container (min-width: 680px) {
-  .tw-fill-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(40px, 5cqw, 72px); }
-  .tw-fill-in .tw-msg { justify-self: center; max-width: 360px; }
+  .tw-fill-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "t msg" "copy msg"; align-items: center; gap: 20px clamp(40px, 5cqw, 72px); }
+  .tw-fill-t { grid-area: t; align-self: end; }
+  .tw-fill-copy { grid-area: copy; align-self: start; }
+  .tw-fill-in .tw-msg { grid-area: msg; justify-self: center; max-width: 360px; }
 }
 @media (prefers-reduced-motion: reduce) { .tw-msg-dots i { animation: none; } }
 

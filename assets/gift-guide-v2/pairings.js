@@ -816,14 +816,14 @@
   /* A hint tile: a little text message, ready to send. */
   function fillerHtml(tier) {
     return '<aside class="tw-fill" aria-label="Send a hint">' +
-      '<div class="tw-fill-in"><div class="tw-msg" aria-hidden="true">' +
+      '<div class="tw-fill-in"><p class="tw-fill-t">' + esc(FILL[tier.id]) + "</p>" +
+      '<div class="tw-msg" aria-hidden="true">' +
         '<p class="tw-msg-to">To: <span>whoever’s shopping for you</span></p>' +
         '<p class="tw-msg-b">' + esc(BUBBLE[tier.id]) + "</p>" +
         '<p class="tw-msg-l"><span class="tw-msg-i">' + icon(tier.id) + '</span><span class="tw-msg-lt"><b>Phylum holiday gift guide</b><small>' + esc(tier.name) + " gifts, " + esc(tier.range.toLowerCase()) + "</small></span></p>" +
         '<p class="tw-msg-s"><span class="tw-msg-dots"><i></i><i></i><i></i></span><span class="tw-msg-ok">Delivered</span></p>' +
       "</div>" +
-      '<div class="tw-fill-copy"><p class="tw-fill-t">' + esc(FILL[tier.id]) + "</p>" +
-      '<p class="tw-fill-p">Copy the link, then text it to whoever’s shopping for you. We won’t say it came from you.</p>' +
+      '<div class="tw-fill-copy"><p class="tw-fill-p">Copy the link, then text it to whoever’s shopping for you. We won’t say it came from you.</p>' +
       '<button type="button" class="tw-fill-go" data-share="' + tier.id + '" data-share-title="' + esc(tier.name) + " gifts, " + esc(tier.range.toLowerCase()) + '" data-share-tier="' + tier.id + '">' +
         '<span class="tw-fill-go-a">' + HINT + "<span>Copy the link to send</span></span>" +
         '<span class="tw-fill-go-b" aria-hidden="true">' + CHECK + "<span>Copied. Now paste it in a text</span></span></button></div></div></aside>";
