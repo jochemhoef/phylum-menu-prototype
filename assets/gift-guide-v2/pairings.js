@@ -84,7 +84,32 @@
   }
   function srcset(src) {
     if (!src || src.indexOf("cdn.shopify.com") === -1) return "";
-    return img(src, 360) + " 360w, " + img(src, 640) + " 640w, " + img(src, 900) + " 900w";
+    return img(src, 360) + " 360w, " + img(src, 640) + " 640w, " + img(src, 900) + " 900w, " + img(src, 1280) + " 1280w";
+  }
+  // Photos on a plain backdrop (tools/gift-guide-v2/build_frames.py): paint the tile in the
+  // backdrop colour and show the whole product, centred with room around it, instead of cropping.
+  function frame(tile, im, src) {
+    var fr = (window.PHYLUM_GG_FRAMES || {})[(src || "").split("?")[0]];
+    im.classList.remove("is-box", "is-fh", "is-fw");
+    if (!fr) { tile.style.removeProperty("--ph"); return 0; }
+    var st = im.style, w = tile.clientWidth, h = tile.clientHeight;
+    tile.style.setProperty("--ph", fr[0]);
+    if (typeof fr[1] === "string") {
+      st.setProperty("--ar", fr[2]);
+      im.classList.add(fr[1] === "h" ? "is-fh" : "is-fw");
+      return fr[1] === "h" ? h * fr[2] : w;
+    }
+    var bw = fr[3] - fr[1], bh = fr[4] - fr[2];
+    st.setProperty("--ar", fr[5]);
+    st.setProperty("--bw", bw.toFixed(3));
+    st.setProperty("--bh", bh.toFixed(3));
+    st.setProperty("--cx", ((fr[1] + fr[3]) / 2).toFixed(3));
+    st.setProperty("--cy", ((fr[2] + fr[4]) / 2).toFixed(3));
+    im.classList.add("is-box");
+    return Math.min(0.74 * w / bw, 0.7 * h * fr[5] / bh, 3 * w);
+  }
+  function sized(im, px) {
+    im.sizes = px ? Math.ceil(px) + "px" : "(min-width: 1200px) 260px, (min-width: 760px) 30vw, 60vw";
   }
   function tierOf(id) {
     for (var i = 0; i < G.tiers.length; i++) if (G.tiers[i].id === id) return G.tiers[i];
@@ -558,14 +583,16 @@
           next.onload = function () {
             var d = slideDir * 28;
             im.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: d ? "translateX(" + -d + "px)" : "scale(.96)" }], { duration: 160, easing: "ease-in" }).onfinish = function () {
-              if (ss) im.srcset = ss; else im.removeAttribute("srcset");
+              var px = frame(tile, im, src);
+              if (ss) { im.srcset = ss; sized(im, px); } else im.removeAttribute("srcset");
               im.src = next.src;
               im.animate([{ opacity: 0, transform: d ? "translateX(" + d + "px)" : "scale(1.04)" }, { opacity: 1, transform: "none" }], { duration: 460, easing: "cubic-bezier(.16,1,.3,1)" });
             };
           };
           next.src = src;
         } else {
-          if (ss) { im.srcset = ss; im.sizes = "(min-width: 1200px) 260px, (min-width: 760px) 30vw, 60vw"; }
+          var px = frame(tile, im, src);
+          if (ss) { im.srcset = ss; sized(im, px); }
           im.src = src;
         }
         im.setAttribute("data-src", src);

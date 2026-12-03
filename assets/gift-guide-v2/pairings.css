@@ -179,8 +179,10 @@
   min-height: 0;
   overflow: hidden;
   border-radius: 14px;
-  background: var(--tile);
+  background-color: var(--ph, var(--tile));
   isolation: isolate;
+  container-type: size;
+  transition: background-color 0.5s var(--ease);
 }
 .pg-tile-a { position: absolute; inset: 0; display: block; }
 .pg-tile img {
@@ -192,6 +194,30 @@
   object-position: 50% 50%;
   transition: transform 0.9s var(--ease), opacity 0.5s var(--ease), filter 0.5s var(--ease);
 }
+/* Studio shots (frames.js): the whole product, centred on its own backdrop with room to breathe.
+   The photo is sized so the product's box fills ~74% of the tile's width or ~70% of its height. */
+.pg-tile img.is-box {
+  inset: auto;
+  left: 50%;
+  top: 48%;
+  width: min(calc(74cqw / var(--bw)), calc(70cqh * var(--ar) / var(--bh)), 300cqw);
+  max-width: none;
+  height: auto;
+  aspect-ratio: var(--ar);
+  object-fit: fill;
+  translate: calc(var(--cx) * -100%) calc(var(--cy) * -100%);
+  transform-origin: calc(var(--cx) * 100%) calc(var(--cy) * 100%);
+  /* Feather the photo's own edges so they never show as a line against the painted tile. */
+  -webkit-mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
+  mask-composite: intersect;
+}
+/* Products that run off two edges of their photo: meet the tile at those edges, never crop them. */
+/* Room for the colour pill below. */
+.pg-tile.has-sw img.is-box { top: 45%; }
+.pg-tile img.is-fh { inset: 0 auto; left: 50%; width: auto; max-width: none; height: 100%; aspect-ratio: var(--ar); object-fit: fill; translate: -50% 0; }
+.pg-tile img.is-fw { inset: auto 0; top: 50%; width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: fill; translate: 0 -50%; }
 .pg-tile:hover img, .pg-tile.is-lit img { transform: scale(1.05); }
 .pg-tile.is-off img { opacity: 0.28; filter: grayscale(1); transform: scale(0.94); }
 .pg-tile-q {

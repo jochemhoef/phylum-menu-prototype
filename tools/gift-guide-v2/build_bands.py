@@ -4,6 +4,7 @@ A  "Frieze":       square tiles, each a full-bleed Bauhaus shape: the four tier 
                    triangles, repeated as one rhythm.
 B  "Small world":  a parade of triangle firs, lollipop trees and Palm Springs palms, hung with dots, on colour-block ground.
 
+band-b-dark.svg is B recoloured for espresso grounds.
 Both tile horizontally (background-repeat: repeat-x), so they run any width.
 Usage: python3 tools/gift-guide-v2/build_bands.py
 """
@@ -137,8 +138,10 @@ firs = [(C['teal'], C['citrus'], C['sun']), (C['olive'], C['apricot'], C['sun'])
         (C['espresso'], C['sun'], C['sun']), (C['aqua'], C['terra'], C['sun']), (C['sage'], C['citrus'], C['sun']),
         (C['rust'], C['apricot'], C['sun']), (C['teal'], C['apricot'], C['sun'])]
 lollies = [(C['sun'], C['terra']), (C['apricot'], C['olive']), (C['aqua'], C['teal']), (C['citrus'], C['sun'])]
+# Palms in Phylum's drawing, each in its own pair: upper fronds, lower fronds.
+palms = [(C['citrus'], C['olive']), (C['apricot'], C['teal']), (C['aqua'], C['sage'])]
 heights = [100, 84, 92, 104, 108, 78, 0, 96, 100, 90, 88, 108, 106, 80, 96, 0]
-fi = li = 0
+fi = li = pi = 0
 for x, kind, h in zip(xs, kinds, heights):
     if kind == 'fir':
         col, orn, st = firs[fi % len(firs)]; fi += 1
@@ -147,11 +150,20 @@ for x, kind, h in zip(xs, kinds, heights):
         col, centre = lollies[li % len(lollies)]; li += 1
         parts.append(lolly(x, h, col, centre))
     elif kind == 'palm':
-        parts.append(palm(x, h))
+        up, down = palms[pi % len(palms)]; pi += 1
+        parts.append(palm(x, h, up, down))
     elif kind == 'dome':
         parts.append(dome(x, 24, C['apricot'] if x < 480 else C['citrus'], C['terra']))
     else:
         parts.append(tri(x, GROUND - 40, x + 18, GROUND, x - 18, GROUND, C['terra'] if x < 480 else C['olive']) + circle(x, GROUND - 14, 6, C['sun']))
 B = svg(W, H, ''.join(parts), 'Holiday gift guide band, small world')
 open(os.path.join(OUT, 'band-b.svg'), 'w').write(B)
+
+# The same parade for espresso grounds (the closing section): every espresso shape turns linen
+# (trunks and stems in birch, the dark fir dusted with snow), and the colours that sink into
+# espresso step up a shade: olive to sage, rust to terracotta.
+DARK = {C['espresso']: C['linen'], C['olive']: C['sage'], C['rust']: C['terra']}
+import re
+BD = re.sub('|'.join(re.escape(k) for k in DARK), lambda m: DARK[m.group(0)], B).replace('small world', 'small world, for espresso')
+open(os.path.join(OUT, 'band-b-dark.svg'), 'w').write(BD)
 print('ok', len(A), len(B))

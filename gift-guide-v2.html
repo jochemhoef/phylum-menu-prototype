@@ -181,7 +181,7 @@
      2. REASONS: pulled up from the FAQ
      ========================================================= */
   /* Reasons: one tight strip of three, split by hairlines. */
-  .gg-reasons { background: var(--linen); padding: clamp(28px, 2.8vw, 40px) 0; }
+  .gg-reasons { background: var(--linen); padding: clamp(20px, 2vw, 28px) 0; }
   .gg-reasons-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gg-reason { display: block; padding: 4px clamp(20px, 2.8vw, 44px); }
   .gg-reason:first-child { padding-left: 0; }
@@ -390,6 +390,8 @@
   .gg-close-icons { display: flex; justify-content: center; gap: 14px; margin-bottom: 36px; }
   .gg-close-icons .gi { width: 44px; height: 44px; }
   .gg-close .gg-band { margin-top: var(--pad); }
+  /* The tree band, recoloured to stand out on espresso (linen trunks, sage for olive). */
+  .gg-close { --band-b: url("assets/gift-guide-v2/band-b-dark.svg"); }
 
   .gg-foot { background: var(--espresso); color: rgba(238, 238, 229, 0.7); padding: 64px 0 40px; font-size: 14px; border-top: 1px solid rgba(238, 238, 229, 0.12); }
   .gg-foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
@@ -421,7 +423,7 @@
     .gg-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 14px; }
     .gg-date { grid-row: auto; grid-template-rows: none; }
     .gg-reasons-grid { grid-template-columns: 1fr; }
-    .gg-reason { padding: 18px 0 !important; border-left: 0 !important; }
+    .gg-reason { padding: 14px 0 !important; border-left: 0 !important; }
     .gg-reason + .gg-reason { border-top: 1px solid rgba(62, 43, 48, 0.14); }
   }
   @media (max-width: 1179px) {
@@ -709,6 +711,7 @@
 
 <script src="site-chrome-v2.js"></script>
 <script src="assets/gift-guide-v2/tiers.js"></script>
+<script src="assets/gift-guide-v2/frames.js"></script>
 <script src="assets/gift-guide-v2/pairings.js"></script>
 <script>
 (function () {
