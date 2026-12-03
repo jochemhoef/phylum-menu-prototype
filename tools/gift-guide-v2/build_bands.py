@@ -140,7 +140,9 @@ firs = [(C['teal'], C['citrus'], C['sun']), (C['olive'], C['apricot'], C['sun'])
 lollies = [(C['sun'], C['terra']), (C['apricot'], C['olive']), (C['aqua'], C['teal']), (C['citrus'], C['sun'])]
 # Palms in Phylum's drawing, each in its own pair: upper fronds, lower fronds.
 palms = [(C['citrus'], C['olive']), (C['apricot'], C['teal']), (C['aqua'], C['sage'])]
-heights = [100, 84, 92, 104, 108, 78, 0, 96, 100, 90, 88, 108, 106, 80, 96, 0]
+# Palms (4th, 8th, 12th) are drawn shorter: their fronds rise about a quarter above the trunk,
+# so these heights bring their tops in line with the firs' stars.
+heights = [100, 84, 92, 80, 108, 78, 0, 76, 100, 90, 88, 82, 106, 80, 96, 0]
 fi = li = pi = 0
 for x, kind, h in zip(xs, kinds, heights):
     if kind == 'fir':
