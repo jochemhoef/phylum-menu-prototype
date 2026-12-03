@@ -113,24 +113,20 @@ def dome(cx, r, col, dot):
     return f'<path d="M{f(cx - r)} {GROUND}A{f(r)} {f(r)} 0 0 1 {f(cx + r)} {GROUND}Z" fill="{col}"/>' + circle(cx, GROUND - r - 12, 6, dot)
 
 
-# Palm: a leaning trunk, drooping fronds and two coconuts. Palm Springs, after all.
-def palm(cx, h, lean, frond, frond2):
-    top = (cx + lean, GROUND - h)
-    out = [f'<path d="M{f(cx - 5)} {GROUND}Q{f(cx + lean * 0.15 - 4)} {f(GROUND - h * 0.55)} {f(top[0] - 3)} {f(top[1] + 2)}'
-           f'L{f(top[0] + 3)} {f(top[1] + 2)}Q{f(cx + lean * 0.15 + 4)} {f(GROUND - h * 0.55)} {f(cx + 5)} {GROUND}Z" fill="{C["espresso"]}"/>']
-    # trunk rings
-    for k in (0.28, 0.5, 0.72):
-        y = GROUND - h * k
-        x = cx + lean * (k ** 1.6)
-        out.append(rect(x - 5, y - 1.2, 10, 2.6, C['sun']))
-    # fronds: (angle in degrees from straight up, length, colour)
-    for ang, ln, col in ((-118, 36, frond), (-78, 42, frond2), (-36, 34, frond), (36, 36, frond2), (78, 42, frond), (118, 34, frond2), (0, 26, frond2)):
-        a = math.radians(ang)
-        ex, ey = top[0] + math.sin(a) * ln, top[1] - math.cos(a) * ln + ln * 0.42
-        mx, my = top[0] + math.sin(a) * ln * 0.55, top[1] - math.cos(a) * ln * 0.55 - 6
-        nx, ny = -math.cos(a) * 13, -math.sin(a) * 13
-        out.append(f'<path d="M{f(top[0])} {f(top[1])}Q{f(mx + nx)} {f(my + ny)} {f(ex)} {f(ey)}Q{f(mx - nx * 0.15)} {f(my - ny * 0.15 + 9)} {f(top[0])} {f(top[1])}Z" fill="{col}"/>')
-    out.append(circle(top[0] - 4.5, top[1] + 5, 4.6, C['terra']) + circle(top[0] + 4.5, top[1] + 6, 4.6, C['sun']))
+# Palm: a straight trunk with four fronds meeting at its top, two citrus arching up and two
+# olive drooping down (Phylum's reference drawing, measured on a 302-unit trunk).
+def palm(cx, h, up=None, down=None):
+    up, down = up or C['citrus'], down or C['olive']
+    u = h / 302
+    tx, ty = cx, GROUND - h
+    def P(x, y):
+        return f'{f(tx + x * u)} {f(ty + y * u)}'
+    out = [rect(cx - max(2.6, 7 * u), ty, max(5.2, 14 * u), h, C['espresso'])]
+    for sx in (-1, 1):
+        # lower frond first, so the upper one sits over the join
+        out.append(f'<path d="M{P(0, 0)}Q{P(sx * 104, -13)} {P(sx * 132, 87)}Q{P(sx * 79, 22)} {P(0, 0)}Z" fill="{down}"/>')
+    for sx in (-1, 1):
+        out.append(f'<path d="M{P(0, 0)}Q{P(sx * 64, -78)} {P(sx * 122, -26)}Q{P(sx * 59, -23)} {P(0, 0)}Z" fill="{up}"/>')
     return ''.join(out)
 
 
@@ -141,9 +137,7 @@ firs = [(C['teal'], C['citrus'], C['sun']), (C['olive'], C['apricot'], C['sun'])
         (C['espresso'], C['sun'], C['sun']), (C['aqua'], C['terra'], C['sun']), (C['sage'], C['citrus'], C['sun']),
         (C['rust'], C['apricot'], C['sun']), (C['teal'], C['apricot'], C['sun'])]
 lollies = [(C['sun'], C['terra']), (C['apricot'], C['olive']), (C['aqua'], C['teal']), (C['citrus'], C['sun'])]
-heights = [100, 84, 92, 106, 108, 78, 0, 98, 100, 90, 88, 110, 106, 80, 96, 0]
-palms = [(8, C['teal'], C['olive']), (-6, C['sage'], C['teal']), (10, C['olive'], C['sage'])]
-pi = 0
+heights = [100, 84, 92, 104, 108, 78, 0, 96, 100, 90, 88, 108, 106, 80, 96, 0]
 fi = li = 0
 for x, kind, h in zip(xs, kinds, heights):
     if kind == 'fir':
@@ -153,8 +147,7 @@ for x, kind, h in zip(xs, kinds, heights):
         col, centre = lollies[li % len(lollies)]; li += 1
         parts.append(lolly(x, h, col, centre))
     elif kind == 'palm':
-        lean, f1, f2 = palms[pi % len(palms)]; pi += 1
-        parts.append(palm(x, h, lean, f1, f2))
+        parts.append(palm(x, h))
     elif kind == 'dome':
         parts.append(dome(x, 24, C['apricot'] if x < 480 else C['citrus'], C['terra']))
     else:

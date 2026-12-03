@@ -183,12 +183,10 @@
   /* Reasons: one tight strip of three, split by hairlines. */
   .gg-reasons { background: var(--linen); padding: clamp(28px, 2.8vw, 40px) 0; }
   .gg-reasons-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .gg-reason { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 18px; align-items: center; padding: 4px clamp(20px, 2.8vw, 44px); }
+  .gg-reason { display: block; padding: 4px clamp(20px, 2.8vw, 44px); }
   .gg-reason:first-child { padding-left: 0; }
   .gg-reason:last-child { padding-right: 0; }
   .gg-reason + .gg-reason { border-left: 1px solid rgba(62, 43, 48, 0.14); }
-  .gg-reason-art { width: 48px; height: 48px; }
-  .gg-reason-art svg { display: block; width: 100%; height: 100%; }
   .gg-reason h2 { font-family: var(--serif); font-size: clamp(20px, 1.6vw, 24px); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
   .gg-reason p { margin-top: 5px !important; font-size: 14px; line-height: 1.45; color: var(--ink-soft); max-width: 30em; text-wrap: pretty; }
   .gg-reason strong { font-weight: 500; color: var(--terracotta); }
@@ -535,15 +533,12 @@
   <section class="gg-reasons" aria-label="Why shop the guide">
     <div class="gg-wrap gg-reasons-grid">
       <div class="gg-reason" data-reveal>
-        <div class="gg-reason-art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="40" rx="3" fill="#B6E4E5"/><rect x="29" y="18" width="6" height="40" fill="#407575"/><rect x="6" y="34" width="52" height="6" fill="#407575"/><circle cx="23" cy="12" r="8" fill="#F2A900"/><circle cx="41" cy="12" r="8" fill="#CC6118"/></svg></div>
         <div><h2>Wrapped by hand, on the house.</h2><p>Blue marbled paper, cotton cord and a handwritten note on every order.</p></div>
       </div>
       <div class="gg-reason" data-reveal style="--d: 0.08s">
-        <div class="gg-reason-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M2 58A30 30 0 0 1 62 58Z" fill="#F1EE80"/><circle cx="32" cy="58" r="12" fill="#F2A900"/><polygon points="32,4 42,22 22,22" fill="#CC6118"/></svg></div>
         <div><h2>Free shipping over $150.</h2><p>Across the contiguous U.S. Plenty of pairings get there on their own.</p></div>
       </div>
       <div class="gg-reason" data-reveal style="--d: 0.16s">
-        <div class="gg-reason-art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#3E2B30"/><polygon points="32,8 35.6,22.5 47,12.9 41.4,26.7 56.3,25.7 43.6,33.6 56.3,41.5 41.4,40.4 47,54.3 35.6,44.6 32,59.1 28.4,44.6 17,54.3 22.6,40.4 7.7,41.5 20.4,33.6 7.7,25.7 22.6,26.7 17,12.9 28.4,22.5" transform="translate(0 -1.5)" fill="#F2A900"/></svg></div>
         <div><h2>Order by Dec 11 for Christmas Eve.</h2><p><strong data-days="2026-12-11T15:00:00-08:00">Nine days left</strong> for standard shipping. Priority runs to Dec 15.</p></div>
       </div>
     </div>
