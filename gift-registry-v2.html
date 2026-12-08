@@ -208,6 +208,7 @@
   .rv-arrow { display: inline-block; transition: transform 0.5s var(--ease); }
   .rv-btn:hover .rv-arrow, .rv-link:hover .rv-arrow, .rv-card-link:hover .rv-arrow { transform: translateX(5px); }
   .rv-btn--sun { --bg: var(--sun); --fg: var(--espresso); --bg-h: var(--linen); --fg-h: var(--espresso); }
+  .rv-btn--apricot { --bg: var(--apricot); --fg: var(--espresso); --bg-h: var(--linen); --fg-h: var(--espresso); }
   /* Teal on aqua: the hanging gift-tag colorway from registry v1. */
   .rv-btn--aqua {
     --bg: var(--aqua);
@@ -929,7 +930,7 @@
     width: var(--size);
     aspect-ratio: 1;
     margin: clamp(56px, 6vw, 96px) auto calc(var(--size) * -0.56);
-    background: var(--sun);
+    background: var(--apricot);
     -webkit-mask: var(--sun-vector) center / contain no-repeat;
             mask: var(--sun-vector) center / contain no-repeat;
     animation: rv-spin 120s linear infinite;
@@ -1308,7 +1309,7 @@
       <h2 class="rv-h2" id="close-title"><span class="rv-s">The registry begins</span> with a conversation.</h2>
       <p data-reveal style="--d: 0.2s">One call, and the rest is our pleasure. Every gift ships free and arrives beautifully wrapped.</p>
       <div class="rv-ctas" data-reveal style="--d: 0.3s">
-        <a class="rv-btn rv-btn--aqua" href="tel:+17604242110">Call or text (760) 424-2110</a>
+        <a class="rv-btn rv-btn--apricot" href="tel:+17604242110">Call or text (760) 424-2110</a>
         <a class="rv-btn rv-btn--light" href="#consult">Book a consultation <span class="rv-arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
