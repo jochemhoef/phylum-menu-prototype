@@ -18,6 +18,7 @@
 <meta property="og:image:alt" content="A shopper walks through the sunlit PHYLUM flagship in Palm Springs.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/event/phylum-sun.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/forms/phylum-steps.css">
 <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 <link rel="preload" as="image" href="assets/registry/v2-flagship-2000.jpg" imagesrcset="assets/registry/v2-flagship-1200.jpg 1200w, assets/registry/v2-flagship-2000.jpg 2000w" imagesizes="100vw">
 <style>
@@ -851,6 +852,124 @@
   .js-motion .rv-sent.is-shown { animation: rv-sent-in 1.1s var(--ease) both; }
   @keyframes rv-sent-in { from { opacity: 0; transform: translateY(20px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
 
+  /* Multi-step consultation form (shared engine: assets/forms/phylum-steps.*) */
+  .rv-form-steps {
+    --ps-ink: var(--espresso);
+    --ps-soft: var(--ink-soft);
+    --ps-card: var(--linen);
+    --ps-field: #fff;
+    --ps-line: rgba(62, 43, 48, 0.12);
+    --ps-accent: var(--teal);
+    --ps-accent-ink: var(--linen);
+    --ps-accent-soft: var(--aqua);
+    --ps-go: var(--teal);
+    --ps-go-ink: var(--linen);
+    --ps-go-h: var(--espresso);
+    --ps-radius: var(--radius);
+    --ps-field-radius: 12px;
+    --ps-serif: var(--serif);
+    --ps-sans: var(--sans);
+    --ps-body: var(--body);
+  }
+  .rv-form-steps .ps-lockup { color: var(--teal); }
+
+  /* The confirmation: a gift tag with their names, swinging on its string. */
+  .rv-done {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(28px, 3.4vw, 52px);
+    align-items: center;
+  }
+  .rv-tag-wrap {
+    position: relative;
+    padding-top: 48px;
+    transform-origin: 50% 0;
+  }
+  .rv-tag-wrap::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 1.5px;
+    height: 70px;
+    margin-left: -0.75px;
+    background: var(--espresso);
+    opacity: 0.55;
+  }
+  .ps-done.is-shown .rv-tag-wrap { animation: rv-swing 2.2s var(--ease) both; }
+  @keyframes rv-swing {
+    0% { opacity: 0; transform: translateY(-24px) rotate(-16deg); }
+    25% { opacity: 1; transform: rotate(10deg); }
+    50% { transform: rotate(-5deg); }
+    72% { transform: rotate(2.5deg); }
+    100% { transform: none; }
+  }
+  .rv-tag {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 196px;
+    min-height: 280px;
+    padding: 64px 20px 24px;
+    background: var(--aqua);
+    color: var(--teal);
+    text-align: center;
+    clip-path: polygon(24% 0, 76% 0, 100% 15%, 100% 100%, 0 100%, 0 15%);
+    border-radius: 0 0 10px 10px;
+  }
+  .rv-tag-hole {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin-left: -8px;
+    border-radius: 50%;
+    background: var(--linen);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 35%, var(--aqua));
+  }
+  .rv-tag-sun {
+    width: 34px;
+    aspect-ratio: 1;
+    margin-bottom: 20px;
+    background: var(--teal);
+    -webkit-mask: var(--sun-vector) center / contain no-repeat;
+            mask: var(--sun-vector) center / contain no-repeat;
+    animation: rv-spin 30s linear infinite;
+  }
+  .rv-tag p { margin: 0; }
+  .rv-tag-names {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 28px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+  .rv-tag-date {
+    margin-top: 14px !important;
+    padding-top: 14px;
+    border-top: 1px solid color-mix(in srgb, var(--teal) 35%, transparent);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .rv-tag-kind {
+    margin-top: auto !important;
+    padding-top: 18px;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .rv-done .ps-done-text a { color: var(--teal); }
+  @media (max-width: 640px) {
+    .rv-done { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .rv-done .ps-done-text { margin-inline: auto; }
+    .rv-done .ps-done-actions { justify-content: center; }
+  }
+
   /* =========================================================
      8. VISIT
      ========================================================= */
@@ -1237,43 +1356,180 @@
   </section>
 
   <!-- 7. CONSULTATION -->
-  <!-- EDIT: the form is not connected yet. It validates and shows the confirmation in the browser only; wire it to a form service or Shopify contact form before launch. -->
   <section class="rv-consult" id="consult" aria-labelledby="consult-title">
     <div class="rv-wrap rv-consult-grid">
       <div>
         <h2 class="rv-h2" id="consult-title"><span class="rv-s">Tell us a little.</span> We’ll take it from&nbsp;there.</h2>
-        <p class="rv-lede" data-reveal style="--d: 0.15s">A couple of details and a date or two that suit you. We’ll reply to set up your consultation, in person or on screen.</p>
+        <p class="rv-lede" data-reveal style="--d: 0.15s">Six easy questions, about two minutes. Then we’ll reach out to set up your first conversation, at the shop or over the phone.</p>
         <p class="rv-consult-talk" data-reveal style="--d: 0.25s">Prefer to talk? So do we. <a class="rv-link" href="tel:+17604242110">Call or text (760) 424-2110 <span class="rv-arrow" aria-hidden="true">→</span></a></p>
       </div>
 
-      <div data-reveal style="--d: 0.15s">
-        <form class="rv-form" id="consultForm" action="#" method="post" novalidate>
-          <div class="rv-field">
-            <label for="cf-names">Your names</label>
-            <input id="cf-names" name="names" type="text" autocomplete="name" placeholder="Jordan &amp; Sam" required>
+      <!-- Multi-step registry consultation. EDIT before launch: put the Formspree form URL (delivering to hello@shopphylum.com) in data-endpoint. Empty = preview mode: it validates and shows the confirmation, and nothing is sent. -->
+      <div class="ps-shell rv-form-steps" data-reveal style="--d: 0.15s">
+        <form class="ps" id="consultForm" data-ps data-endpoint="" data-submit-label="Send it our way" data-busy-label="Sending" method="post" novalidate aria-label="Registry consultation request">
+          <span class="ps-deco" aria-hidden="true"></span>
+          <input type="hidden" name="_subject" value="New PHYLUM registry consultation request">
+          <div class="ps-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="ps-top">
+            <p class="ps-lockup" aria-label="PHYLUM Gift Registry"><span class="ps-lockup-mark" aria-hidden="true"></span><span class="ps-lockup-rule" aria-hidden="true"></span><span aria-hidden="true">Gift Registry</span></p>
+            <p class="ps-count" aria-live="polite">Step <b data-ps-num>01</b> of <span data-ps-total>06</span></p>
           </div>
-          <div class="rv-field">
-            <label for="cf-contact">Phone or email</label>
-            <input id="cf-contact" name="contact" type="text" autocomplete="email" placeholder="How should we reach you?" required>
+          <div class="ps-track" aria-hidden="true"><span class="ps-fill"></span><span class="ps-rider"></span></div>
+
+          <div class="ps-stage">
+            <!-- 1. Occasion -->
+            <fieldset class="ps-step" data-auto aria-labelledby="rq1">
+              <h3 class="ps-q" id="rq1" tabindex="-1"><span class="ps-s">First, congratulations.</span> What are we celebrating?</h3>
+              <div class="ps-tiles" data-msg="Pick the occasion to keep going.">
+                <label class="ps-tile ps-tile--wide has-art" style="--tile: #B6E4E5; --tile-ink: #2F5C5C; --art: #407575"><input type="radio" name="occasion" value="Wedding" required><span class="ps-tile-art ps-art--pair"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">A wedding</span><span class="ps-tile-note">Our favourite kind of registry</span></label>
+                <label class="ps-tile has-art" style="--tile: #FFBFAC"><input type="radio" name="occasion" value="Baby on the way"><span class="ps-tile-art ps-art--half"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Baby on the way</span><span class="ps-tile-note">Showers and sip-and-sees</span></label>
+                <label class="ps-tile has-art" style="--tile: #F1EE80; --art: #D8C84A"><input type="radio" name="occasion" value="Anniversary"><span class="ps-tile-art ps-art--sun"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Anniversary</span><span class="ps-tile-note">Another year, beautifully</span></label>
+                <label class="ps-tile has-art" style="--tile: #407575; --tile-ink: #EEEEE5"><input type="radio" name="occasion" value="New home"><span class="ps-tile-art ps-art--arch"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">A new home</span><span class="ps-tile-note">Housewarmings, first places</span></label>
+                <label class="ps-tile has-art" style="--tile: #8A8E4F; --tile-ink: #EEEEE5"><input type="radio" name="occasion" value="Other" data-reveal-more="rvOther"><span class="ps-tile-art ps-art--ring"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Something else</span><span class="ps-tile-note">Tell us the occasion</span></label>
+                <div class="ps-field ps-more" id="rvOther" hidden>
+                  <label for="rv-other">What’s the occasion?</label>
+                  <input id="rv-other" name="occasion_other" type="text" placeholder="A milestone birthday, a retirement…" data-msg="Tell us the occasion in a word or two.">
+                </div>
+              </div>
+              <p class="ps-err" role="alert"></p>
+            </fieldset>
+
+            <!-- 2. Names -->
+            <fieldset class="ps-step" aria-labelledby="rq2" hidden>
+              <h3 class="ps-q" id="rq2" tabindex="-1">
+                <span class="ps-s" data-show-if="occasion:Wedding">Lovely. Let’s get acquainted.</span>
+                <span class="ps-s" data-show-if="occasion:Baby on the way">How exciting.</span>
+                <span class="ps-s" data-show-if="occasion:Anniversary">Cheers to that.</span>
+                <span class="ps-s" data-show-if="occasion:New home">Welcome home.</span>
+                <span class="ps-s" data-show-if="occasion:Other">Sounds like a party.</span>
+                <span data-show-if="occasion:Wedding">Who’s tying the knot?</span>
+                <span data-show-if="occasion:Baby on the way">Who’s expecting?</span>
+                <span data-show-if="occasion:New home">Who’s moving in?</span>
+                <span data-show-if="occasion:!Wedding,Baby on the way,New home">Who’s celebrating?</span>
+              </h3>
+              <div class="ps-fields">
+                <div class="ps-field">
+                  <label for="rv-name1">Your name</label>
+                  <input id="rv-name1" name="name" type="text" autocomplete="given-name" placeholder="Jordan" required data-msg="Who are we celebrating?">
+                </div>
+                <div class="ps-field">
+                  <label for="rv-name2"><span data-show-if="occasion:Wedding">Your partner’s name</span><span data-show-if="occasion:!Wedding">Partner’s name <span class="ps-opt">(optional)</span></span></label>
+                  <input id="rv-name2" name="partner_name" type="text" autocomplete="off" placeholder="Sam" data-required-if="occasion:Wedding" data-msg="And your other half?">
+                </div>
+              </div>
+              <p class="ps-err" role="alert"></p>
+            </fieldset>
+
+            <!-- 3. Date -->
+            <fieldset class="ps-step" aria-labelledby="rq3" hidden>
+              <h3 class="ps-q" id="rq3" tabindex="-1">
+                <span class="ps-s">Hello, <span data-echo="name" data-echo-first></span><span data-show-if="partner_name"> &amp; <span data-echo="partner_name" data-echo-first></span></span>.</span>
+                <span data-show-if="occasion:Wedding">When’s the big day?</span>
+                <span data-show-if="occasion:Baby on the way">When’s the little one due?</span>
+                <span data-show-if="occasion:Anniversary">When’s the anniversary?</span>
+                <span data-show-if="occasion:New home">When’s the move?</span>
+                <span data-show-if="occasion:Other">When’s the celebration?</span>
+              </h3>
+              <div class="ps-fields">
+                <div class="ps-field ps-field--wide">
+                  <label for="rv-date">Date</label>
+                  <input id="rv-date" name="event_date" type="date" data-required-if="date_tbd:!Not set yet" data-msg="Pick a date, or tell us it’s still to come.">
+                  <p class="ps-echo-line" id="rvCountdown" aria-live="polite"></p>
+                </div>
+                <div class="ps-field ps-field--wide">
+                  <div class="ps-chips">
+                    <label class="ps-chip"><input type="checkbox" name="date_tbd" value="Not set yet" id="rv-tbd"><span>We haven’t picked a date yet</span></label>
+                  </div>
+                </div>
+              </div>
+              <p class="ps-err" role="alert"></p>
+            </fieldset>
+
+            <!-- 4. Contact -->
+            <fieldset class="ps-step" aria-labelledby="rq4" hidden>
+              <h3 class="ps-q" id="rq4" tabindex="-1"><span class="ps-s">So we can say hello.</span> How do we reach you?</h3>
+              <div class="ps-fields">
+                <div class="ps-field">
+                  <label for="rv-email">Email</label>
+                  <input id="rv-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required data-msg="An email, please.">
+                </div>
+                <div class="ps-field">
+                  <label for="rv-phone">Phone</label>
+                  <input id="rv-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(760) 555-0123" required data-kind="phone" data-msg="A phone number, please.">
+                </div>
+                <div class="ps-field ps-field--wide">
+                  <span class="ps-label" id="rv-pref-label">Best way to reach you</span>
+                  <div class="ps-chips" role="radiogroup" aria-labelledby="rv-pref-label" data-msg="How should we get in touch?">
+                    <label class="ps-chip"><input type="radio" name="contact_by" value="Call" required><span>A call</span></label>
+                    <label class="ps-chip"><input type="radio" name="contact_by" value="Text"><span>A text</span></label>
+                    <label class="ps-chip"><input type="radio" name="contact_by" value="Email"><span>An email</span></label>
+                  </div>
+                </div>
+              </div>
+              <p class="ps-err" role="alert"></p>
+            </fieldset>
+
+            <!-- 5. Meeting -->
+            <fieldset class="ps-step" data-auto aria-labelledby="rq5" hidden>
+              <h3 class="ps-q" id="rq5" tabindex="-1"><span class="ps-s">No lists yet, no pressure.</span> How would you like to meet?</h3>
+              <div class="ps-tiles ps-tiles--two" data-msg="Pick one to keep going.">
+                <label class="ps-tile ps-tile--tall has-art" style="--tile: #B6E4E5; --tile-ink: #2F5C5C; --art: #407575"><input type="radio" name="meet" value="At the shop" required><span class="ps-tile-art ps-art--arch"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">At the shop</span><span class="ps-tile-note">Wander the Palm Springs flagship together</span></label>
+                <label class="ps-tile ps-tile--tall has-art" style="--tile: #FFBFAC"><input type="radio" name="meet" value="Phone call"><span class="ps-tile-art ps-art--ring"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Over the phone</span><span class="ps-tile-note">A relaxed first chat, wherever you are</span></label>
+              </div>
+              <p class="ps-err" role="alert"></p>
+            </fieldset>
+
+            <!-- 6. Wishes -->
+            <fieldset class="ps-step" aria-labelledby="rq6" hidden>
+              <h3 class="ps-q" id="rq6" tabindex="-1"><span class="ps-s">Last one, and the fun one.</span> What are you dreaming of?</h3>
+              <div class="ps-fields">
+                <div class="ps-field ps-field--wide">
+                  <span class="ps-label" id="rv-likes-label">Tap any that appeal <span class="ps-opt">(optional)</span></span>
+                  <div class="ps-chips" role="group" aria-labelledby="rv-likes-label">
+                    <label class="ps-chip"><input type="checkbox" name="interests" value="Dinnerware"><span>Dinnerware</span></label>
+                    <label class="ps-chip"><input type="checkbox" name="interests" value="Glassware and bar"><span>Glassware &amp; bar</span></label>
+                    <label class="ps-chip"><input type="checkbox" name="interests" value="Linens and textiles"><span>Linens &amp; textiles</span></label>
+                    <label class="ps-chip"><input type="checkbox" name="interests" value="Vases and objects"><span>Vases &amp; objects</span></label>
+                    <label class="ps-chip"><input type="checkbox" name="interests" value="Kitchen"><span>Kitchen</span></label>
+                    <label class="ps-chip"><input type="checkbox" name="interests" value="Art and decor"><span>Art &amp; decor</span></label>
+                    <label class="ps-chip"><input type="checkbox" name="interests" value="Outdoor living"><span>Outdoor living</span></label>
+                  </div>
+                </div>
+                <div class="ps-field ps-field--wide">
+                  <label for="rv-goals">In your own words <span class="ps-opt">(optional)</span></label>
+                  <textarea id="rv-goals" name="goals" rows="4" placeholder="The table you want to gather around, colours you love, pieces you already have…"></textarea>
+                </div>
+              </div>
+              <p class="ps-err" role="alert"></p>
+            </fieldset>
           </div>
-          <div class="rv-field">
-            <label for="cf-mode">How would you like to meet?</label>
-            <select id="cf-mode" name="mode">
-              <option>In person, at the flagship</option>
-              <option>Virtually, over video</option>
-            </select>
+
+          <div class="ps-nav">
+            <button class="ps-back" type="button" data-ps-back><span aria-hidden="true">←</span> Back</button>
+            <p class="ps-keys" aria-hidden="true">press <kbd>Enter ↵</kbd></p>
+            <button class="ps-next" type="button" data-ps-next><span class="ps-next-label">Continue</span> <span class="ps-arrow" aria-hidden="true">→</span></button>
           </div>
-          <div class="rv-field">
-            <label for="cf-dates">A couple of dates that work</label>
-            <input id="cf-dates" name="dates" type="text" placeholder="e.g. weekend mornings in May">
-          </div>
-          <button class="rv-btn rv-btn--full" type="submit">Request a consultation <span class="rv-arrow" aria-hidden="true">→</span></button>
-          <p class="rv-form-note">We’ll reply within a day or two. No newsletters, promise.</p>
         </form>
-        <div class="rv-sent" id="consultSent" hidden tabindex="-1" aria-live="polite">
-          <div class="rv-sent-sun" aria-hidden="true"></div>
-          <h3>Lovely. Consider it received.</h3>
-          <p>We’ll be in touch shortly to find a time. Or skip the wait entirely: <a href="tel:+17604242110">call or text (760) 424-2110</a>.</p>
+
+        <div class="ps-done rv-done" id="consultSent" data-ps-done hidden tabindex="-1" aria-live="polite">
+          <div class="rv-tag-wrap" aria-hidden="true">
+            <div class="rv-tag">
+              <span class="rv-tag-hole"></span>
+              <span class="rv-tag-sun"></span>
+              <p class="rv-tag-names"><span data-echo="name" data-echo-first></span><span data-show-if="partner_name"> &amp; <span data-echo="partner_name" data-echo-first></span></span></p>
+              <p class="rv-tag-date" id="rvTagDate">Date to come</p>
+              <p class="rv-tag-kind"><span data-echo="occasion" data-fallback="Registry"></span></p>
+            </div>
+          </div>
+          <div class="rv-done-copy">
+            <h3 class="ps-done-title"><span class="ps-s">Consider it received.</span> We can’t wait to meet you.</h3>
+            <p class="ps-done-text">Expect <span data-show-if="contact_by:Call">a call</span><span data-show-if="contact_by:Text">a text</span><span data-show-if="contact_by:Email">an email</span> from us within a day or two to set up <span data-show-if="meet:At the shop">your visit to the shop</span><span data-show-if="meet:Phone call">your first call</span>. Can’t wait? <a href="tel:+17604242110">Call or text (760)&nbsp;424-2110</a>.</p>
+            <div class="ps-done-actions">
+              <button class="ps-back" type="button" data-ps-restart>Start over</button>
+            </div>
+            <p class="ps-fine" data-ps-preview>Preview: nothing is sent until the form is connected.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -1343,6 +1599,42 @@
 </main>
 
 <script src="site-chrome.js"></script>
+<script src="assets/forms/phylum-steps.js"></script>
+<script>
+/* Registry form: count down to the date as it is picked, and put it on the gift tag. */
+(function () {
+  var date = document.getElementById('rv-date');
+  var tbd = document.getElementById('rv-tbd');
+  var out = document.getElementById('rvCountdown');
+  var tag = document.getElementById('rvTagDate');
+  if (!date || !out) return;
+  var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function sync() {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date.value);
+    var msg = '';
+    if (m) {
+      var day = new Date(+m[1], +m[2] - 1, +m[3]);
+      var now = new Date(); now.setHours(0, 0, 0, 0);
+      var n = Math.round((day - now) / 86400000);
+      msg = n > 365 ? n + ' days away. All the time in the world.'
+        : n > 90 ? n + ' days away. Perfect timing to start.'
+        : n > 1 ? 'Only ' + n + ' days to go. Let’s get going.'
+        : n === 1 ? 'That’s tomorrow! Call us: (760) 424-2110.'
+        : n === 0 ? 'That’s today! Call us: (760) 424-2110.'
+        : 'That one’s passed. Belated celebrations count too.';
+      if (tag) tag.textContent = months[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1];
+    } else if (tag) {
+      tag.textContent = 'Date to come';
+    }
+    out.textContent = msg;
+    out.classList.toggle('is-on', !!msg);
+  }
+  date.addEventListener('input', sync);
+  date.addEventListener('change', sync);
+  date.addEventListener('input', function () { if (date.value && tbd) tbd.checked = false; });
+  if (tbd) tbd.addEventListener('change', function () { if (tbd.checked) date.value = ''; sync(); });
+})();
+</script>
 <script>
 (function () {
   var root = document.documentElement;
@@ -1452,42 +1744,6 @@
     });
   });
 
-  /* ---------- Consultation form (preview only, not yet connected) ---------- */
-  var form = document.getElementById('consultForm');
-  var sent = document.getElementById('consultSent');
-  if (form && sent) {
-    function mark(input, msg) {
-      var field = input.closest('.rv-field');
-      var err = field.querySelector('.rv-field-err');
-      field.classList.toggle('is-bad', !!msg);
-      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-      if (msg && !err) {
-        err = document.createElement('span');
-        err.className = 'rv-field-err';
-        err.id = input.id + '-err';
-        field.appendChild(err);
-        input.setAttribute('aria-describedby', err.id);
-      }
-      if (err) err.textContent = msg || '';
-    }
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var names = form.elements.names, contact = form.elements.contact;
-      var v = contact.value.trim();
-      var okContact = /\S+@\S+\.\S+/.test(v) || v.replace(/\D/g, '').length >= 7;
-      mark(names, names.value.trim() ? '' : 'Who are we celebrating?');
-      mark(contact, v ? (okContact ? '' : 'A phone number or email, please') : 'How should we reach you?');
-      var bad = form.querySelector('[aria-invalid="true"]');
-      if (bad) { bad.focus(); return; }
-      form.hidden = true;
-      sent.hidden = false;
-      sent.classList.add('is-shown');
-      sent.focus({ preventScroll: true });
-    });
-    form.addEventListener('input', function (e) {
-      if (e.target.getAttribute('aria-invalid') === 'true') mark(e.target, '');
-    });
-  }
 })();
 </script>
 <script>

@@ -22,6 +22,7 @@
 <meta name="twitter:image" content="https://phylum-menu.onrender.com/assets/trade/hero-striped-stoneware.jpg">
 <meta name="twitter:image:alt" content="Striped speckled stoneware bowls and a tumbler on a sunlit birch shelf at PHYLUM.">
 <link rel="icon" href="assets/event/phylum-sun.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/forms/phylum-steps.css">
 <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 <style>
   @font-face {
@@ -947,6 +948,106 @@
   .tp-success p:not(.tp-eyebrow) { margin: 0 0 22px; color: var(--ink-soft); font-size: 17px; line-height: 1.55; }
   .tp-success-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
+  /* ---------- Multi-step application (shared engine: assets/forms/phylum-steps.*) ---------- */
+  .tp-apply-steps {
+    --ps-ink: var(--ink);
+    --ps-soft: var(--ink-soft);
+    --ps-card: #fff;
+    --ps-field: #FAF9F5;
+    --ps-line: rgba(36, 33, 28, 0.12);
+    --ps-accent: var(--sage-deep);
+    --ps-accent-ink: #fff;
+    --ps-accent-soft: var(--peach);
+    --ps-go: var(--sage-deep);
+    --ps-go-ink: #fff;
+    --ps-go-h: var(--ink);
+    --ps-radius: 8px;
+    --ps-field-radius: 8px;
+    --ps-serif: var(--serif);
+    --ps-sans: var(--sans);
+    --ps-body: var(--body);
+  }
+  .tp-apply-steps .ps-deco { opacity: 0.4; }
+  .tp-apply-steps .ps-lockup { color: var(--sage-deep); }
+
+  /* The confirmation: a trade card with their studio on it. */
+  .tp-tcard {
+    position: relative;
+    overflow: hidden;
+    width: min(100%, 380px);
+    aspect-ratio: 1.6;
+    margin: 4px 0 clamp(28px, 3vw, 40px);
+    padding: 22px 24px;
+    border-radius: 14px;
+    background: var(--sage-deep);
+    color: var(--lime);
+    box-shadow: 0 24px 48px -24px rgba(36, 33, 28, 0.45);
+    display: flex;
+    flex-direction: column;
+    rotate: -3deg;
+  }
+  .ps-done.is-shown .tp-tcard { animation: tp-tcard-in 1.2s var(--ease) both; }
+  @keyframes tp-tcard-in {
+    from { opacity: 0; transform: translateY(40px) scale(0.92); rotate: 6deg; }
+    to { opacity: 1; transform: none; rotate: -3deg; }
+  }
+  .tp-tcard-sun {
+    position: absolute;
+    right: -46px;
+    top: -46px;
+    width: 150px;
+    aspect-ratio: 1;
+    background: var(--peach);
+    -webkit-mask: var(--sun) center / contain no-repeat;
+            mask: var(--sun) center / contain no-repeat;
+    animation: tp-spin 40s linear infinite;
+  }
+  .tp-tcard p { margin: 0; }
+  .tp-tcard-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .tp-tcard-lockup .ps-lockup-mark { width: 66px; }
+  .tp-tcard-biz {
+    margin-top: auto !important;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(24px, 2.4vw, 30px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tp-tcard-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: 8px !important;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .tp-tcard-meta span:empty { display: none; }
+  .tp-tcard-stamp {
+    align-self: flex-start;
+    margin-top: 14px !important;
+    padding: 6px 10px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    rotate: -5deg;
+  }
+  .tp-done .ps-done-text b { font-weight: 500; color: var(--ink); }
+
   /* ---------- FAQ ---------- */
   .tp-faq { background: var(--paper-soft); padding: clamp(80px, 9vw, 140px) 0; }
   .tp-faq-grid {
@@ -1747,7 +1848,7 @@
     <div class="tp-wrap tp-apply-grid">
       <div class="tp-apply-copy tp-reveal">
         <h2 id="apply-title"><span class="tp-apply-h2-lead">Ready to </span><span class="tp-apply-h2-serif">talk shop<span class="tp-apply-q">?</span></span></h2>
-        <p class="tp-apply-lede">After you apply, or if a question comes up first, reach out.</p>
+        <p class="tp-apply-lede">Six quick questions, about two minutes. If anything comes up first, reach out.</p>
         <ul class="tp-apply-contact">
           <li>
             <span class="tp-apply-contact-label">Email</span>
@@ -1763,74 +1864,143 @@
           </li>
         </ul>
       </div>
-      <!-- Prototype: the form action and confirmation both point at trade@shopphylum.com. The live Shopify form should use a CSS-friendly app so the license upload is included in that email. -->
-      <form class="tp-form tp-reveal" id="tradeForm" action="mailto:trade@shopphylum.com" method="post" enctype="multipart/form-data" data-recipient="trade@shopphylum.com" novalidate>
-        <p class="tp-form-title">Apply for the trade program</p>
-        <div class="tp-fields">
-          <div class="tp-field">
-            <label for="trade-name">Name</label>
-            <input id="trade-name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="tp-field">
-            <label for="trade-business">Business name</label>
-            <input id="trade-business" name="business" type="text" autocomplete="organization" required>
-          </div>
-          <div class="tp-field">
-            <label for="trade-email">Email</label>
-            <input id="trade-email" name="email" type="email" autocomplete="email" inputmode="email" required>
-          </div>
-          <div class="tp-field">
-            <label for="trade-phone">Phone</label>
-            <input id="trade-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
-          </div>
-          <div class="tp-field tp-field--wide">
-            <label for="trade-website">Website or Instagram</label>
-            <input id="trade-website" name="website_or_instagram" type="text" autocomplete="url" inputmode="text" required>
-          </div>
-          <div class="tp-field">
-            <label for="trade-type">Trade type</label>
-            <select id="trade-type" name="trade_type" required>
-              <option value="">Select your practice</option>
-              <option>Interior Designer</option>
-              <option>Architect</option>
-              <option>Stylist</option>
-              <option>Stager</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="tp-field">
-            <label for="trade-license">Design license or accreditation</label>
-            <input id="trade-license" name="license" type="text" autocomplete="off" spellcheck="false" placeholder="License # or ASID, IIDA, NCIDQ" aria-describedby="trade-license-hint" required>
-            <span class="tp-hint" id="trade-license-hint">Your interior design license number or accrediting body.</span>
-          </div>
-          <div class="tp-field tp-field--wide">
-            <label for="trade-resale">Resale certificate <span class="tp-opt">(optional)</span></label>
-            <input id="trade-resale" name="resale_certificate" type="text" autocomplete="off" spellcheck="false" aria-describedby="trade-resale-hint">
-            <span class="tp-hint" id="trade-resale-hint">Only needed for tax-exempt purchases.</span>
-          </div>
-          <div class="tp-field tp-field--wide">
-            <label for="trade-docs">Upload license or business card <span class="tp-opt">(optional)</span></label>
-            <label class="tp-upload" for="trade-docs" id="tradeUpload">
-              <input class="tp-upload-input" id="trade-docs" name="documents" type="file" accept=".pdf,.jpg,.jpeg,.png,.heic,application/pdf,image/*" multiple aria-describedby="trade-docs-hint">
-              <span class="tp-upload-btn">Choose file</span>
-              <span class="tp-upload-name" id="tradeUploadName">or drop it here</span>
-            </label>
-            <span class="tp-hint" id="trade-docs-hint">A copy of your license, certificate, or business card. PDF, JPG, or PNG, up to 10 MB each.</span>
-          </div>
-          <!-- TODO: Confirm this privacy line with the client before it stands in for the Shopify privacy policy. -->
-          <p class="tp-fine">Submissions go to <a href="mailto:trade@shopphylum.com">trade@shopphylum.com</a>.</p>
-          <div class="tp-field tp-field--wide">
-            <button class="tp-btn tp-btn--solid" type="submit">Submit application</button>
-          </div>
-        </div>
-      </form>
+      <!-- Multi-step trade application. EDIT before launch: put the Formspree form URL (Professional plan, set to deliver to hello@shopphylum.com) in data-endpoint. Empty = preview mode: it validates and shows the confirmation, and nothing is sent. -->
+      <div class="ps-shell tp-apply-steps tp-reveal" id="tradeApply">
+        <form class="ps" id="tradeForm" data-ps data-endpoint="" data-submit-label="Send application" data-busy-label="Sending" method="post" enctype="multipart/form-data" novalidate aria-label="Trade program application">
+          <span class="ps-deco" aria-hidden="true"></span>
+          <input type="hidden" name="_subject" value="New PHYLUM trade application">
+          <div class="ps-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 
-      <div class="tp-success tp-reveal is-in" id="tradeSuccess" hidden tabindex="-1">
-        <h3>Got it. Talk soon.</h3>
-        <p>Submissions go to <a href="mailto:trade@shopphylum.com">trade@shopphylum.com</a>, including any license or business card you attach. A real person at PHYLUM will follow up by email. This preview holds the details in the browser until the Shopify form is connected. In the meantime, the edit is open for browsing.</p>
-        <div class="tp-success-actions">
-          <a class="tp-btn tp-btn--solid" href="brands.html">Browse the makers</a>
-          <button class="tp-btn tp-btn--ghost" type="button" id="tradeReset">Submit another</button>
+          <div class="ps-top">
+            <p class="ps-lockup" aria-label="PHYLUM Trade"><span class="ps-lockup-mark" aria-hidden="true"></span><span class="ps-lockup-rule" aria-hidden="true"></span><span aria-hidden="true">Trade</span></p>
+            <p class="ps-count" aria-live="polite">Step <b data-ps-num>01</b> of <span data-ps-total>06</span></p>
+          </div>
+          <div class="ps-track" aria-hidden="true"><span class="ps-fill"></span><span class="ps-rider"></span></div>
+
+          <div class="ps-stage">
+            <!-- 1. Practice -->
+            <fieldset class="ps-step" data-auto aria-labelledby="tq1">
+              <h3 class="ps-q" id="tq1" tabindex="-1"><span class="ps-s">Let’s start easy.</span> What kind of work do you do?</h3>
+              <div class="ps-tiles" data-msg="Pick the one closest to your work.">
+                <label class="ps-tile has-art" style="--tile: #FFBFAC"><input type="radio" name="trade_type" value="Interior designer" required><span class="ps-tile-art ps-art--arch"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Interior designer</span><span class="ps-tile-note">Homes, hotels, workplaces</span></label>
+                <label class="ps-tile has-art" style="--tile: #F0FFAE; --art: #C9D96A"><input type="radio" name="trade_type" value="Architect"><span class="ps-tile-art ps-art--square"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Architect</span><span class="ps-tile-note">Buildings, inside and out</span></label>
+                <label class="ps-tile has-art" style="--tile: #F2A900"><input type="radio" name="trade_type" value="Stylist"><span class="ps-tile-art ps-art--sun"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Stylist</span><span class="ps-tile-note">Shoots, sets, editorial</span></label>
+                <label class="ps-tile has-art" style="--tile: #7C8360; --tile-ink: #fff"><input type="radio" name="trade_type" value="Stager"><span class="ps-tile-art ps-art--half"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Stager</span><span class="ps-tile-note">Homes ready for market</span></label>
+                <label class="ps-tile ps-tile--wide has-art" style="--tile: #C05A28; --tile-ink: #fff"><input type="radio" name="trade_type" value="Other" data-reveal-more="tradeOther"><span class="ps-tile-art ps-art--ring"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Something else</span><span class="ps-tile-note">Tell us what you call it</span></label>
+                <div class="ps-field ps-more" id="tradeOther" hidden>
+                  <label for="trade-other">What do you do?</label>
+                  <input id="trade-other" name="trade_type_other" type="text" autocomplete="organization-title" placeholder="Landscape designer, set decorator…" data-msg="Tell us a word or two about your work.">
+                </div>
+              </div>
+              <p class="ps-err" role="alert"></p>
+            </fieldset>
+
+            <!-- 2. Who -->
+            <fieldset class="ps-step" aria-labelledby="tq2" hidden>
+              <h3 class="ps-q" id="tq2" tabindex="-1"><span class="ps-s">Nice to meet you.</span> Who’s applying?</h3>
+              <div class="ps-fields">
+                <div class="ps-field ps-field--wide">
+                  <label for="trade-name">Your name</label>
+                  <input id="trade-name" name="name" type="text" autocomplete="name" placeholder="First and last" required data-msg="We’d love to know who we’re talking to.">
+                </div>
+                <div class="ps-field ps-field--wide">
+                  <label for="trade-business">Business or studio</label>
+                  <input id="trade-business" name="business" type="text" autocomplete="organization" placeholder="Studio name, or your own" required data-msg="Your studio or business name, please.">
+                </div>
+              </div>
+              <p class="ps-err" role="alert"></p>
+            </fieldset>
+
+            <!-- 3. Contact -->
+            <fieldset class="ps-step" aria-labelledby="tq3" hidden>
+              <h3 class="ps-q" id="tq3" tabindex="-1"><span class="ps-s">Great to meet you, <span data-echo="name" data-echo-first data-fallback="friend"></span>.</span> Where can we reach you?</h3>
+              <div class="ps-fields">
+                <div class="ps-field ps-field--wide">
+                  <label for="trade-email">Email</label>
+                  <input id="trade-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@studio.com" required data-msg="An email, so we can say yes.">
+                </div>
+                <div class="ps-field ps-field--wide">
+                  <label for="trade-phone">Phone</label>
+                  <input id="trade-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(760) 555-0123" required data-kind="phone" data-msg="A phone number, please.">
+                </div>
+              </div>
+              <p class="ps-err" role="alert"></p>
+            </fieldset>
+
+            <!-- 4. Work -->
+            <fieldset class="ps-step" aria-labelledby="tq4" hidden>
+              <h3 class="ps-q" id="tq4" tabindex="-1"><span class="ps-s">Now the fun part.</span> Where can we see your work?</h3>
+              <div class="ps-fields">
+                <div class="ps-field ps-field--wide">
+                  <label for="trade-website">Website or Instagram</label>
+                  <input id="trade-website" name="website_or_instagram" type="text" autocomplete="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="yourstudio.com or @yourstudio" required data-msg="A website or Instagram handle, please.">
+                  <p class="ps-echo-line" id="tradeWorkEcho" aria-live="polite"></p>
+                </div>
+              </div>
+              <p class="ps-err" role="alert"></p>
+            </fieldset>
+
+            <!-- 5. Credentials -->
+            <fieldset class="ps-step" aria-labelledby="tq5" hidden>
+              <h3 class="ps-q" id="tq5" tabindex="-1"><span class="ps-s">Almost there.</span> Show us your credentials.</h3>
+              <div class="ps-fields">
+                <div class="ps-field ps-field--wide">
+                  <label for="trade-license">License or accreditation</label>
+                  <input id="trade-license" name="license" type="text" autocomplete="off" spellcheck="false" placeholder="License number, or ASID, IIDA, NCIDQ" aria-describedby="trade-license-hint" required data-msg="Your license number or accrediting body, please.">
+                  <p class="ps-hint" id="trade-license-hint">No design license? A business license number works too.</p>
+                </div>
+                <div class="ps-field ps-field--wide">
+                  <span class="ps-label" id="trade-docs-label">Upload a copy</span>
+                  <label class="ps-upload" for="trade-docs">
+                    <input id="trade-docs" name="documents" type="file" accept=".pdf,.jpg,.jpeg,.png,.heic,application/pdf,image/*" multiple required data-max-mb="10" aria-labelledby="trade-docs-label" aria-describedby="trade-docs-hint" data-msg="Add your license, certificate, or business card.">
+                    <span class="ps-upload-sun" aria-hidden="true"></span>
+                    <span class="ps-upload-text">
+                      <span class="ps-upload-name">Drop it here, or <u>browse</u></span>
+                      <span class="ps-upload-meta" id="trade-docs-hint">License, certificate, or business card. PDF, JPG, or PNG, up to 10 MB.</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+              <p class="ps-err" role="alert"></p>
+            </fieldset>
+
+            <!-- 6. Resale (optional) -->
+            <fieldset class="ps-step" aria-labelledby="tq6" hidden>
+              <h3 class="ps-q" id="tq6" tabindex="-1"><span class="ps-s">Last one, and it’s optional.</span> Have a resale certificate?</h3>
+              <p class="ps-sub">Only needed if you buy tax-exempt for resale. Most designers skip this.</p>
+              <div class="ps-fields">
+                <div class="ps-field ps-field--wide">
+                  <label for="trade-resale">Resale certificate <span class="ps-opt">(optional)</span></label>
+                  <input id="trade-resale" name="resale_certificate" type="text" autocomplete="off" spellcheck="false" placeholder="Certificate or seller’s permit number">
+                </div>
+              </div>
+              <p class="ps-err" role="alert"></p>
+              <p class="ps-fine">Your application goes to <a href="mailto:hello@shopphylum.com">hello@shopphylum.com</a>, with the files you attached.</p>
+            </fieldset>
+          </div>
+
+          <div class="ps-nav">
+            <button class="ps-back" type="button" data-ps-back><span aria-hidden="true">←</span> Back</button>
+            <p class="ps-keys" aria-hidden="true">press <kbd>Enter ↵</kbd></p>
+            <button class="ps-next" type="button" data-ps-next><span class="ps-next-label">Continue</span> <span class="ps-arrow" aria-hidden="true">→</span></button>
+          </div>
+        </form>
+
+        <div class="ps-done tp-done" data-ps-done hidden tabindex="-1" aria-live="polite">
+          <div class="tp-tcard" aria-hidden="true">
+            <span class="tp-tcard-sun"></span>
+            <p class="tp-tcard-lockup"><span class="ps-lockup-mark"></span><span class="ps-lockup-rule"></span><span>Trade</span></p>
+            <p class="tp-tcard-stamp">Under review</p>
+            <p class="tp-tcard-biz" data-echo="business" data-fallback="Your studio"></p>
+            <p class="tp-tcard-meta"><span data-echo="name" data-fallback="Your name"></span><span data-echo="trade_type"></span></p>
+          </div>
+          <h3 class="ps-done-title"><span class="ps-s">Application received.</span> Talk soon, <span data-echo="name" data-echo-first data-fallback="friend"></span>.</h3>
+          <p class="ps-done-text">A real person at PHYLUM reads every application and will reply to <b data-echo="email"></b>. Once you’re in, it’s 15% off qualifying purchases, with PHYLUM Rewards points on top.</p>
+          <div class="ps-done-actions">
+            <a class="ps-next" href="brands.html"><span>Browse the makers</span> <span class="ps-arrow" aria-hidden="true">→</span></a>
+            <button class="ps-back" type="button" data-ps-restart>Submit another</button>
+          </div>
+          <p class="ps-fine" data-ps-preview>Preview: nothing is sent until the form is connected.</p>
         </div>
       </div>
     </div>
@@ -1916,69 +2086,23 @@
 </main>
 
 <script src="site-chrome.js"></script>
+<script src="assets/forms/phylum-steps.js"></script>
 <script>
+  /* Trade form: read back the website or Instagram handle as it is typed. */
   (function () {
-    var input = document.getElementById('trade-docs');
-    var zone = document.getElementById('tradeUpload');
-    var label = document.getElementById('tradeUploadName');
-    if (!input || !zone || !label) return;
-    var empty = label.textContent;
-    var limit = 10 * 1024 * 1024;
-    function sync() {
-      var files = Array.prototype.slice.call(input.files || []);
-      var tooBig = files.some(function (file) { return file.size > limit; });
-      input.setCustomValidity(tooBig ? 'Each file needs to be 10 MB or smaller.' : '');
-      zone.classList.toggle('is-invalid', tooBig);
-      zone.classList.toggle('has-file', files.length > 0);
-      label.textContent = tooBig ? 'Each file needs to be 10 MB or smaller.'
-        : files.length === 1 ? files[0].name
-        : files.length ? files.length + ' files selected'
-        : empty;
-    }
-    input.addEventListener('change', sync);
-    ['dragenter', 'dragover'].forEach(function (type) {
-      zone.addEventListener(type, function (event) { event.preventDefault(); zone.classList.add('is-over'); });
+    var input = document.getElementById('trade-website');
+    var out = document.getElementById('tradeWorkEcho');
+    if (!input || !out) return;
+    input.addEventListener('input', function () {
+      var v = input.value.trim();
+      var ig = v.match(/^@([\w.]{2,30})$/) || v.match(/instagram\.com\/([\w.]{2,30})/i);
+      var site = !ig && v.match(/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})(?:[\/?#].*)?$/i);
+      out.textContent = ig ? 'Instagram, @' + ig[1] + '. We’ll take a look.' : site ? site[1] + '. We’ll take a look.' : '';
+      out.classList.toggle('is-on', !!(ig || site));
     });
-    ['dragleave', 'drop'].forEach(function (type) {
-      zone.addEventListener(type, function () { zone.classList.remove('is-over'); });
-    });
-    zone.addEventListener('drop', function (event) {
-      event.preventDefault();
-      if (!event.dataTransfer || !event.dataTransfer.files.length) return;
-      input.files = event.dataTransfer.files;
-      sync();
-    });
-    input.form && input.form.addEventListener('reset', function () { setTimeout(sync, 0); });
   })();
-
-  (function () {
-    var form = document.getElementById('tradeForm');
-    var success = document.getElementById('tradeSuccess');
-    var reset = document.getElementById('tradeReset');
-    if (!form || !success) return;
-
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-      form.hidden = true;
-      success.hidden = false;
-      success.focus();
-    });
-
-    if (reset) {
-      reset.addEventListener('click', function () {
-        form.reset();
-        success.hidden = true;
-        form.hidden = false;
-        var first = form.querySelector('input, select');
-        if (first) first.focus();
-      });
-    }
-  })();
-
+</script>
+<script>
   (function () {
     if (!document.documentElement.classList.contains('js-motion')) return;
     if (!('IntersectionObserver' in window)) {
