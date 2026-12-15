@@ -122,7 +122,7 @@
           var v = el.value.trim();
           if (el.required && !v) bad = el.getAttribute('data-msg') || 'This one’s needed.';
           else if (v && el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) bad = 'That email looks a little off.';
-          else if (v && el.getAttribute('data-kind') === 'phone' && v.replace(/\D/g, '').length < 7) bad = 'That number looks a little short.';
+          else if (v && el.getAttribute('data-kind') === 'phone' && v.replace(/\D/g, '').length !== 10) bad = 'Please enter a 10-digit phone number.';
         }
         if (bad) {
           first = el;
@@ -313,6 +313,68 @@
       if (keys) keys.hidden = true;
       clearTimeout(autoTimer);
       autoTimer = setTimeout(function () { if (steps[idx] === step) go(1); }, reduce ? 150 : 520);
+    });
+
+    /* Phone fields: digits only, ten of them, shown as (760) 555-0123. */
+    function phoneDigits(v) {
+      var d = String(v).replace(/\D/g, '');
+      if (d.length > 10 && d.charAt(0) === '1') d = d.slice(1);
+      return d.slice(0, 10);
+    }
+    function phoneFormat(d) {
+      if (!d) return '';
+      if (d.length < 4) return '(' + d;
+      if (d.length < 7) return '(' + d.slice(0, 3) + ') ' + d.slice(3);
+      return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+    }
+    function phoneCaret(text, n) {
+      if (n <= 0) return text.indexOf('(') === 0 ? 1 : 0;
+      var seen = 0;
+      for (var i = 0; i < text.length; i++) {
+        if (/\d/.test(text.charAt(i)) && ++seen === n) return i + 1;
+      }
+      return text.length;
+    }
+    $all(form, 'input[data-kind="phone"]').forEach(function (input) {
+      function apply(digits, before) {
+        var text = phoneFormat(digits);
+        input.value = text;
+        if (document.activeElement === input) {
+          var at = phoneCaret(text, Math.min(before, digits.length));
+          input.setSelectionRange(at, at);
+        }
+      }
+      var last = '';
+      input.addEventListener('input', function () {
+        var pos = input.selectionStart == null ? input.value.length : input.selectionStart;
+        var before = input.value.slice(0, pos).replace(/\D/g, '').length;
+        var raw = input.value.replace(/\D/g, '');
+        var digits;
+        if (raw.length > 10 && last.length === 10 && raw.length - last.length === 1) {
+          digits = last;                       /* already full: ignore the extra keystroke */
+          before = Math.max(0, before - 1);
+        } else {
+          digits = phoneDigits(raw);           /* paste or autofill: drop a leading +1 */
+          if (raw.length > 10 && raw.charAt(0) === '1') before = Math.max(0, before - 1);
+        }
+        last = digits;
+        apply(digits, before);
+      });
+      input.addEventListener('keydown', function (e) {
+        if (e.key !== 'Backspace' || input.selectionStart !== input.selectionEnd) return;
+        var pos = input.selectionStart;
+        if (!pos || /\d/.test(input.value.charAt(pos - 1))) return;
+        e.preventDefault();
+        var before = input.value.slice(0, pos).replace(/\D/g, '').length;
+        if (!before) return;
+        var d = input.value.replace(/\D/g, '');
+        apply(d.slice(0, before - 1) + d.slice(before), before - 1);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      input.addEventListener('blur', function () {
+        if (input.value && !input.value.replace(/\D/g, '')) input.value = '';
+      });
+      if (input.value) input.value = phoneFormat(phoneDigits(input.value));
     });
 
     /* Upload zones: name the file, accept drops. */
