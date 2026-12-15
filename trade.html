@@ -973,28 +973,28 @@
   .tp-tcard {
     position: relative;
     overflow: hidden;
-    width: min(100%, 380px);
-    aspect-ratio: 1.6;
-    margin: 4px 0 clamp(28px, 3vw, 40px);
-    padding: 22px 24px;
-    border-radius: 14px;
+    width: 100%;
+    aspect-ratio: 1.75;
+    min-height: 236px;
+    margin: 0 0 clamp(28px, 3vw, 40px);
+    padding: clamp(22px, 2.6vw, 34px) clamp(22px, 2.8vw, 36px);
+    border-radius: 16px;
     background: var(--sage-deep);
     color: var(--lime);
     box-shadow: 0 24px 48px -24px rgba(36, 33, 28, 0.45);
     display: flex;
     flex-direction: column;
-    rotate: -3deg;
   }
   .ps-done.is-shown .tp-tcard { animation: tp-tcard-in 1.2s var(--ease) both; }
   @keyframes tp-tcard-in {
-    from { opacity: 0; transform: translateY(40px) scale(0.92); rotate: 6deg; }
-    to { opacity: 1; transform: none; rotate: -3deg; }
+    from { opacity: 0; transform: translateY(32px) scale(0.96); }
+    to { opacity: 1; transform: none; }
   }
   .tp-tcard-sun {
     position: absolute;
-    right: -46px;
-    top: -46px;
-    width: 150px;
+    right: -64px;
+    top: -64px;
+    width: clamp(180px, 20vw, 240px);
     aspect-ratio: 1;
     background: var(--peach);
     -webkit-mask: var(--sun) center / contain no-repeat;
@@ -1010,12 +1010,12 @@
     letter-spacing: 0.24em;
     text-transform: uppercase;
   }
-  .tp-tcard-lockup .ps-lockup-mark { width: 66px; }
+  .tp-tcard-lockup .ps-lockup-mark { width: 78px; }
   .tp-tcard-biz {
     margin-top: auto !important;
     font-family: var(--serif);
     font-weight: 300;
-    font-size: clamp(24px, 2.4vw, 30px);
+    font-size: clamp(28px, 3vw, 40px);
     line-height: 1.05;
     letter-spacing: -0.02em;
     color: #fff;
@@ -1043,7 +1043,6 @@
     font-size: 9.5px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    rotate: -5deg;
   }
   .tp-done .ps-done-text b { font-weight: 500; color: var(--ink); }
 
