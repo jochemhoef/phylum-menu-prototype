@@ -1322,7 +1322,10 @@
 
   /* ---------- Header ---------- */
   .gr-head {
-    display: grid;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
     margin-bottom: clamp(40px, 5vw, 64px);
   }
   .gr h2 {
@@ -2011,6 +2014,10 @@
     <div>
       <h2 id="reviews-heading"><span class="gr-s">Reviews that</span> make us blush.</h2>
     </div>
+    <div class="gr-arrows">
+      <button type="button" class="gr-arrow" data-gr-prev aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="gr-arrow" data-gr-next aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
   </div>
 
   <div class="gr-rail" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Google reviews, use the arrow keys to move">
@@ -2077,10 +2084,6 @@
     <div class="gr-ctas">
       <a class="gr-btn" href="https://maps.app.goo.gl/4PkCwBXmNPtHUFLD7" target="_blank" rel="noopener"><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span><span>Read all 122 on Google</span></a>
       <a class="gr-link" href="https://search.google.com/local/writereview?placeid=ChIJG0yPFW4b24AR5IJs-1PoPao" target="_blank" rel="noopener">Leave us a review</a>
-    </div>
-    <div class="gr-arrows">
-      <button type="button" class="gr-arrow" data-gr-prev aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <button type="button" class="gr-arrow" data-gr-next aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 </section>
