@@ -69,7 +69,7 @@
 
     totals.forEach(function (t) { t.textContent = pad(steps.length); });
 
-    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function pad(n) { return String(n); }
 
     /* ---- Answers echoed into the copy ---- */
     function refresh() {
@@ -155,7 +155,7 @@
         back.tabIndex = idx === 0 ? -1 : 0;
       }
       var last = idx === steps.length - 1;
-      var label = last ? (form.getAttribute('data-submit-label') || 'Send') : (steps[idx].getAttribute('data-next-label') || 'Continue');
+      var label = last ? (form.getAttribute('data-submit-label') || 'Send') : (steps[idx].getAttribute('data-next-label') || 'Next');
       if (nextLabel) nextLabel.textContent = label;
       if (next) next.setAttribute('type', last ? 'submit' : 'button');
       var auto = steps[idx].hasAttribute('data-auto') || !!steps[idx].querySelector('textarea');
@@ -302,7 +302,6 @@
         tile.classList.add('is-pop');
       }
       var step = t.closest('.ps-step');
-      if (!step || !step.hasAttribute('data-auto') || step !== steps[idx]) return;
       if (t.hasAttribute('data-reveal-more')) {
         var more = document.getElementById(t.getAttribute('data-reveal-more'));
         var f = more && more.querySelector('input, textarea');
@@ -310,6 +309,7 @@
         if (keys) keys.hidden = false;
         return;
       }
+      if (!step || !step.hasAttribute('data-auto') || step !== steps[idx]) return;
       if (keys) keys.hidden = true;
       clearTimeout(autoTimer);
       autoTimer = setTimeout(function () { if (steps[idx] === step) go(1); }, reduce ? 150 : 520);
