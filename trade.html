@@ -967,7 +967,6 @@
     --ps-sans: var(--sans);
     --ps-body: var(--body);
   }
-  .tp-apply-steps .ps-deco { opacity: 0.4; }
   .tp-apply-steps .ps-lockup { color: var(--sage-deep); }
 
   /* The confirmation: a trade card with their studio on it. */
@@ -1867,7 +1866,6 @@
       <!-- Multi-step trade application. EDIT before launch: put the Formspree form URL (Professional plan, set to deliver to hello@shopphylum.com) in data-endpoint. Empty = preview mode: it validates and shows the confirmation, and nothing is sent. -->
       <div class="ps-shell tp-apply-steps tp-reveal" id="tradeApply">
         <form class="ps" id="tradeForm" data-ps data-endpoint="" data-submit-label="Send application" data-busy-label="Sending" method="post" enctype="multipart/form-data" novalidate aria-label="Trade program application">
-          <span class="ps-deco" aria-hidden="true"></span>
           <input type="hidden" name="_subject" value="New PHYLUM trade application">
           <div class="ps-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 
