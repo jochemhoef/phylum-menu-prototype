@@ -1280,8 +1280,6 @@
     --gr-max: 1320px;
     --gr-gutter: clamp(20px, 4.5vw, 72px);
     --gr-inset: max(var(--gr-gutter), calc((100vw - var(--gr-max)) / 2));
-    --gr-sun: url("assets/event/phylum-sun.svg");
-    --gr-progress: 0;
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -1296,23 +1294,6 @@
   .gr *, .gr *::before, .gr *::after { box-sizing: border-box; }
   .gr p, .gr h2, .gr blockquote, .gr ol { margin: 0; padding: 0; }
   .gr-wrap { width: min(var(--gr-max), calc(100% - var(--gr-gutter) * 2)); margin-inline: auto; }
-
-  /* A big sun rising behind the heading, turning very slowly. */
-  .gr-sun {
-    position: absolute;
-    z-index: -1;
-    top: clamp(-260px, -16vw, -140px);
-    right: clamp(-260px, -12vw, -120px);
-    width: clamp(420px, 44vw, 720px);
-    aspect-ratio: 1;
-    background: #FFBFAC;
-    opacity: 0.5;
-    -webkit-mask: var(--gr-sun) center / contain no-repeat;
-            mask: var(--gr-sun) center / contain no-repeat;
-    animation: gr-spin 160s linear infinite;
-    pointer-events: none;
-  }
-  @keyframes gr-spin { to { rotate: 360deg; } }
 
   /* The Google "G", in its gradient form: a colour wheel masked to the letter. */
   .gr-g {
@@ -1346,16 +1327,6 @@
     gap: 32px clamp(32px, 6vw, 96px);
     align-items: end;
     margin-bottom: clamp(40px, 5vw, 64px);
-  }
-  .gr-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 26px !important;
-    font-size: 12px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gr-teal);
   }
   .gr h2 {
     font-family: var(--gr-serif);
@@ -1454,29 +1425,18 @@
     background: var(--card);
     color: var(--card-ink);
     scroll-snap-align: start;
-    box-shadow: 0 1px 0 rgba(62, 43, 48, 0.04), 0 24px 40px -32px rgba(62, 43, 48, 0.35);
-    transition: transform 0.7s var(--gr-ease), box-shadow 0.7s var(--gr-ease);
+    transition: transform 0.7s var(--gr-ease);
   }
   @media (hover: hover) {
-    .gr-card:hover { transform: translateY(-6px); box-shadow: 0 1px 0 rgba(62, 43, 48, 0.04), 0 34px 56px -30px rgba(62, 43, 48, 0.42); }
+    .gr-card:hover { transform: translateY(-6px); }
   }
   .gr-card--tint { --card: var(--c); --card-soft: color-mix(in srgb, var(--card-ink) 72%, transparent); }
   .gr-card--tint .gr-stars { color: var(--card-ink); }
   .gr-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .gr-card .gr-g--chip { width: 32px; height: 32px; }
-  .gr-card .gr-g--chip .gr-g { width: 16px; height: 16px; }
-  .gr-quote {
-    display: block;
-    height: 0.5em;
-    margin: 22px 0 6px;
-    font-family: var(--gr-serif);
-    font-weight: 300;
-    font-size: 88px;
-    line-height: 0.9;
-    color: var(--c);
-  }
-  .gr-card--tint .gr-quote { color: var(--card-ink); opacity: 0.35; }
-  .gr-card blockquote { flex: 1; }
+  .gr-card .gr-g--chip { width: 34px; height: 34px; box-shadow: none; }
+  .gr-card .gr-g--chip .gr-g { width: 24px; height: 24px; }
+  .gr-card blockquote { flex: 1; margin-top: 30px; }
   .gr-card blockquote p {
     font-family: var(--gr-serif);
     font-weight: 300;
@@ -1508,56 +1468,16 @@
   .gr-card--tint .gr-av { background: var(--card-ink); color: var(--c); }
   .gr-who { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .gr-name { font-style: normal; font-size: 15.5px; letter-spacing: -0.01em; }
-  .gr-when {
-    font-family: var(--gr-body);
-    font-weight: 400;
-    font-size: 13px;
-    color: var(--card-soft);
-  }
 
   /* ---------- Footer: progress, arrows, links ---------- */
   .gr-foot {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 20px clamp(20px, 3vw, 40px);
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    margin-top: clamp(18px, 2vw, 28px);
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: clamp(28px, 3vw, 44px);
   }
-  .gr-progress {
-    position: relative;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--gr-line);
-  }
-  .gr-fill {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: calc(var(--gr-progress) * 100%);
-    border-radius: inherit;
-    background: var(--gr-ink);
-  }
-  .gr-rider {
-    position: absolute;
-    top: 50%;
-    left: calc(var(--gr-progress) * 100%);
-    width: 24px;
-    height: 24px;
-    margin: -12px 0 0 -12px;
-    background: var(--gr-star);
-    -webkit-mask: var(--gr-sun) center / contain no-repeat;
-            mask: var(--gr-sun) center / contain no-repeat;
-    rotate: calc(var(--gr-progress) * 540deg);
-  }
-  .gr-status {
-    min-width: 5.5em;
-    font-size: 12px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gr-soft);
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-  }
-  .gr-status b { font-weight: 500; color: var(--gr-ink); }
   .gr-arrows { display: flex; gap: 10px; }
   .gr-arrow {
     position: relative;
@@ -1596,7 +1516,6 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 14px 26px;
-    margin-top: clamp(36px, 4vw, 52px);
   }
   .gr-btn {
     position: relative;
@@ -1629,8 +1548,6 @@
   .gr-btn:hover::before { transform: none; }
   .gr-btn .gr-g--chip { width: 28px; height: 28px; box-shadow: none; }
   .gr-btn .gr-g--chip .gr-g { width: 15px; height: 15px; }
-  .gr-arrow-ne { display: inline-block; transition: transform 0.5s var(--gr-ease); }
-  .gr-btn:hover .gr-arrow-ne, .gr-link:hover .gr-arrow-ne { transform: translate(3px, -3px); }
   .gr-link {
     display: inline-flex;
     align-items: center;
@@ -1645,12 +1562,10 @@
     transition: background-size 0.5s var(--gr-ease);
   }
   .gr-link:hover, .gr-link:focus-visible { background-size: 100% 1px; }
-  .gr-link .gr-stars svg { width: 12px; height: 12px; }
 
   @media (max-width: 860px) {
     .gr-head { grid-template-columns: 1fr; align-items: start; }
     .gr-score { justify-self: start; }
-    .gr-foot { grid-template-columns: minmax(0, 1fr) auto; }
     .gr-arrows { display: none; }
   }
   @media (max-width: 560px) {
@@ -1660,7 +1575,6 @@
     .gr-ctas { flex-direction: column; align-items: flex-start; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .gr-sun { animation: none; }
     .gr-js .gr-stars svg { opacity: 1; transform: none; transition: none; }
     .gr-card, .gr-arrow, .gr-arrow::before, .gr-btn::before { transition: none; }
   }
@@ -2125,11 +2039,9 @@
 </section>
 
 <section class="gr" id="reviews" aria-labelledby="reviews-heading">
-  <span class="gr-sun" aria-hidden="true"></span>
   <!-- EDIT: Quotes are real 5-star Google reviews (Google Maps listing, checked Dec 15, 2026: 5.0 from 122 reviews). Long reviews are trimmed to their warmest lines. Update the count and swap quotes as new reviews come in. -->
   <div class="gr-wrap gr-head">
     <div>
-      <p class="gr-eyebrow"><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span>Google reviews</p>
       <h2 id="reviews-heading"><span class="gr-s">Reviews that</span> make us blush.</h2>
     </div>
     <div class="gr-score">
@@ -2145,85 +2057,70 @@
     <ol class="gr-track">
         <li class="gr-card" style="--c: #FFBFAC">
           <div class="gr-card-top"><span class="gr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span></div>
-          <span class="gr-quote" aria-hidden="true">“</span>
           <blockquote><p>When my beautiful bag arrived, I was surprised yet again — the package included a wonderful selection of goodies and a handwritten note from the owner. Those thoughtful personal touches are so rare today and made the experience feel truly special.</p></blockquote>
-          <footer><span class="gr-av" aria-hidden="true">IP</span><span class="gr-who"><cite class="gr-name">Inna Palissa</cite><span class="gr-when">Google review</span></span></footer>
+          <footer><span class="gr-av" aria-hidden="true">IP</span><span class="gr-who"><cite class="gr-name">Inna Palissa</cite></span></footer>
         </li>
         <li class="gr-card gr-card--tint" style="--c: #B6E4E5">
           <div class="gr-card-top"><span class="gr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span></div>
-          <span class="gr-quote" aria-hidden="true">“</span>
           <blockquote><p>My favorite shopping experience in Palm Springs. The lovely store keeps were delightful and it was really hard not to buy every other thing my eyes landed on! I bought birthday presents and a host/thank you gift. They hand wrapped them beautifully. I only wished I lived closer!</p></blockquote>
-          <footer><span class="gr-av" aria-hidden="true">JB</span><span class="gr-who"><cite class="gr-name">Jennifer Bella</cite><span class="gr-when">Google review</span></span></footer>
+          <footer><span class="gr-av" aria-hidden="true">JB</span><span class="gr-who"><cite class="gr-name">Jennifer Bella</cite></span></footer>
         </li>
         <li class="gr-card" style="--c: #B6E4E5">
           <div class="gr-card-top"><span class="gr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span></div>
-          <span class="gr-quote" aria-hidden="true">“</span>
           <blockquote><p>Jory is the loveliest human with the best eye! I literally went back 3x to buy something. Highly recommend this Palm Springs gem!</p></blockquote>
-          <footer><span class="gr-av" aria-hidden="true">MT</span><span class="gr-who"><cite class="gr-name">Melanie Tuazon</cite><span class="gr-when">Google review</span></span></footer>
+          <footer><span class="gr-av" aria-hidden="true">MT</span><span class="gr-who"><cite class="gr-name">Melanie Tuazon</cite></span></footer>
         </li>
         <li class="gr-card" style="--c: #F1EE80">
           <div class="gr-card-top"><span class="gr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span></div>
-          <span class="gr-quote" aria-hidden="true">“</span>
           <blockquote><p>From the curated furniture finds to the tasteful home decor treasures, combined with a clever mix of sassy yet stylish clothing and accessories, Phylum is absolutely in a class all its own.</p></blockquote>
-          <footer><span class="gr-av" aria-hidden="true">AF</span><span class="gr-who"><cite class="gr-name">Alexa Forsyth</cite><span class="gr-when">Google review</span></span></footer>
+          <footer><span class="gr-av" aria-hidden="true">AF</span><span class="gr-who"><cite class="gr-name">Alexa Forsyth</cite></span></footer>
         </li>
         <li class="gr-card gr-card--tint" style="--c: #FFBFAC">
           <div class="gr-card-top"><span class="gr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span></div>
-          <span class="gr-quote" aria-hidden="true">“</span>
           <blockquote><p>A gorgeously curated store with the most delightful staff. They were incredibly kind to my kids and we can’t wait to return on our next trip to Palm Springs!</p></blockquote>
-          <footer><span class="gr-av" aria-hidden="true">SM</span><span class="gr-who"><cite class="gr-name">Stephanie MacKeen</cite><span class="gr-when">Google review</span></span></footer>
+          <footer><span class="gr-av" aria-hidden="true">SM</span><span class="gr-who"><cite class="gr-name">Stephanie MacKeen</cite></span></footer>
         </li>
         <li class="gr-card" style="--c: #FFBFAC">
           <div class="gr-card-top"><span class="gr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span></div>
-          <span class="gr-quote" aria-hidden="true">“</span>
           <blockquote><p>Jory has excellent taste and can help you pick stuff out if you’d like the help. He really helped us dial in which placemats would go best with our wackily decorated kitchen banquette area.</p></blockquote>
-          <footer><span class="gr-av" aria-hidden="true">DH</span><span class="gr-who"><cite class="gr-name">Dave Heal</cite><span class="gr-when">Google review</span></span></footer>
+          <footer><span class="gr-av" aria-hidden="true">DH</span><span class="gr-who"><cite class="gr-name">Dave Heal</cite></span></footer>
         </li>
         <li class="gr-card" style="--c: #B6E4E5">
           <div class="gr-card-top"><span class="gr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span></div>
-          <span class="gr-quote" aria-hidden="true">“</span>
           <blockquote><p>This is one of those stores that I walk into and all of my friends can tell immediately how much I love it. It was beautifully merchandised and so dang colorful.</p></blockquote>
-          <footer><span class="gr-av" aria-hidden="true">CB</span><span class="gr-who"><cite class="gr-name">Carlee Bird</cite><span class="gr-when">Google review</span></span></footer>
+          <footer><span class="gr-av" aria-hidden="true">CB</span><span class="gr-who"><cite class="gr-name">Carlee Bird</cite></span></footer>
         </li>
         <li class="gr-card gr-card--tint" style="--c: #F1EE80">
           <div class="gr-card-top"><span class="gr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span></div>
-          <span class="gr-quote" aria-hidden="true">“</span>
           <blockquote><p>Amazing store!! Could spend hours. So curated and for all senses. A must see and perfect spot for shopping for the home.</p></blockquote>
-          <footer><span class="gr-av" aria-hidden="true">CK</span><span class="gr-who"><cite class="gr-name">Charlotte Krath</cite><span class="gr-when">Google review</span></span></footer>
+          <footer><span class="gr-av" aria-hidden="true">CK</span><span class="gr-who"><cite class="gr-name">Charlotte Krath</cite></span></footer>
         </li>
         <li class="gr-card" style="--c: #F1EE80">
           <div class="gr-card-top"><span class="gr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span></div>
-          <span class="gr-quote" aria-hidden="true">“</span>
           <blockquote><p>Incredible hospitality! Amazing selection of all sorts of home goods. Well curated with a vision for high quality sourcing and eye for color.</p></blockquote>
-          <footer><span class="gr-av" aria-hidden="true">MY</span><span class="gr-who"><cite class="gr-name">meesh yeesh</cite><span class="gr-when">Google review</span></span></footer>
+          <footer><span class="gr-av" aria-hidden="true">MY</span><span class="gr-who"><cite class="gr-name">meesh yeesh</cite></span></footer>
         </li>
         <li class="gr-card" style="--c: #FFBFAC">
           <div class="gr-card-top"><span class="gr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span></div>
-          <span class="gr-quote" aria-hidden="true">“</span>
           <blockquote><p>Every time I’m in Palm Springs I look forward to going to Phylum! They have unique gifts and a beautiful selection of items for the home.</p></blockquote>
-          <footer><span class="gr-av" aria-hidden="true">JD</span><span class="gr-who"><cite class="gr-name">John Davis</cite><span class="gr-when">Google review</span></span></footer>
+          <footer><span class="gr-av" aria-hidden="true">JD</span><span class="gr-who"><cite class="gr-name">John Davis</cite></span></footer>
         </li>
         <li class="gr-card gr-card--tint" style="--c: #B6E4E5">
           <div class="gr-card-top"><span class="gr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span></div>
-          <span class="gr-quote" aria-hidden="true">“</span>
           <blockquote><p>Phylum is not to be missed. I live in Northern CA and found this store last year. They have a wide variety of high-quality housewares, clothes, and kids’ items.</p></blockquote>
-          <footer><span class="gr-av" aria-hidden="true">LD</span><span class="gr-who"><cite class="gr-name">Linda Drew</cite><span class="gr-when">Google review</span></span></footer>
+          <footer><span class="gr-av" aria-hidden="true">LD</span><span class="gr-who"><cite class="gr-name">Linda Drew</cite></span></footer>
         </li>
     </ol>
   </div>
 
-  <div class="gr-wrap">
-    <div class="gr-foot">
-      <div class="gr-progress" aria-hidden="true"><span class="gr-fill"></span><span class="gr-rider"></span></div>
-      <p class="gr-status" aria-hidden="true"><b data-gr-num>01</b> / <span data-gr-total>11</span></p>
-      <div class="gr-arrows">
-        <button type="button" class="gr-arrow" data-gr-prev aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button type="button" class="gr-arrow" data-gr-next aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </div>
-    </div>
+  <div class="gr-wrap gr-foot">
     <div class="gr-ctas">
-      <a class="gr-btn" href="https://maps.app.goo.gl/4PkCwBXmNPtHUFLD7" target="_blank" rel="noopener"><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span><span>Read all 122 on Google</span> <span class="gr-arrow-ne" aria-hidden="true">↗</span></a>
-      <a class="gr-link" href="https://search.google.com/local/writereview?placeid=ChIJG0yPFW4b24AR5IJs-1PoPao" target="_blank" rel="noopener">Leave us a review <span class="gr-arrow-ne" aria-hidden="true">↗</span></a>
+      <a class="gr-btn" href="https://maps.app.goo.gl/4PkCwBXmNPtHUFLD7" target="_blank" rel="noopener"><span class="gr-g--chip" aria-hidden="true"><span class="gr-g"></span></span><span>Read all 122 on Google</span></a>
+      <a class="gr-link" href="https://search.google.com/local/writereview?placeid=ChIJG0yPFW4b24AR5IJs-1PoPao" target="_blank" rel="noopener">Leave us a review</a>
+    </div>
+    <div class="gr-arrows">
+      <button type="button" class="gr-arrow" data-gr-prev aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="gr-arrow" data-gr-next aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 </section>
@@ -2459,7 +2356,7 @@
     document.body.classList.remove('nav-open');
   });
   // Google reviews carousel: native scroll-snap, drag on desktop, arrows and arrow keys,
-  // a sun riding the progress line, and stars that light up as each card comes into view.
+  // and stars that light up as each card comes into view.
   (function initGoogleReviews() {
     const section = document.querySelector('.gr');
     if (!section) return;
@@ -2467,12 +2364,8 @@
     const cards = [...section.querySelectorAll('.gr-card')];
     const prev = section.querySelector('[data-gr-prev]');
     const next = section.querySelector('[data-gr-next]');
-    const num = section.querySelector('[data-gr-num]');
-    const total = section.querySelector('[data-gr-total]');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!rail || !cards.length) return;
-    const pad = (n) => String(n).padStart(2, '0');
-    if (total) total.textContent = pad(cards.length);
 
     section.querySelectorAll('.gr-stars').forEach((group) => {
       [...group.children].forEach((star, i) => star.style.setProperty('--s', i));
@@ -2502,11 +2395,7 @@
     };
     const update = () => {
       const max = rail.scrollWidth - rail.clientWidth;
-      const p = max > 0 ? rail.scrollLeft / max : 0;
-      section.style.setProperty('--gr-progress', p.toFixed(4));
       const atEnd = rail.scrollLeft >= max - 2;
-      const i = atEnd ? cards.length - 1 : current();
-      if (num) num.textContent = pad(i + 1);
       if (prev) prev.disabled = rail.scrollLeft <= 2;
       if (next) next.disabled = atEnd;
     };
