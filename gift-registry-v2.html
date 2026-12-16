@@ -1367,7 +1367,7 @@
       <!-- Multi-step registry consultation. EDIT before launch: put the Formspree form URL (delivering to hello@shopphylum.com) in data-endpoint. Empty = preview mode: it validates and shows the confirmation, and nothing is sent. -->
       <div class="ps-shell rv-form-steps" data-reveal style="--d: 0.15s">
         <form class="ps" id="consultForm" data-ps data-endpoint="" data-submit-label="Send it our way" data-busy-label="Sending" method="post" novalidate aria-label="Registry consultation request">
-          <input type="hidden" name="_subject" value="New PHYLUM registry consultation request">
+          <input type="hidden" name="subject" value="New registry consultation request: {{ name }}">
           <div class="ps-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 
           <div class="ps-top">
@@ -1381,10 +1381,10 @@
             <fieldset class="ps-step" aria-labelledby="rq1">
               <h3 class="ps-q" id="rq1" tabindex="-1"><span class="ps-s">First, congratulations.</span> What are we celebrating?</h3>
               <div class="ps-tiles" data-msg="Pick the occasion to keep going.">
-                <label class="ps-tile ps-tile--wide has-art" style="--tile: #B6E4E5; --tile-ink: #2F5C5C; --art: #407575"><input type="radio" name="occasion" value="Wedding" required><span class="ps-tile-art ps-art--pair"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">A wedding</span><span class="ps-tile-note">Our favorite kind of registry</span></label>
-                <label class="ps-tile has-art" style="--tile: #FFBFAC"><input type="radio" name="occasion" value="Baby on the way"><span class="ps-tile-art ps-art--half"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Baby on the way</span><span class="ps-tile-note">Showers and sip-and-sees</span></label>
-                <label class="ps-tile has-art" style="--tile: #F1EE80; --art: #D8C84A"><input type="radio" name="occasion" value="Anniversary"><span class="ps-tile-art ps-art--sun"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Anniversary</span><span class="ps-tile-note">Another year, beautifully</span></label>
-                <label class="ps-tile has-art" style="--tile: #407575; --tile-ink: #EEEEE5"><input type="radio" name="occasion" value="New home"><span class="ps-tile-art ps-art--arch"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">A new home</span><span class="ps-tile-note">Housewarmings, first places</span></label>
+                <label class="ps-tile ps-tile--wide has-art" style="--tile: #B6E4E5; --tile-ink: #2F5C5C; --art: #407575"><input type="radio" name="occasion" value="Wedding" required><span class="ps-tile-art ps-art--rings"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">A wedding</span><span class="ps-tile-note">Our favorite kind of registry</span></label>
+                <label class="ps-tile has-art" style="--tile: #FFBFAC; --art: #F79F87"><input type="radio" name="occasion" value="Baby on the way"><span class="ps-tile-art ps-art--half"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Baby on the way</span><span class="ps-tile-note">Showers and sip-and-sees</span></label>
+                <label class="ps-tile has-art" style="--tile: #F1EE80; --art: #D8C84A"><input type="radio" name="occasion" value="Anniversary"><span class="ps-tile-art ps-art--star"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Anniversary</span><span class="ps-tile-note">Another year, beautifully</span></label>
+                <label class="ps-tile has-art" style="--tile: #407575; --tile-ink: #EEEEE5"><input type="radio" name="occasion" value="New home"><span class="ps-tile-art ps-art--home"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">A new home</span><span class="ps-tile-note">Housewarmings, first places</span></label>
                 <label class="ps-tile has-art" style="--tile: #8A8E4F; --tile-ink: #EEEEE5"><input type="radio" name="occasion" value="Other" data-reveal-more="rvOther"><span class="ps-tile-art ps-art--ring"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Something else</span><span class="ps-tile-note">Tell us the occasion</span></label>
                 <div class="ps-field ps-more" id="rvOther" hidden>
                   <label for="rv-other">What’s the occasion?</label>
@@ -1432,13 +1432,14 @@
               </h3>
               <div class="ps-fields">
                 <div class="ps-field ps-field--wide">
-                  <label for="rv-date">Date</label>
-                  <input id="rv-date" name="event_date" type="date" data-required-if="date_tbd:!Not set yet" data-msg="Pick a date, or tell us it’s still to come.">
-                  <p class="ps-echo-line" id="rvCountdown" aria-live="polite"></p>
+                  <div class="ps-date" role="group" aria-labelledby="rq3" data-empty="Pick your day" data-tbd="Date to come">
+                    <input id="rv-date" name="event_date" type="date" aria-labelledby="rq3" data-required-if="date_tbd:!Not set yet" data-msg="Pick a date, or tell us it’s still to come.">
+                    <p class="ps-leaf-note" id="rvCountdown" aria-live="polite"></p>
+                  </div>
                 </div>
                 <div class="ps-field ps-field--wide">
                   <div class="ps-chips">
-                    <label class="ps-chip"><input type="checkbox" name="date_tbd" value="Not set yet" id="rv-tbd"><span>We haven’t picked a date yet</span></label>
+                    <label class="ps-chip"><input type="checkbox" name="date_tbd" value="Not set yet" id="rv-tbd" data-date-tbd><span>We haven’t picked a date yet</span></label>
                   </div>
                 </div>
               </div>
@@ -1473,8 +1474,8 @@
             <fieldset class="ps-step" aria-labelledby="rq5" hidden>
               <h3 class="ps-q" id="rq5" tabindex="-1"><span class="ps-s">No lists yet, no pressure.</span> How would you like to meet?</h3>
               <div class="ps-tiles ps-tiles--two" data-msg="Pick one to keep going.">
-                <label class="ps-tile ps-tile--tall has-art" style="--tile: #B6E4E5; --tile-ink: #2F5C5C; --art: #407575"><input type="radio" name="meet" value="At the shop" required><span class="ps-tile-art ps-art--arch"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">At the shop</span><span class="ps-tile-note">Wander the Palm Springs flagship together</span></label>
-                <label class="ps-tile ps-tile--tall has-art" style="--tile: #FFBFAC"><input type="radio" name="meet" value="Phone call"><span class="ps-tile-art ps-art--ring"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Over the phone</span><span class="ps-tile-note">A relaxed first chat, wherever you are</span></label>
+                <label class="ps-tile ps-tile--tall has-art" style="--tile: #B6E4E5; --tile-ink: #2F5C5C; --art: #407575"><input type="radio" name="meet" value="At the shop" required><span class="ps-tile-art ps-art--shop"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">At the shop</span><span class="ps-tile-note">Wander the Palm Springs flagship together</span></label>
+                <label class="ps-tile ps-tile--tall has-art" style="--tile: #FFBFAC; --art: #F79F87"><input type="radio" name="meet" value="Phone call"><span class="ps-tile-art ps-art--phone"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Over the phone</span><span class="ps-tile-note">A relaxed first chat, wherever you are</span></label>
               </div>
               <p class="ps-err" role="alert"></p>
             </fieldset>
@@ -1625,13 +1626,12 @@
     } else if (tag) {
       tag.textContent = 'Date to come';
     }
+    if (!m && tbd && tbd.checked) msg = 'No rush. We can start without one.';
     out.textContent = msg;
-    out.classList.toggle('is-on', !!msg);
   }
   date.addEventListener('input', sync);
   date.addEventListener('change', sync);
-  date.addEventListener('input', function () { if (date.value && tbd) tbd.checked = false; });
-  if (tbd) tbd.addEventListener('change', function () { if (tbd.checked) date.value = ''; sync(); });
+  if (tbd) tbd.addEventListener('change', sync);
 })();
 </script>
 <script>

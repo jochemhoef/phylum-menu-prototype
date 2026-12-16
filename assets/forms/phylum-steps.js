@@ -17,6 +17,10 @@
  *   data-required-if="field:A" required only when that answer is A
  *   data-msg="..."             the message for a field or tile group left empty
  *   data-reveal-more="id"      a tile that opens a follow-up field (#id)
+ *   <div class="ps-date">      wraps an <input type="date"> and becomes the calendar; a
+ *                              .ps-leaf-note inside it moves onto the tear-off page.
+ *                              data-empty / data-tbd: the page's words with no date yet, and
+ *                              when the [data-date-tbd] checkbox is ticked.
  */
 (function () {
   'use strict';
@@ -50,6 +54,199 @@
     if (not) want = want.slice(1);
     var hit = want.split(',').indexOf(v) > -1;
     return not ? !hit : hit;
+  }
+
+  /* ---- Calendar ---- */
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  function iso(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function parse(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+
+  function calendar(form, box) {
+    var input = box.querySelector('input[type="date"]');
+    if (!input) return;
+    var note = box.querySelector('.ps-leaf-note');
+    var tbd = form.querySelector('[data-date-tbd]');
+    input.type = 'hidden';                     /* the calendar is the control; this carries the value */
+
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var minM = today.getFullYear() * 12 + today.getMonth() - 12;
+    var maxM = today.getFullYear() * 12 + 71;
+    var picked = parse(input.value);
+    var cursor = picked || today;              /* the day that holds keyboard focus */
+    var view = (picked || today).getFullYear() * 12 + (picked || today).getMonth();
+    var months = false;
+    var shown = null;
+
+    var chev = function (d) { return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    var wrap = document.createElement('div');
+    wrap.className = 'ps-date-in';
+    wrap.innerHTML =
+      '<div class="ps-leaf"><div class="ps-leaf-page" aria-live="polite"></div></div>' +
+      '<div class="ps-cal"><div class="ps-cal-top">' +
+      '<button type="button" class="ps-cal-title" aria-expanded="false"><span></span>' + chev('M3 5.5l5 5 5-5') + '</button>' +
+      '<div class="ps-cal-arrows"><button type="button" class="ps-cal-arrow">' + chev('M10 3L5 8l5 5') + '</button>' +
+      '<button type="button" class="ps-cal-arrow">' + chev('M6 3l5 5-5 5') + '</button></div></div>' +
+      '<div class="ps-cal-body"></div></div>';
+    box.appendChild(wrap);
+    var leaf = wrap.querySelector('.ps-leaf');
+    var page = wrap.querySelector('.ps-leaf-page');
+    var title = wrap.querySelector('.ps-cal-title');
+    var arrows = $all(wrap, '.ps-cal-arrow');
+    var body = wrap.querySelector('.ps-cal-body');
+    if (note) leaf.appendChild(note);
+
+    function paintLeaf() {
+      var key = picked ? iso(picked) : (tbd && tbd.checked ? 'tbd' : 'none');
+      if (key === shown) return;
+      var first = shown === null;
+      shown = key;
+      if (picked) {
+        page.innerHTML = '<span class="ps-leaf-week">' + DAYS[picked.getDay()] + '</span> <span class="ps-leaf-num">' + picked.getDate() + '</span> <span class="ps-leaf-month">' + MONTHS[picked.getMonth()] + ' ' + picked.getFullYear() + '</span>';
+      } else {
+        page.innerHTML = '<span class="ps-leaf-words"></span>';
+        page.firstChild.textContent = box.getAttribute(key === 'tbd' ? 'data-tbd' : 'data-empty') || 'Pick a day';
+      }
+      if (first) return;
+      page.classList.remove('is-turn');
+      void page.offsetWidth;
+      page.classList.add('is-turn');
+    }
+
+    function paintCal(how) {
+      var y = Math.floor(view / 12), m = view % 12;
+      var html = '';
+      title.firstChild.textContent = months ? String(y) : MONTHS[m] + ' ' + y;
+      title.setAttribute('aria-expanded', months ? 'true' : 'false');
+      title.setAttribute('aria-label', months ? y + ', back to days' : MONTHS[m] + ' ' + y + ', choose a month');
+      arrows[0].setAttribute('aria-label', months ? 'Previous year' : 'Previous month');
+      arrows[1].setAttribute('aria-label', months ? 'Next year' : 'Next month');
+      arrows[0].disabled = months ? y * 12 - 1 < minM : view <= minM;
+      arrows[1].disabled = months ? y * 12 + 12 > maxM : view >= maxM;
+      if (months) {
+        html = '<div class="ps-cal-months ps-cal-slide">';
+        for (var k = 0; k < 12; k++) {
+          var v = y * 12 + k;
+          var on = picked && picked.getFullYear() === y && picked.getMonth() === k;
+          html += '<button type="button" class="ps-cal-month" data-m="' + v + '" aria-label="' + MONTHS[k] + ' ' + y + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (v < minM || v > maxM ? ' disabled' : '') + '>' + MONTHS[k].slice(0, 3) + '</button>';
+        }
+      } else {
+        html = '<div class="ps-cal-grid ps-cal-slide">';
+        DAYS.forEach(function (d) { html += '<span class="ps-cal-wd" aria-hidden="true">' + d.charAt(0) + '</span>'; });
+        var lead = new Date(y, m, 1).getDay();
+        var count = new Date(y, m + 1, 0).getDate();
+        var hold = cursor.getFullYear() * 12 + cursor.getMonth() === view ? cursor.getDate() : 1;
+        for (var d = 1; d <= count; d++) {
+          var day = new Date(y, m, d);
+          var key = iso(day);
+          var sel = picked && iso(picked) === key;
+          var cls = 'ps-cal-day' + (day < today ? ' is-past' : '') + (+day === +today ? ' is-today' : '');
+          html += '<button type="button" class="' + cls + '" data-d="' + key + '"' + (d === 1 ? ' style="grid-column-start:' + (lead + 1) + '"' : '') +
+            ' tabindex="' + (d === hold ? '0' : '-1') + '" aria-pressed="' + (sel ? 'true' : 'false') + '"' +
+            (+day === +today ? ' aria-current="date"' : '') +
+            ' aria-label="' + DAYS[day.getDay()] + ', ' + MONTHS[m] + ' ' + d + ', ' + y + '">' + d + '</button>';
+        }
+      }
+      body.innerHTML = html + '</div>';
+      if (how === 'back') body.firstChild.classList.add('is-back');
+      else if (how === 'zoom') body.firstChild.classList.add('is-zoom');
+      else if (how !== 'next') body.firstChild.classList.remove('ps-cal-slide');
+    }
+
+    function moveTo(v, how) {
+      v = Math.max(minM, Math.min(maxM, v));
+      if (v === view) return;
+      view = v;
+      paintCal(how);
+    }
+
+    function pick(d) {
+      picked = d;
+      cursor = d;
+      if (tbd) tbd.checked = false;
+      input.value = iso(d);
+      $all(body, '.ps-cal-day').forEach(function (b) {
+        var on = b.getAttribute('data-d') === input.value;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+        b.classList.toggle('is-picked', on);
+        if (on) b.focus({ preventScroll: true });
+      });
+      paintLeaf();
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    function pull() {                          /* the value was changed from outside */
+      picked = parse(input.value);
+      paintLeaf();
+      paintCal();
+    }
+
+    arrows[0].addEventListener('click', function () { moveTo(view - (months ? 12 : 1), 'back'); });
+    arrows[1].addEventListener('click', function () { moveTo(view + (months ? 12 : 1), 'next'); });
+    title.addEventListener('click', function () { months = !months; paintCal('zoom'); });
+    body.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.hasAttribute('data-m')) {
+        view = +b.getAttribute('data-m');
+        months = false;
+        paintCal('zoom');
+        var f = body.querySelector('[tabindex="0"]');
+        if (f) f.focus({ preventScroll: true });
+      } else {
+        pick(parse(b.getAttribute('data-d')));
+      }
+    });
+    body.addEventListener('keydown', function (e) {
+      if (months) {
+        if (e.key === 'Escape') { months = false; paintCal('zoom'); title.focus(); }
+        return;
+      }
+      var b = e.target.closest('.ps-cal-day');
+      if (!b) return;
+      var d = parse(b.getAttribute('data-d'));
+      var y = d.getFullYear(), m = d.getMonth(), n = d.getDate();
+      var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -d.getDay(), End: 6 - d.getDay() }[e.key];
+      var to;
+      if (step !== undefined) to = new Date(y, m, n + step);
+      else if (e.key === 'PageUp' || e.key === 'PageDown') {
+        var mm = m + (e.key === 'PageUp' ? -1 : 1);
+        to = new Date(y, mm, Math.min(n, new Date(y, mm + 1, 0).getDate()));
+      } else return;
+      e.preventDefault();
+      var v = to.getFullYear() * 12 + to.getMonth();
+      if (v < minM || v > maxM) return;
+      cursor = to;
+      if (v !== view) moveTo(v, v < view ? 'back' : 'next');
+      $all(body, '.ps-cal-day').forEach(function (x) {
+        var on = x.getAttribute('data-d') === iso(to);
+        x.tabIndex = on ? 0 : -1;
+        if (on) x.focus({ preventScroll: true });
+      });
+    });
+    if (tbd) tbd.addEventListener('change', function () {
+      if (tbd.checked && input.value) {
+        input.value = '';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      pull();
+    });
+    form.addEventListener('reset', function () {   /* hidden inputs keep their value on reset */
+      input.value = '';
+      cursor = today;
+      view = today.getFullYear() * 12 + today.getMonth();
+      months = false;
+      setTimeout(function () { input.dispatchEvent(new Event('input', { bubbles: true })); pull(); }, 0);
+    });
+    paintLeaf();
+    paintCal();
   }
 
   function init(form) {
@@ -136,6 +333,11 @@
       if (err) {
         err.textContent = '';
         if (msg) { void err.offsetWidth; err.textContent = msg; }
+      }
+      if (first && first.type === 'hidden') {
+        var target = fieldOf(first).querySelector('[tabindex="0"]');
+        if (target) target.focus({ preventScroll: true });
+        return false;
       }
       if (first) {
         first.focus({ preventScroll: first.type === 'radio' || first.type === 'checkbox' || first.type === 'file' });
@@ -240,9 +442,14 @@
       };
       if (trap && trap.value) { finish(true); return; }
       if (!endpoint) { setTimeout(function () { finish(true); }, 900); return; }
-      fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      var data = new FormData();
+      new FormData(form).forEach(function (v, k) {    /* leave blanks and empty file slots out of the email */
+        if (typeof v === 'string' ? v.trim() !== '' : v.size > 0) data.append(k, v);
+      });
+      fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (r) {
           if (r.ok) return finish(true);
+          if (r.status === 429) return finish(false, 'We’re getting a lot at once. Please try again in a minute.');
           return r.json().then(function (data) {
             var e = data && data.errors && data.errors[0];
             finish(false, e && e.message ? e.message : null);
@@ -275,6 +482,7 @@
     form.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
       var t = e.target;
+      if (t.matches('.ps-cal-day[aria-pressed="true"]')) { e.preventDefault(); go(1); return; }
       if (t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON' || t.tagName === 'A') return;
       e.preventDefault();
       go(1);
@@ -376,6 +584,8 @@
       });
       if (input.value) input.value = phoneFormat(phoneDigits(input.value));
     });
+
+    $all(form, '.ps-date').forEach(function (box) { calendar(form, box); });
 
     /* Upload zones: name the file, accept drops. */
     $all(form, '.ps-upload').forEach(function (zone) {
