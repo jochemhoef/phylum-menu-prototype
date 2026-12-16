@@ -1364,9 +1364,9 @@
         <p class="rv-consult-talk" data-reveal style="--d: 0.25s">Prefer to talk? So do we. <a class="rv-link" href="tel:+17604242110">Call or text (760) 424-2110 <span class="rv-arrow" aria-hidden="true">→</span></a></p>
       </div>
 
-      <!-- Multi-step registry consultation. EDIT before launch: put the Formspree form URL (delivering to hello@shopphylum.com) in data-endpoint. Empty = preview mode: it validates and shows the confirmation, and nothing is sent. -->
+      <!-- Multi-step registry consultation. Sends to the Formspree form “PHYLUM Registry Consultation” (delivers to hello@shopphylum.com). Emptying data-endpoint puts it back in preview mode, where nothing is sent. -->
       <div class="ps-shell rv-form-steps" data-reveal style="--d: 0.15s">
-        <form class="ps" id="consultForm" data-ps data-endpoint="" data-submit-label="Send it our way" data-busy-label="Sending" method="post" novalidate aria-label="Registry consultation request">
+        <form class="ps" id="consultForm" data-ps data-endpoint="https://formspree.io/f/mbgykaow" data-submit-label="Send it our way" data-busy-label="Sending" method="post" novalidate aria-label="Registry consultation request">
           <input type="hidden" name="subject" value="New registry consultation request: {{ name }}">
           <div class="ps-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 
