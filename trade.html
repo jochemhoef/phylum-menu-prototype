@@ -1881,9 +1881,10 @@
               <div class="ps-tiles" data-msg="Pick the one closest to your work.">
                 <label class="ps-tile has-art" style="--tile: #FFBFAC"><input type="radio" name="trade_type" value="Interior designer" required><span class="ps-tile-art ps-art--arch"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Interior designer</span><span class="ps-tile-note">Homes, hotels, workplaces</span></label>
                 <label class="ps-tile has-art" style="--tile: #F0FFAE; --art: #C9D96A"><input type="radio" name="trade_type" value="Architect"><span class="ps-tile-art ps-art--square"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Architect</span><span class="ps-tile-note">Buildings, inside and out</span></label>
-                <label class="ps-tile has-art" style="--tile: #F2A900"><input type="radio" name="trade_type" value="Stylist"><span class="ps-tile-art ps-art--sun"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Stylist</span><span class="ps-tile-note">Shoots, sets, editorial</span></label>
+                <label class="ps-tile has-art" style="--tile: #F2A900"><input type="radio" name="trade_type" value="Stylist"><span class="ps-tile-art ps-art--vase"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Stylist</span><span class="ps-tile-note">Shoots, sets, editorial</span></label>
                 <label class="ps-tile has-art" style="--tile: #7C8360; --tile-ink: #fff"><input type="radio" name="trade_type" value="Stager"><span class="ps-tile-art ps-art--half"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Stager</span><span class="ps-tile-note">Homes ready for market</span></label>
-                <label class="ps-tile ps-tile--wide has-art" style="--tile: #C05A28; --tile-ink: #fff"><input type="radio" name="trade_type" value="Other" data-reveal-more="tradeOther"><span class="ps-tile-art ps-art--ring"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Something else</span><span class="ps-tile-note">Tell us what you call it</span></label>
+                <label class="ps-tile has-art" style="--tile: #B6E4E5; --tile-ink: #2F5C5C; --art: #407575"><input type="radio" name="trade_type" value="Real estate professional"><span class="ps-tile-art ps-art--home"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Real estate professional</span><span class="ps-tile-note">Agents, brokers, developers</span></label>
+                <label class="ps-tile has-art" style="--tile: #C05A28; --tile-ink: #fff"><input type="radio" name="trade_type" value="Other" data-reveal-more="tradeOther"><span class="ps-tile-art ps-art--ring"></span><span class="ps-tile-mark"></span><span class="ps-tile-name">Something else</span><span class="ps-tile-note">Tell us what you call it</span></label>
                 <div class="ps-field ps-more" id="tradeOther" hidden>
                   <label for="trade-other">What do you do?</label>
                   <input id="trade-other" name="trade_type_other" type="text" autocomplete="organization-title" placeholder="Landscape designer, set decorator…" data-msg="Tell us a word or two about your work.">
@@ -2094,8 +2095,9 @@
       var v = input.value.trim();
       var ig = v.match(/^@([\w.]{2,30})$/) || v.match(/instagram\.com\/([\w.]{2,30})/i);
       var site = !ig && v.match(/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})(?:[\/?#].*)?$/i);
-      out.textContent = ig ? 'Instagram, @' + ig[1] + '. We’ll take a look.' : site ? site[1] + '. We’ll take a look.' : '';
-      out.classList.toggle('is-on', !!(ig || site));
+      var who = ig ? '@' + ig[1] : site ? site[1] : '';
+      out.textContent = who ? 'Ooh, ' + who + '! Fellow design nerds here. We can’t wait to see what you’re making.' : '';
+      out.classList.toggle('is-on', !!who);
     });
   })();
 </script>
