@@ -541,8 +541,8 @@
   /* Who it's for */
   .tp-who {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(14px, 1.4vw, 22px);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(12px, 1.1vw, 20px);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -559,6 +559,7 @@
   .tp-card--sage { --card: #DCDFCB; --accent: #4F5739; }
   .tp-card--apricot { --card: #F3DCC6; --accent: #9A4520; }
   .tp-card--sun { --card: #F5E4B8; --accent: #7A5A00; }
+  .tp-card--aqua { --card: #CFE7E6; --accent: #2F5C5C; }
   .tp-card figure { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 4.4; }
   .tp-card img {
     width: 100%;
@@ -1177,9 +1178,20 @@
     color: var(--ink-soft);
   }
 
-  @media (max-width: 1180px) {
-    .tp-who { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .tp-card figure { aspect-ratio: 16 / 11; }
+  /* Five cards: one row on wide screens, then three over two, then pairs with the last one full width. */
+  @media (max-width: 1320px) {
+    .tp-who { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 22px); }
+    .tp-card { grid-column: span 2; }
+    .tp-card:nth-child(n + 4) { grid-column: span 3; }
+    .tp-card figure { aspect-ratio: 1 / 1; }
+    .tp-card:nth-child(n + 4) figure { aspect-ratio: 16 / 10; }
+    .tp-card--aqua img { object-position: 50% 78%; }
+  }
+  @media (max-width: 900px) {
+    .tp-card, .tp-card:nth-child(n + 4) { grid-column: span 3; }
+    .tp-card:last-child { grid-column: 1 / -1; }
+    .tp-card figure, .tp-card:nth-child(n + 4) figure { aspect-ratio: 16 / 11; }
+    .tp-card:last-child figure { aspect-ratio: 16 / 8; }
   }
 
   @media (max-width: 900px) {
@@ -1224,8 +1236,8 @@
   }
 
   @media (max-width: 640px) {
-    .tp-who { grid-template-columns: 1fr; }
-    .tp-card figure { aspect-ratio: 4 / 3; }
+    .tp-card, .tp-card:nth-child(n + 4), .tp-card:last-child { grid-column: 1 / -1; }
+    .tp-card figure, .tp-card:nth-child(n + 4) figure, .tp-card:last-child figure { aspect-ratio: 4 / 3; }
     .tp-faq-a-inner { padding-right: 0; }
   }
 
@@ -1515,7 +1527,7 @@
           "name": "How do I apply?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use the form on this page. Share your name, business, email, phone, website or Instagram, trade type, and your interior design license or accreditation. You can upload a license or business card. A resale certificate is optional. Submissions go to trade@shopphylum.com."
+            "text": "Use the form on this page. Share your name, business, email, phone, website or Instagram, trade type, and your license or accreditation. You can upload a license or business card. A resale certificate is optional. Submissions go to trade@shopphylum.com."
           }
         },
         {
@@ -1690,7 +1702,7 @@
     <div class="tp-wrap">
       <div class="tp-reveal">
         <h2 id="who-title"><span class="tp-s">Made for the people</span> who make rooms.</h2>
-        <p class="tp-intro">If you specify, style, or stage for clients, pull up a chair. Bring a design license or accreditation; a resale certificate is optional.</p>
+        <p class="tp-intro">If you specify, style, stage, or sell for clients, pull up a chair. Bring a design or real estate license, or an accreditation; a resale certificate is optional.</p>
       </div>
       <ul class="tp-who">
         <li class="tp-card tp-reveal">
@@ -1742,6 +1754,20 @@
             <div class="tp-card-foot">
               <p class="tp-card-tag">Staged, not stiff.</p>
               <p>Goods that make a house feel lived in, not lifted from a catalog.</p>
+            </div>
+          </div>
+        </li>
+        <!-- Photo: Katterinaaa on Pexels (pexels.com/photo/8065811), a desert house in Palm Springs. Pexels license: free for commercial use, no credit required. -->
+        <li class="tp-card tp-card--aqua tp-reveal">
+          <figure>
+            <img src="assets/trade/palm-springs-house-1200.jpg" srcset="assets/trade/palm-springs-house-640.jpg 640w, assets/trade/palm-springs-house-1200.jpg 1200w" sizes="(max-width: 900px) 92vw, (max-width: 1320px) 46vw, 20vw" width="1200" height="1320" alt="A modern white house in Palm Springs behind a breeze-block wall, with palms, agave, and cactus in front and a sunlit mountain behind." loading="lazy" decoding="async">
+            <figcaption>Palm Springs, CA</figcaption>
+          </figure>
+          <div class="tp-card-body">
+            <h3>Real estate professionals</h3>
+            <div class="tp-card-foot">
+              <p class="tp-card-tag">Love at first showing.</p>
+              <p>Finishing touches for listings and model homes, and closing gifts worth keeping.</p>
             </div>
           </div>
         </li>
@@ -1949,7 +1975,7 @@
                 <div class="ps-field ps-field--wide">
                   <label for="trade-license">License or accreditation</label>
                   <input id="trade-license" name="license" type="text" autocomplete="off" spellcheck="false" placeholder="License number, or ASID, IIDA, NCIDQ" aria-describedby="trade-license-hint" required data-msg="Your license number or accrediting body, please.">
-                  <p class="ps-hint" id="trade-license-hint">No design license? A business license number works too.</p>
+                  <p class="ps-hint" id="trade-license-hint"><span data-show-if="trade_type:!Real estate professional">No design license? A business license number works too.</span><span data-show-if="trade_type:Real estate professional" hidden>Your real estate license number is just right.</span></p>
                 </div>
                 <div class="ps-field ps-field--wide">
                   <span class="ps-label" id="trade-docs-label">Upload a copy</span>
@@ -2028,7 +2054,7 @@
           </details>
           <details class="tp-faq-item">
             <summary><h3>How do I apply?</h3><span class="tp-pm" aria-hidden="true"></span></summary>
-            <div class="tp-faq-a"><div class="tp-faq-a-inner"><p>Use the form on this page. Share your name, business, email, phone, website or Instagram, trade type, and your interior design license or accreditation. You can upload a license or business card. A resale certificate is optional. Submissions go to <a href="mailto:trade@shopphylum.com">trade@shopphylum.com</a>.</p></div></div>
+            <div class="tp-faq-a"><div class="tp-faq-a-inner"><p>Use the form on this page. Share your name, business, email, phone, website or Instagram, trade type, and your license or accreditation. You can upload a license or business card. A resale certificate is optional. Submissions go to <a href="mailto:trade@shopphylum.com">trade@shopphylum.com</a>.</p></div></div>
           </details>
           <details class="tp-faq-item">
             <summary><h3>What happens after I apply?</h3><span class="tp-pm" aria-hidden="true"></span></summary>
@@ -2090,19 +2116,36 @@
 <script src="site-chrome.js"></script>
 <script src="assets/forms/phylum-steps.js"></script>
 <script>
-  /* Trade form: read back the website or Instagram handle as it is typed. */
+  /* Trade form: say hello back as the website or Instagram handle is typed, in words that suit
+     the work picked in step 1. Edit the lines here; the handle goes in front. */
   (function () {
+    var form = document.getElementById('tradeForm');
     var input = document.getElementById('trade-website');
     var out = document.getElementById('tradeWorkEcho');
-    if (!input || !out) return;
-    input.addEventListener('input', function () {
+    var license = document.getElementById('trade-license');
+    if (!form || !input || !out) return;
+    var lines = {
+      'Interior designer': 'Fellow design nerds here. We can’t wait to step inside your rooms.',
+      'Architect': 'Good lines make us weak in the knees. We can’t wait to see what you’re building.',
+      'Stylist': 'We live for a perfectly placed object. We can’t wait to see your latest shoot.',
+      'Stager': 'Making a house feel like home is an art. We can’t wait to see yours.',
+      'Real estate professional': 'We never miss a good open house. We can’t wait to peek inside your listings.',
+      'Other': 'Fellow design nerds here. We can’t wait to see what you’re making.'
+    };
+    function sync() {
       var v = input.value.trim();
       var ig = v.match(/^@([\w.]{2,30})$/) || v.match(/instagram\.com\/([\w.]{2,30})/i);
       var site = !ig && v.match(/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})(?:[\/?#].*)?$/i);
       var who = ig ? '@' + ig[1] : site ? site[1] : '';
-      out.textContent = who ? 'Ooh, ' + who + '! Fellow design nerds here. We can’t wait to see what you’re making.' : '';
+      var type = form.querySelector('[name="trade_type"]:checked');
+      type = type ? type.value : 'Other';
+      out.textContent = who ? 'Ooh, ' + who + '! ' + (lines[type] || lines.Other) : '';
       out.classList.toggle('is-on', !!who);
-    });
+      if (license) license.placeholder = type === 'Real estate professional' ? 'Real estate license number' : 'License number, or ASID, IIDA, NCIDQ';
+    }
+    input.addEventListener('input', sync);
+    form.addEventListener('change', sync);
+    form.addEventListener('reset', function () { setTimeout(sync, 0); });
   })();
 </script>
 <script>
