@@ -541,17 +541,21 @@
   /* Who it's for */
   .tp-who {
     display: grid;
+    --who-gap: clamp(12px, 1.1vw, 20px);
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: clamp(12px, 1.1vw, 20px);
+    gap: 0 var(--who-gap);
     list-style: none;
-    margin: 0;
+    margin: 0 0 calc(var(--who-gap) * -1);
     padding: 0;
   }
   .tp-card {
     --card: var(--paper-deep);
     --accent: var(--sage-deep);
-    display: flex;
-    flex-direction: column;
+    /* Photo, title, tagline and text each share a row across the cards, so they line up. */
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    margin-bottom: var(--who-gap);
     background: var(--card);
     border-radius: 6px;
     overflow: hidden;
@@ -601,9 +605,9 @@
     color: var(--ink);
   }
   .tp-card-body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
     padding: clamp(22px, 2vw, 30px);
   }
   .tp-card h3 {
@@ -614,7 +618,7 @@
     line-height: 1.02;
     margin: 0 0 clamp(40px, 4vw, 64px);
   }
-  .tp-card-foot { margin-top: auto; }
+  .tp-card-foot { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
   .tp-card-tag {
     font-family: var(--serif);
     font-weight: 300;
@@ -622,6 +626,7 @@
     line-height: 1.1;
     letter-spacing: -0.02em;
     color: var(--accent);
+    max-width: 9.5em;
     margin: 0 0 12px;
   }
   .tp-card-foot > p:not(.tp-card-tag) {
@@ -1180,7 +1185,9 @@
 
   /* Five cards: one row on wide screens, then three over two, then pairs with the last one full width. */
   @media (max-width: 1320px) {
-    .tp-who { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 22px); }
+    .tp-who { grid-template-columns: repeat(6, minmax(0, 1fr)); --who-gap: clamp(14px, 1.4vw, 22px); }
+    .tp-card-tag { max-width: none; }
+    .tp-card-tag br { display: none; }
     .tp-card { grid-column: span 2; }
     .tp-card:nth-child(n + 4) { grid-column: span 3; }
     .tp-card figure { aspect-ratio: 1 / 1; }
@@ -1752,7 +1759,7 @@
           <div class="tp-card-body">
             <h3>Stagers</h3>
             <div class="tp-card-foot">
-              <p class="tp-card-tag">Staged, not stiff.</p>
+              <p class="tp-card-tag">Staged, <br>not stiff.</p>
               <p>Goods that make a house feel lived in, not lifted from a catalog.</p>
             </div>
           </div>
